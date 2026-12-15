@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeadLetterV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "event_time",
+    "ingested_at",
+    "source",
+    "channel_id",
+    "stream_id",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "event_type": {
+      "const": "dead.letter"
+    },
+    "event_time": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ingested_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "source": {
+      "enum": [
+        "twitch",
+        "synthetic"
+      ]
+    },
+    "channel_id": {
+      "$ref": "#/$defs/nullable_identifier"
+    },
+    "stream_id": {
+      "$ref": "#/$defs/nullable_identifier"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "error_code",
+        "original_event_id",
+        "original_event_type",
+        "retry_count"
+      ],
+      "properties": {
+        "component": {
+          "enum": [
+            "INGESTION",
+            "NLP",
+            "STREAMING",
+            "SINK",
+            "INTELLIGENCE"
+          ]
+        },
+        "error_code": {
+          "enum": [
+            "INVALID_SCHEMA",
+            "INVALID_TIMESTAMP",
+            "UNSUPPORTED_SCHEMA_VERSION",
+            "DESERIALIZATION_FAILED",
+            "CLASSIFICATION_FAILED",
+            "LATE_EVENT",
+            "PROCESSING_FAILED",
+            "RETRY_EXHAUSTED",
+            "INVALID_AI_OUTPUT"
+          ]
+        },
+        "original_event_id": {
+          "$ref": "#/$defs/nullable_identifier"
+        },
+        "original_event_type": {
+          "enum": [
+            "chat.signal",
+            "stream.snapshot",
+            "source.health",
+            null
+          ]
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "nullable_identifier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}

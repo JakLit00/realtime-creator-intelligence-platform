@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StreamSnapshotV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "event_time",
+    "ingested_at",
+    "source",
+    "channel_id",
+    "stream_id",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "event_type": {
+      "const": "stream.snapshot"
+    },
+    "event_time": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ingested_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "source": {
+      "enum": [
+        "twitch",
+        "synthetic"
+      ]
+    },
+    "channel_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "stream_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "category_id",
+        "viewer_count",
+        "started_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ONLINE",
+            "OFFLINE"
+          ]
+        },
+        "category_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "viewer_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "payload": {
+        "properties": {
+          "status": {
+            "const": "ONLINE"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "stream_id": {
+        "$ref": "#/$defs/identifier"
+      },
+      "payload": {
+        "properties": {
+          "viewer_count": {
+            "type": "integer"
+          },
+          "started_at": {
+            "$ref": "#/$defs/timestamp"
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "stream_id": {
+        "type": "null"
+      },
+      "payload": {
+        "properties": {
+          "category_id": {
+            "type": "null"
+          },
+          "viewer_count": {
+            "type": "null"
+          },
+          "started_at": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}

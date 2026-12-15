@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SourceHealthV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "event_time",
+    "ingested_at",
+    "source",
+    "channel_id",
+    "stream_id",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "event_type": {
+      "const": "source.health"
+    },
+    "event_time": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ingested_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "source": {
+      "enum": [
+        "twitch",
+        "synthetic"
+      ]
+    },
+    "channel_id": {
+      "$ref": "#/$defs/nullable_identifier"
+    },
+    "stream_id": {
+      "$ref": "#/$defs/nullable_identifier"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gap_id",
+        "source_session_id",
+        "transport",
+        "status",
+        "reason",
+        "gap_start",
+        "gap_end"
+      ],
+      "properties": {
+        "gap_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "source_session_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "transport": {
+          "enum": [
+            "EVENTSUB",
+            "HELIX",
+            "SYNTHETIC"
+          ]
+        },
+        "status": {
+          "enum": [
+            "GAP_OPEN",
+            "GAP_CLOSED"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "CONNECTION_LOST",
+            "KEEPALIVE_TIMEOUT",
+            "AUTHENTICATION_FAILED",
+            "RATE_LIMITED",
+            "API_UNAVAILABLE",
+            "SUBSCRIPTION_REVOKED",
+            "BACKPRESSURE",
+            "PLANNED_SHUTDOWN",
+            "UNPLANNED_SHUTDOWN",
+            "UNKNOWN"
+          ]
+        },
+        "gap_start": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "gap_end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "GAP_OPEN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "gap_end": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "gap_end": {
+            "$ref": "#/$defs/timestamp"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "nullable_identifier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}

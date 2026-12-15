@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChatSignalV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "event_time",
+    "ingested_at",
+    "source",
+    "channel_id",
+    "stream_id",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "event_type": {
+      "const": "chat.signal"
+    },
+    "event_time": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "ingested_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "source": {
+      "enum": [
+        "twitch",
+        "synthetic"
+      ]
+    },
+    "channel_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "stream_id": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "topic",
+        "confidence",
+        "model_version"
+      ],
+      "properties": {
+        "intent": {
+          "enum": [
+            "QUESTION",
+            "CONTENT_REQUEST",
+            "TECHNICAL_ISSUE",
+            "POSITIVE_FEEDBACK",
+            "NEGATIVE_FEEDBACK",
+            "OTHER",
+            "UNCLASSIFIED"
+          ]
+        },
+        "topic": {
+          "enum": [
+            "AUDIO",
+            "VIDEO",
+            "CONNECTION",
+            "OTHER",
+            null
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "UNCLASSIFIED"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "confidence": {
+            "type": "number"
+          },
+          "model_version": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}
