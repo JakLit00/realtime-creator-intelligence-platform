@@ -1,0 +1,15 @@
+**
+
+!requirements.txt
+!src/
+!src/**
+!contracts/
+!contracts/**
+
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/secrets/
