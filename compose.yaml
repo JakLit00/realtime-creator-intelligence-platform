@@ -151,10 +151,51 @@ services:
       - src.ingestion.main
       - --check
 
+  streaming:
+    image: creator-streaming:dev
+
+    build:
+      context: .
+      dockerfile: infrastructure/streaming/Dockerfile
+
+    profiles:
+      - streaming
+
+    restart: "no"
+    init: true
+
+    mem_limit: 4g
+    cpus: 4.0
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp:rw,exec,nosuid,nodev,size=512m,mode=1777
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+      PYSPARK_SUBMIT_ARGS: "--master local[4] --driver-memory 2g pyspark-shell"
+
+    volumes:
+      - spark-checkpoints:/app/checkpoints
+
+    stop_grace_period: 60s
+
 volumes:
   kafka-data:
   mongodb-data:
   mongodb-config:
+  spark-checkpoints:
 
 secrets:
   mongo_admin:
