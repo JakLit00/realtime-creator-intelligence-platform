@@ -57,7 +57,13 @@ RUN mkdir -p /opt/spark-kafka /opt/spark-conf && \
     > /opt/spark-conf/spark-defaults.conf && \
     rm -rf /tmp/spark-ivy /tmp/ivysettings.xml /tmp/resolve-kafka.py
 
-ENV SPARK_CONF_DIR=/opt/spark-conf
+ENV SPARK_CONF_DIR=/opt/spark-conf \
+    PYTHONPATH=/app
+
+COPY src/__init__.py /app/src/__init__.py
+COPY src/common/ /app/src/common/
+COPY src/streaming/ /app/src/streaming/
+COPY contracts/ /app/contracts/
 
 USER 10001:10001
 

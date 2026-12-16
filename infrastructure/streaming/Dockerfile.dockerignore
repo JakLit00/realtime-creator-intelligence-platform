@@ -1,3 +1,22 @@
 **
 
 !requirements-streaming.txt
+
+!src/
+src/**
+!src/__init__.py
+!src/common/
+!src/common/**
+!src/streaming/
+!src/streaming/**
+
+!contracts/
+!contracts/**
+
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/secrets/
