@@ -1,0 +1,150 @@
+from datetime import UTC, datetime
+
+import pytest
+
+from src.insights.detector import DETECTOR_VERSION
+from src.insights.schema import WORK_ITEMS_COLLECTION
+from src.insights.work_items import (
+    anomaly_documents_match,
+    build_unprocessed_pipeline,
+)
+
+
+def test_chat_lookup():
+    pipeline = build_unprocessed_pipeline(
+        "chat",
+        "twitch",
+    )
+
+    lookup = pipeline[1]["$lookup"]
+    job_filter = lookup["pipeline"][0]["$match"]
+
+    assert lookup["from"] == WORK_ITEMS_COLLECTION
+    assert job_filter["source"] == "twitch"
+    assert job_filter["detector_version"] == DETECTOR_VERSION
+    assert job_filter["window_kind"] == "chat"
+    assert job_filter["stream_id"] is None
+
+
+def test_audience_stream_isolation():
+    pipeline = build_unprocessed_pipeline(
+        "audience",
+        "twitch",
+    )
+
+    lookup = pipeline[1]["$lookup"]
+    job_filter = lookup["pipeline"][0]["$match"]
+
+    assert lookup["let"]["stream_id"] == "$stream_id"
+
+    assert {
+        "$eq": ["$stream_id", "$$stream_id"],
+    } in job_filter["$expr"]["$and"]
+
+
+def test_channel_filter():
+    pipeline = build_unprocessed_pipeline(
+        "chat",
+        "synthetic",
+        channel_id="test-channel",
+    )
+
+    assert pipeline[0]["$match"] == {
+        "source": "synthetic",
+        "channel_id": "test-channel",
+    }
+
+
+def test_batch_limit():
+    pipeline = build_unprocessed_pipeline(
+        "chat",
+        "twitch",
+        limit=50,
+    )
+
+    assert {"$limit": 50} in pipeline
+
+
+@pytest.mark.parametrize("limit", [0, -1, 1001])
+def test_invalid_batch_limit(limit: int):
+    with pytest.raises(ValueError):
+        build_unprocessed_pipeline(
+            "chat",
+            "twitch",
+            limit=limit,
+        )
+
+
+def test_invalid_source():
+    with pytest.raises(ValueError):
+        build_unprocessed_pipeline(
+            "chat",
+            "invalid",
+        )
+
+
+def test_already_processed_windows_excluded():
+    pipeline = build_unprocessed_pipeline(
+        "chat",
+        "twitch",
+    )
+
+    assert {
+        "$match": {
+            "_existing_work.0": {
+                "$exists": False,
+            },
+        },
+    } in pipeline
+
+
+def test_anomaly_comparison_ignores_storage_metadata():
+    expected = [
+        {
+            "anomaly_id": "anomaly-a",
+            "direction": "INCREASE",
+            "observed_value": 200.0,
+        },
+    ]
+
+    persisted = [
+        {
+            **expected[0],
+            "_id": "storage-id",
+            "detected_at": datetime.now(UTC),
+        },
+    ]
+
+    assert anomaly_documents_match(expected, persisted)
+
+
+def test_changed_anomaly_rejected():
+    expected = [
+        {
+            "anomaly_id": "anomaly-a",
+            "direction": "INCREASE",
+        },
+    ]
+
+    persisted = [
+        {
+            "anomaly_id": "anomaly-a",
+            "direction": "DECREASE",
+        },
+    ]
+
+    assert not anomaly_documents_match(expected, persisted)
+
+
+def test_missing_anomaly_rejected():
+    expected = [
+        {
+            "anomaly_id": "anomaly-a",
+        },
+    ]
+
+    assert not anomaly_documents_match(expected, [])
+
+
+def test_empty_anomaly_groups_match():
+    assert anomaly_documents_match([], [])

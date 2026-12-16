@@ -1,6 +1,8 @@
 from src.insights.detector import METRIC_POLICIES
 from src.serving.schema import (
     IDENTIFIER,
+    NON_NEGATIVE_INTEGER,
+    NULLABLE_DATE,
     NULLABLE_IDENTIFIER,
     NULLABLE_INTEGER,
     POSITIVE_INTEGER,
@@ -11,6 +13,7 @@ from src.serving.schema import (
 
 ANOMALIES_COLLECTION = "detected_anomalies"
 INSIGHTS_COLLECTION = "generated_insights"
+WORK_ITEMS_COLLECTION = "insight_work_items"
 
 HASH_IDENTIFIER = {
     "bsonType": "string",
@@ -84,12 +87,50 @@ INSIGHT_FIELDS = {
     "generated_at": UTC_DATE,
 }
 
+WORK_ITEM_FIELDS = {
+    **EVALUATION_FIELDS,
+    "status": {
+        "bsonType": "string",
+        "enum": [
+            "NO_ANOMALY",
+            "SUPPRESSED",
+            "PENDING",
+            "COMPLETED",
+            "FAILED",
+        ],
+    },
+    "evaluation_status": {
+        "bsonType": "string",
+        "enum": [
+            "EVALUATED",
+            "GAP_OVERLAP",
+            "OFFLINE",
+        ],
+    },
+    "anomaly_ids": {
+        **INSIGHT_FIELDS["anomaly_ids"],
+        "minItems": 0,
+    },
+    "insight_id": {
+        **HASH_IDENTIFIER,
+        "bsonType": ["string", "null"],
+    },
+    "attempt_count": NON_NEGATIVE_INTEGER,
+    "next_attempt_at": NULLABLE_DATE,
+    "last_error": NULLABLE_IDENTIFIER,
+    "created_at": UTC_DATE,
+    "updated_at": UTC_DATE,
+}
+
 INSIGHTS_VALIDATORS = {
     ANOMALIES_COLLECTION: build_validator(
         ANOMALY_FIELDS,
     ),
     INSIGHTS_COLLECTION: build_validator(
         INSIGHT_FIELDS,
+    ),
+    WORK_ITEMS_COLLECTION: build_validator(
+        WORK_ITEM_FIELDS,
     ),
 }
 
@@ -147,3 +188,36 @@ INSIGHTS_INDEXES = {
         ),
     ],
 }
+
+INSIGHTS_INDEXES[WORK_ITEMS_COLLECTION] = [
+    (
+        "uq_work_item_group",
+        [
+            ("group_id", 1),
+        ],
+        True,
+    ),
+    (
+        "uq_work_item_window",
+        [
+            ("source", 1),
+            ("detector_version", 1),
+            ("window_kind", 1),
+            ("channel_id", 1),
+            ("window_start", 1),
+            ("stream_id", 1),
+        ],
+        True,
+    ),
+    (
+        "ix_work_item_pending",
+        [
+            ("source", 1),
+            ("detector_version", 1),
+            ("status", 1),
+            ("next_attempt_at", 1),
+            ("window_start", 1),
+        ],
+        False,
+    ),
+]
