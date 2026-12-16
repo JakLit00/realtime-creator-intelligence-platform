@@ -2,13 +2,24 @@ import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 from uuid import uuid4
 
 import pytest
 from pymongo import MongoClient
 
+from src.insights.insight_service import InsightService
+from src.insights.llm import (
+    DEFAULT_MODEL,
+    PROMPT_VERSION,
+    generate_insight,
+)
 from src.insights.repository import InsightsRepository
-from src.insights.schema import ANOMALIES_COLLECTION
+from src.insights.schema import (
+    ANOMALIES_COLLECTION,
+    INSIGHT_FIELDS,
+    INSIGHTS_COLLECTION,
+)
 from src.insights.storage import InsightsStore
 from src.serving.mongo_sink import MongoServingSink
 from src.serving.schema import (
@@ -258,3 +269,181 @@ def test_insights_storage_roundtrip() -> None:
             print("PASS: Insights test data cleanup")
 
         print("Insights storage integration: PASS")
+
+
+@pytest.mark.skipif(
+    os.getenv("RUN_OLLAMA_INTEGRATION") != "1",
+    reason="Ollama integration tests are disabled.",
+)
+def test_generated_insight_roundtrip() -> None:
+    run_id = f"llm-test-{uuid4().hex}"
+
+    scope = {
+        "source": "synthetic",
+        "channel_id": run_id,
+    }
+
+    with (
+        create_client(
+            "pipeline_writer",
+            "mongo_writer.txt",
+        ) as writer,
+        create_client(
+            "dashboard_reader",
+            "mongo_reader.txt",
+        ) as reader,
+    ):
+        database = writer[DATABASE_NAME]
+        reader_database = reader[DATABASE_NAME]
+
+        mongo_sink = MongoServingSink(database)
+        repository = InsightsRepository(reader_database)
+        store = InsightsStore(database)
+        service = InsightService(database)
+
+        collection = database[INSIGHTS_COLLECTION]
+
+        try:
+            baseline = [
+                chat_row(
+                    run_id,
+                    NOW - timedelta(minutes=index),
+                )
+                for index in range(1, 21)
+            ]
+
+            current = chat_row(
+                run_id,
+                NOW,
+                anomalous=True,
+            )
+
+            mongo_sink.write(
+                CHAT_COLLECTION,
+                [*baseline, current],
+            )
+
+            print("\nPASS: Historical aggregates persisted")
+
+            evaluation = repository.evaluate(
+                "chat",
+                current,
+            )
+
+            anomalies = store.persist_evaluation(
+                "chat",
+                current,
+                evaluation,
+            )
+
+            assert len(anomalies) == 3
+
+            group_id = anomalies[0]["group_id"]
+
+            print("PASS: Anomaly detection and persistence")
+
+            assert collection.count_documents(scope) == 0
+
+            with patch(
+                "src.insights.insight_service.generate_insight",
+                wraps=generate_insight,
+            ) as generator:
+                first = service.generate_or_load(group_id)
+
+            generator.assert_called_once()
+
+            print("PASS: Real Ollama inference")
+
+            assert first["model"] == DEFAULT_MODEL
+            assert first["prompt_version"] == PROMPT_VERSION
+
+            assert first["anomaly_ids"] == sorted(anomaly["anomaly_id"] for anomaly in anomalies)
+
+            print("PASS: Anomaly reference integrity")
+            print("PASS: Model and prompt metadata")
+
+            assert first["summary"] == (
+                "Above baseline: message count, question share. Below baseline: reaction share."
+            )
+
+            print("PASS: Deterministic factual summary")
+
+            assert first["suggested_action"].strip()
+
+            assert set(first) == {
+                *INSIGHT_FIELDS,
+                "_id",
+            }
+
+            assert collection.count_documents(scope) == 1
+
+            print("PASS: Generated insight schema")
+            print("PASS: Data minimization")
+
+            reader_document = reader_database[INSIGHTS_COLLECTION].find_one(
+                {
+                    "insight_id": first["insight_id"],
+                }
+            )
+
+            assert reader_document == first
+
+            print("PASS: Read-only serving access")
+
+            restarted_service = InsightService(database)
+
+            with patch(
+                "src.insights.insight_service.generate_insight",
+                side_effect=AssertionError("Repeated inference is not allowed."),
+            ) as generator:
+                replay = restarted_service.generate_or_load(
+                    group_id,
+                )
+
+            generator.assert_not_called()
+
+            assert replay == first
+            assert replay["_id"] == first["_id"]
+            assert replay["generated_at"] == first["generated_at"]
+
+            assert collection.count_documents(scope) == 1
+
+            print("PASS: Repeated inference prevention")
+            print("PASS: Insight identity preservation")
+            print("PASS: Original generation timestamp preserved")
+            print("PASS: Idempotent insight replay")
+
+            print(f"\nModel: {first['model']}")
+            print(f"Prompt: {first['prompt_version']}")
+            print(f"Insight ID: {first['insight_id']}")
+            print(f"Summary: {first['summary']}")
+            print(f"Suggested action: {first['suggested_action']}")
+
+            print("\nGenerated insights: 1")
+            print("Referenced anomalies: 3")
+
+        finally:
+            collection.delete_many(scope)
+
+            database[ANOMALIES_COLLECTION].delete_many(
+                scope,
+            )
+
+            database[CHAT_COLLECTION].delete_many(
+                scope,
+            )
+
+            assert collection.count_documents(scope) == 0
+
+            assert (
+                database[ANOMALIES_COLLECTION].count_documents(
+                    scope,
+                )
+                == 0
+            )
+
+            assert database[CHAT_COLLECTION].count_documents(scope) == 0
+
+            print("PASS: Test data cleanup")
+
+        print("MongoDB and Ollama integration: PASS")
