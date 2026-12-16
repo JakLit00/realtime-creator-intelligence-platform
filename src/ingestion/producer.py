@@ -9,6 +9,7 @@ from confluent_kafka import (
     Producer,
 )
 
+from src.common.topics import EVENT_TOPICS, event_partition_key
 from src.common.validation import validate_event
 
 BOOTSTRAP_SERVERS = "kafka:9092"
@@ -16,13 +17,6 @@ BOOTSTRAP_SERVERS = "kafka:9092"
 QUEUE_WAIT_TIMEOUT = 1.0
 QUEUE_POLL_INTERVAL = 0.1
 FLUSH_TIMEOUT = 35.0
-
-EVENT_TOPICS = {
-    "chat.signal": "creator.chat.signals.v1",
-    "stream.snapshot": "creator.stream.snapshots.v1",
-    "source.health": "creator.source.health.v1",
-    "dead.letter": "creator.dlq.v1",
-}
 
 
 class ProducerError(RuntimeError):
@@ -63,10 +57,7 @@ def serialize_event(
     event_type = event["event_type"]
     topic = EVENT_TOPICS[event_type]
 
-    if event_type == "source.health":
-        partition_key = event["payload"]["source_session_id"]
-    else:
-        partition_key = event["channel_id"] or event["event_id"]
+    partition_key = event_partition_key(event)
 
     value = json.dumps(
         event,
