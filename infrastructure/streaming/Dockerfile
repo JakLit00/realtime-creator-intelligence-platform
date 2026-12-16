@@ -63,6 +63,7 @@ ENV SPARK_CONF_DIR=/opt/spark-conf \
 COPY src/__init__.py /app/src/__init__.py
 COPY src/common/ /app/src/common/
 COPY src/streaming/ /app/src/streaming/
+COPY src/serving/ /app/src/serving/
 COPY contracts/ /app/contracts/
 
 USER 10001:10001
@@ -70,4 +71,4 @@ USER 10001:10001
 LABEL org.opencontainers.image.title="Creator Intelligence Streaming" \
     org.opencontainers.image.source="https://github.com/JakLit00/realtime-creator-intelligence-platform"
 
-CMD ["python", "-c", "import pyspark; print(pyspark.__version__)"]
+CMD ["python", "-m", "src.streaming.main", "--check"]

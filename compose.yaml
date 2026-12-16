@@ -181,10 +181,16 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
+      mongodb:
+        condition: service_healthy
 
     environment:
+      TZ: "UTC"
       KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
       PYSPARK_SUBMIT_ARGS: "--master local[4] --driver-memory 2g pyspark-shell"
+
+    secrets:
+      - mongo_writer
 
     volumes:
       - spark-checkpoints:/app/checkpoints

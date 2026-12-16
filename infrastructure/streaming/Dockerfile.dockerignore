@@ -9,6 +9,8 @@ src/**
 !src/common/**
 !src/streaming/
 !src/streaming/**
+!src/serving/
+!src/serving/**
 
 !contracts/
 !contracts/**
