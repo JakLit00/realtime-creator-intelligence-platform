@@ -83,14 +83,27 @@ def read_kafka_source(
     spark: SparkSession,
     bootstrap_servers: str,
     max_offsets_per_trigger: int = MAX_OFFSETS_PER_TRIGGER,
+    *,
+    topics: tuple[str, ...] | None = None,
 ) -> DataFrame:
     if max_offsets_per_trigger <= 0:
         raise ValueError("Maximum offsets per trigger must be positive.")
 
+    selected_topics = tuple(INPUT_TOPIC_TYPES) if topics is None else topics
+
+    if not selected_topics:
+        raise ValueError("At least one input topic is required.")
+
+    if len(set(selected_topics)) != len(selected_topics):
+        raise ValueError("Duplicate input topics.")
+
+    if any(topic not in INPUT_TOPIC_TYPES for topic in selected_topics):
+        raise ValueError("Unsupported input topic.")
+
     return (
         spark.readStream.format("kafka")
         .option("kafka.bootstrap.servers", bootstrap_servers)
-        .option("subscribe", ",".join(INPUT_TOPIC_TYPES))
+        .option("subscribe", ",".join(selected_topics))
         .option("startingOffsets", "earliest")
         .option("failOnDataLoss", "true")
         .option("kafka.allow.auto.create.topics", "false")
