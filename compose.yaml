@@ -86,6 +86,71 @@ services:
       retries: 5
       start_period: 60s
 
+  ingestion:
+    image: creator-ingestion:dev
+
+    build:
+      context: .
+      dockerfile: infrastructure/ingestion/Dockerfile
+
+    profiles:
+      - ingestion
+
+    restart: "no"
+    init: true
+
+    mem_limit: 3g
+    cpus: 4.0
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+
+    environment:
+      INGESTION_CHANNEL_IDS: "${INGESTION_CHANNEL_IDS:-}"
+      INGESTION_QUEUE_CAPACITY: "1024"
+      KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+
+    secrets:
+      - mongo_reader
+
+    volumes:
+      - type: bind
+        source: ./.cache/huggingface/hub
+        target: /app/hf/hub
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./artifacts/ml/classifier.v1.json
+        target: /app/artifacts/ml/classifier.v1.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+    command:
+      - python
+      - -m
+      - src.ingestion.main
+      - --check
+
 volumes:
   kafka-data:
   mongodb-data:

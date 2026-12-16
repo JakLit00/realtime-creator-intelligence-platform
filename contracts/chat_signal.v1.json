@@ -66,6 +66,7 @@
             "TECHNICAL_ISSUE",
             "POSITIVE_FEEDBACK",
             "NEGATIVE_FEEDBACK",
+            "REACTION",
             "OTHER",
             "UNCLASSIFIED"
           ]

@@ -158,3 +158,34 @@ def test_snapshot_invalid_timestamp(
             stream,
             NOW - timedelta(seconds=30),
         )
+
+
+@pytest.mark.parametrize(
+    "intent",
+    [
+        "QUESTION",
+        "CONTENT_REQUEST",
+        "TECHNICAL_ISSUE",
+        "POSITIVE_FEEDBACK",
+        "NEGATIVE_FEEDBACK",
+        "REACTION",
+        "OTHER",
+    ],
+)
+def test_supported_classification_intents(
+    message: ChatMessage,
+    intent: str,
+) -> None:
+    event = build_chat_signal(
+        message,
+        Classification(
+            intent=intent,
+            topic=("AUDIO" if intent == "TECHNICAL_ISSUE" else None),
+            confidence=0.95,
+            model_version="test-v1",
+        ),
+        NOW,
+    )
+
+    assert event["payload"]["intent"] == intent
+    assert message.text not in json.dumps(event)

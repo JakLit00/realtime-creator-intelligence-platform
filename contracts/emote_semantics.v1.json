@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Emote Semantics v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reaction",
+    "sentiment",
+    "confidence",
+    "context_dependent"
+  ],
+  "properties": {
+    "reaction": {
+      "type": "string",
+      "enum": [
+        "APPROVAL",
+        "DISAPPROVAL",
+        "EXCITEMENT",
+        "LAUGHTER",
+        "SADNESS",
+        "ANGER",
+        "BOREDOM",
+        "FEAR",
+        "SURPRISE",
+        "SARCASM",
+        "NEUTRAL",
+        "UNKNOWN"
+      ]
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "NEUTRAL",
+        "AMBIGUOUS",
+        "UNKNOWN"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "context_dependent": {
+      "type": "boolean"
+    }
+  }
+}

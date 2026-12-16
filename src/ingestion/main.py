@@ -1,0 +1,113 @@
+import argparse
+from datetime import UTC, datetime
+
+from confluent_kafka.admin import AdminClient
+
+from src.ingestion.chat import ChatMessage
+from src.ingestion.config import GatewayConfig, load_config
+from src.ingestion.events import build_chat_signal
+from src.ingestion.producer import EVENT_TOPICS
+from src.ingestion.source_health import utc_timestamp
+from src.nlp.runtime import initialize_nlp
+
+
+class StartupError(RuntimeError):
+    pass
+
+
+def check_kafka(config: GatewayConfig) -> None:
+    admin = AdminClient(
+        {
+            "bootstrap.servers": config.bootstrap_servers,
+        }
+    )
+
+    metadata = admin.list_topics(timeout=10)
+
+    expected_topics = set(EVENT_TOPICS.values())
+
+    for topic_name in expected_topics:
+        topic = metadata.topics.get(topic_name)
+
+        if topic is None or topic.error is not None or not topic.partitions:
+            raise StartupError("Required Kafka topic unavailable.")
+
+        for partition in topic.partitions.values():
+            if partition.error is not None or partition.leader < 0:
+                raise StartupError("Kafka partition unavailable.")
+
+    print("Kafka topics:", len(expected_topics))
+    print("Kafka readiness: PASS")
+
+
+def check_runtime(config: GatewayConfig) -> None:
+    check_kafka(config)
+
+    runtime = initialize_nlp(config.channel_ids)
+
+    print("Configured channels:", len(config.channel_ids))
+    print("Cached emotes:", len(runtime.cache))
+    print("Usable emotes:", runtime.cache.usable_count)
+
+    now = datetime.now(UTC)
+
+    messages = [
+        ChatMessage(
+            event_id=f"startup-check-{index}",
+            channel_id=config.channel_ids[0],
+            event_time=utc_timestamp(now),
+            text=text,
+        )
+        for index, text in enumerate(
+            [
+                "Your mic is muted",
+                "Play Minecraft next",
+                "What game is this?",
+            ]
+        )
+    ]
+
+    classifications = runtime.classifier(messages)
+
+    for message, classification in zip(
+        messages,
+        classifications,
+        strict=True,
+    ):
+        build_chat_signal(
+            message,
+            classification,
+            now,
+            source="synthetic",
+        )
+
+    print("Validated signals:", len(classifications))
+    print("NLP readiness: PASS")
+    print("Gateway startup check: PASS")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        required=True,
+        help="Validate runtime without consuming Twitch chat.",
+    )
+
+    parser.parse_args()
+
+    try:
+        config = load_config()
+        check_runtime(config)
+
+    except Exception as error:
+        print(f"Gateway startup failed: {type(error).__name__}")
+        return 1
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

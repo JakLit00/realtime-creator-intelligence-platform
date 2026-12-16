@@ -1,0 +1,700 @@
+{"example_id": "train-question-001", "split": "train", "text": "what game is this?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-002", "split": "train", "text": "rank rn?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-003", "split": "train", "text": "how old is that save file?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-004", "split": "train", "text": "which mode are we watching?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-005", "split": "train", "text": "does that sword scale with strength?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-006", "split": "train", "text": "what's the name of the track?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-007", "split": "train", "text": "who's on the other team?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-008", "split": "train", "text": "when did this season start?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-009", "split": "train", "text": "is the expansion free?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-010", "split": "train", "text": "how many rounds are left?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-011", "split": "train", "text": "what's your mouse dpi?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-012", "split": "train", "text": "where is the quest giver?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-013", "split": "train", "text": "why does the timer reset here?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-014", "split": "train", "text": "are those bots?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-015", "split": "train", "text": "what server region is this?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-016", "split": "train", "text": "what is the yellow bar for?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-017", "split": "train", "text": "how long is the campaign?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-018", "split": "train", "text": "who made that mod?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-019", "split": "train", "text": "is there a vod for yesterday?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-020", "split": "train", "text": "which patch is live?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-021", "split": "train", "text": "what was your previous best time?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-022", "split": "train", "text": "what build are you running?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-023", "split": "train", "text": "what's the prize pool?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-024", "split": "train", "text": "do you use a controller?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-025", "split": "train", "text": "what are the rules of this challenge?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-026", "split": "train", "text": "is this the first boss?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-027", "split": "train", "text": "how much mana does that cost?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-028", "split": "train", "text": "what does the debuff do?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-029", "split": "train", "text": "can enemies climb walls?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-030", "split": "train", "text": "where did that item drop?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-031", "split": "train", "text": "who's casting the match?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-032", "split": "train", "text": "what time do drops end?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-033", "split": "train", "text": "is that a custom map?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-034", "split": "train", "text": "how many players fit in a lobby?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-035", "split": "train", "text": "which chapter are we on?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-036", "split": "train", "text": "when is the next tournament?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-037", "split": "train", "text": "what did the npc say?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-038", "split": "train", "text": "are you playing on pc?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-039", "split": "train", "text": "how does armor work here?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-040", "split": "train", "text": "what is your highest rank?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-041", "split": "train", "text": "what happens when the meter fills?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-042", "split": "train", "text": "which team won earlier?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-043", "split": "train", "text": "what speedrun category is this?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-044", "split": "train", "text": "what's the cooldown on that ult?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-045", "split": "train", "text": "is friendly fire enabled?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-046", "split": "train", "text": "where can i find the leaderboard?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-047", "split": "train", "text": "how much storage does the game need?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-048", "split": "train", "text": "which headset model is that?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-049", "split": "train", "text": "did the new update launch yet?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-050", "split": "train", "text": "what's the current score?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-051", "split": "train", "text": "is there a spectator mode?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-052", "split": "train", "text": "how do you unlock that skin?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-053", "split": "train", "text": "who voices the main character?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-054", "split": "train", "text": "which route is faster?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-055", "split": "train", "text": "how much health does the dragon have?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-056", "split": "train", "text": "is this game cross platform?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-057", "split": "train", "text": "what's the release date?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-058", "split": "train", "text": "what resolution are you playing at?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-059", "split": "train", "text": "why are there two checkpoints?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-question-060", "split": "train", "text": "does that perk stack?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-001", "split": "train", "text": "play some minecraft next", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-002", "split": "train", "text": "switch to ranked after this", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-003", "split": "train", "text": "please try the new hero", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-004", "split": "train", "text": "show us the replay", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-005", "split": "train", "text": "do a setup tour someday", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-006", "split": "train", "text": "let chat choose the map", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-007", "split": "train", "text": "bring back the cooking streams", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-008", "split": "train", "text": "try a melee only run", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-009", "split": "train", "text": "react to the new trailer", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-010", "split": "train", "text": "can we get a chess stream?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-011", "split": "train", "text": "put the finals on after this", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-012", "split": "train", "text": "go explore the cave", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-013", "split": "train", "text": "use the shotgun next round", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-014", "split": "train", "text": "make a weapon tier list", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-015", "split": "train", "text": "play with viewers later", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-016", "split": "train", "text": "give the horror game a shot", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-017", "split": "train", "text": "start the dlc tonight", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-018", "split": "train", "text": "do a speedrun of this", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-019", "split": "train", "text": "show your keybinds on stream", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-020", "split": "train", "text": "invite a guest for the next segment", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-021", "split": "train", "text": "try the community levels", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-022", "split": "train", "text": "open those packs", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-023", "split": "train", "text": "please finish the side quest", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-024", "split": "train", "text": "switch to survival mode", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-025", "split": "train", "text": "let's see the secret ending", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-026", "split": "train", "text": "run the tutorial for newbies", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-027", "split": "train", "text": "play the sequel tomorrow", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-028", "split": "train", "text": "pick a random loadout", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-029", "split": "train", "text": "show off the photo mode", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-030", "split": "train", "text": "try playing as a support", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-031", "split": "train", "text": "do another charity stream", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-032", "split": "train", "text": "watch the match highlights", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-033", "split": "train", "text": "go back to the first game", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-034", "split": "train", "text": "build a base with chat", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-035", "split": "train", "text": "could we have a q&a?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-036", "split": "train", "text": "use the old patch for one match", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-037", "split": "train", "text": "show the scoreboard after this", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-038", "split": "train", "text": "do more art streams", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-039", "split": "train", "text": "queue some casual games", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-040", "split": "train", "text": "read the patch notes out loud", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-041", "split": "train", "text": "try that silly costume", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-042", "split": "train", "text": "play a round without armor", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-043", "split": "train", "text": "show us the map editor", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-044", "split": "train", "text": "put on the soundtrack during the break", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-045", "split": "train", "text": "make a guide for this boss", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-046", "split": "train", "text": "run another viewer tournament", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-047", "split": "train", "text": "can we see your practice routine?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-048", "split": "train", "text": "give the indie demo a try", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-049", "split": "train", "text": "please play a rhythm game", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-050", "split": "train", "text": "start a fresh character", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-051", "split": "train", "text": "do a blind playthrough", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-052", "split": "train", "text": "visit the snowy area next", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-053", "split": "train", "text": "let's watch some funny clips", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-054", "split": "train", "text": "show the other ending too", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-055", "split": "train", "text": "try a no damage challenge", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-056", "split": "train", "text": "play the co-op campaign", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-057", "split": "train", "text": "check out the fan made mod", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-058", "split": "train", "text": "do a retro gaming night", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-059", "split": "train", "text": "bring your friend into the lobby", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-content_request-060", "split": "train", "text": "test the experimental weapon", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-001", "split": "train", "text": "love today's stream", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-002", "split": "train", "text": "your commentary is excellent", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-003", "split": "train", "text": "this series is so fun to watch", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-004", "split": "train", "text": "you're really good at explaining this", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-005", "split": "train", "text": "great choice of game tonight", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-006", "split": "train", "text": "the new format works so well", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-007", "split": "train", "text": "always enjoy hanging out in your streams", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-008", "split": "train", "text": "your tutorials have helped me a ton", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-009", "split": "train", "text": "this is my favorite stream lately", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-010", "split": "train", "text": "love how welcoming the community is", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-011", "split": "train", "text": "your energy makes this entertaining", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-012", "split": "train", "text": "the pacing today is perfect", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-013", "split": "train", "text": "really appreciate the effort you put in", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-014", "split": "train", "text": "you make this game look interesting", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-015", "split": "train", "text": "the stream setup looks great", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-016", "split": "train", "text": "your decision making is consistently impressive", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-017", "split": "train", "text": "this event is really well organized", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-018", "split": "train", "text": "the jokes tonight are genuinely funny", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-019", "split": "train", "text": "you are a fantastic host", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-020", "split": "train", "text": "the quality of this series keeps improving", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-021", "split": "train", "text": "i like how you handle losses", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-022", "split": "train", "text": "your analysis is so insightful", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-023", "split": "train", "text": "great job explaining the patch", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-024", "split": "train", "text": "this is quality content", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-025", "split": "train", "text": "love the creative direction of the channel", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-026", "split": "train", "text": "your streams always brighten my day", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-027", "split": "train", "text": "the new overlay looks professional", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-028", "split": "train", "text": "you've been an excellent teammate all session", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-029", "split": "train", "text": "your coaching is actually useful", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-030", "split": "train", "text": "really enjoy the chill vibe here", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-031", "split": "train", "text": "i like the balance between games and chatting", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-032", "split": "train", "text": "your strategy explanations are clear", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-033", "split": "train", "text": "the whole stream has been a treat", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-034", "split": "train", "text": "glad you chose this game", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-035", "split": "train", "text": "your gameplay is a pleasure to watch", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-036", "split": "train", "text": "the community events are always a highlight", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-037", "split": "train", "text": "this is exactly what i hoped this series would be", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-038", "split": "train", "text": "your sense of humor is great", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-039", "split": "train", "text": "the way you teach beginners is refreshing", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-040", "split": "train", "text": "excellent work on the production today", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-041", "split": "train", "text": "you keep the boring parts engaging", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-042", "split": "train", "text": "i'm enjoying every minute of this stream", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-043", "split": "train", "text": "the commentary adds a lot to the match", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-044", "split": "train", "text": "this has been a great stream from start to finish", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-045", "split": "train", "text": "your consistency is impressive", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-046", "split": "train", "text": "love the way you interact with chat", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-047", "split": "train", "text": "the challenges you pick are really creative", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-048", "split": "train", "text": "your reviews are always thoughtful", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-049", "split": "train", "text": "you have a knack for making this fun", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-050", "split": "train", "text": "this new segment is a keeper", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-051", "split": "train", "text": "the stream feels polished tonight", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-052", "split": "train", "text": "really solid explanations all afternoon", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-053", "split": "train", "text": "your attitude is a big reason i watch", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-054", "split": "train", "text": "this content never gets old for me", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-055", "split": "train", "text": "your team coordination has been excellent today", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-056", "split": "train", "text": "i appreciate that you don't rush the story", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-057", "split": "train", "text": "great stream as usual", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-058", "split": "train", "text": "the mix of topics is working brilliantly", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-059", "split": "train", "text": "you've made a really enjoyable channel", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-positive_feedback-060", "split": "train", "text": "your preparation for this event shows", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-001", "split": "train", "text": "this stream is boring today", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-002", "split": "train", "text": "not enjoying the new format", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-003", "split": "train", "text": "your commentary is distracting", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-004", "split": "train", "text": "the tutorial is really confusing", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-005", "split": "train", "text": "this series has become repetitive", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-006", "split": "train", "text": "the jokes are getting old", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-007", "split": "train", "text": "your pacing is too slow", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-008", "split": "train", "text": "the old streams were better", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-009", "split": "train", "text": "not a fan of this choice of game", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-010", "split": "train", "text": "your explanations aren't helping", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-011", "split": "train", "text": "the event feels badly organized", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-012", "split": "train", "text": "this content is getting stale", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-013", "split": "train", "text": "the stream feels low effort lately", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-014", "split": "train", "text": "i'm disappointed with this playthrough", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-015", "split": "train", "text": "the chat segments drag on too long", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-016", "split": "train", "text": "your strategy advice is pretty bad", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-017", "split": "train", "text": "this has been painful to watch", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-018", "split": "train", "text": "the new overlay is ugly", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-019", "split": "train", "text": "your hosting feels unprepared", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-020", "split": "train", "text": "this format isn't working for me", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-021", "split": "train", "text": "the challenges aren't interesting anymore", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-022", "split": "train", "text": "i dislike how you handle the audience", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-023", "split": "train", "text": "your constant interruptions are annoying", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-024", "split": "train", "text": "this is far less entertaining than usual", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-025", "split": "train", "text": "the gameplay has been sloppy all day", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-026", "split": "train", "text": "this series feels like filler content", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-027", "split": "train", "text": "your team calls have been poor", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-028", "split": "train", "text": "the commentary ruins the experience", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-029", "split": "train", "text": "i'm not enjoying the direction of the channel", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-030", "split": "train", "text": "your coaching isn't useful", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-031", "split": "train", "text": "this event hasn't met my expectations", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-032", "split": "train", "text": "the whole stream feels rushed", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-033", "split": "train", "text": "the presentation is a mess", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-034", "split": "train", "text": "the humor feels forced", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-035", "split": "train", "text": "you're not explaining the important parts", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-036", "split": "train", "text": "this content isn't worth my time today", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-037", "split": "train", "text": "your coverage is one sided", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-038", "split": "train", "text": "the channel is losing its charm", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-039", "split": "train", "text": "the discussion feels pointless", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-040", "split": "train", "text": "not impressed with the overall performance", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-041", "split": "train", "text": "the stream lacks variety", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-042", "split": "train", "text": "your approach to the game is frustrating", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-043", "split": "train", "text": "the segments are too disjointed", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-044", "split": "train", "text": "the production looks cheap", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-045", "split": "train", "text": "this playthrough keeps going in circles", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-046", "split": "train", "text": "the new series is a downgrade", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-047", "split": "train", "text": "the stream has no energy", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-048", "split": "train", "text": "your reviews are too shallow", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-049", "split": "train", "text": "the way you talk over guests is irritating", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-050", "split": "train", "text": "i don't like the new schedule", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-051", "split": "train", "text": "the session has been underwhelming", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-052", "split": "train", "text": "this broadcast is dragging", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-053", "split": "train", "text": "your choice of topics feels lazy", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-054", "split": "train", "text": "the tutorials are worse than before", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-055", "split": "train", "text": "the event commentary is tedious", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-056", "split": "train", "text": "the stream feels less welcoming lately", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-057", "split": "train", "text": "i preferred the previous layout", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-058", "split": "train", "text": "your gameplay advice is misleading", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-059", "split": "train", "text": "the format is getting predictable", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-negative_feedback-060", "split": "train", "text": "this is my least favorite series on the channel", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-001", "split": "train", "text": "NOOO the boss survived", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-002", "split": "train", "text": "OMG that explosion", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-003", "split": "train", "text": "LETS GOOO WE WON", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-004", "split": "train", "text": "what just happened lol", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-005", "split": "train", "text": "LMAO the horse flew away", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-006", "split": "train", "text": "oh no not the lava", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-007", "split": "train", "text": "HE GOT THE DROP", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-008", "split": "train", "text": "that jumpscare got me", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-009", "split": "train", "text": "rip the village", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-010", "split": "train", "text": "holy the timer hit zero", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-011", "split": "train", "text": "ouch that fall", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-012", "split": "train", "text": "bruh he fell through the floor", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-013", "split": "train", "text": "YES THE DOOR OPENED", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-014", "split": "train", "text": "i'm dying at that ragdoll", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-015", "split": "train", "text": "no way that actually dropped", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-016", "split": "train", "text": "WW", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-017", "split": "train", "text": "LL", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-018", "split": "train", "text": "KEKW", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-019", "split": "train", "text": "Sadge", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-020", "split": "train", "text": "PogChamp", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-021", "split": "train", "text": "HAHAHAHA", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-022", "split": "train", "text": "the crowd went wild omg", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-023", "split": "train", "text": "oh my god the car flipped", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-024", "split": "train", "text": "o7 fallen soldier", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-025", "split": "train", "text": "AAAA the spider", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-026", "split": "train", "text": "yesss final phase", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-027", "split": "train", "text": "F in chat for the horse", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-028", "split": "train", "text": "the betrayal omg", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-029", "split": "train", "text": "i can't stop laughing at that npc", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-030", "split": "train", "text": "NO NOT THE DOG", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-031", "split": "train", "text": "the whole bridge collapsed LOL", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-032", "split": "train", "text": "bro the cannon just vanished", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-033", "split": "train", "text": "my heart stopped for a second", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-034", "split": "train", "text": "we are so back", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-035", "split": "train", "text": "it's over boys", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-036", "split": "train", "text": "HOLY MOLY", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-037", "split": "train", "text": "that ending made me tear up", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-038", "split": "train", "text": "i actually jumped", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-039", "split": "train", "text": "the comeback is happening", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-040", "split": "train", "text": "that plot twist though", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-041", "split": "train", "text": "RIP", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-042", "split": "train", "text": "what a relief the door was open", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-043", "split": "train", "text": "the dragon is awake oh no", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-044", "split": "train", "text": "we made it out!", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-045", "split": "train", "text": "hahaha he got launched", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-046", "split": "train", "text": "the cat just walked into frame aww", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-047", "split": "train", "text": "that was terrifying", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-048", "split": "train", "text": "the underdog won!!", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-049", "split": "train", "text": "i'm crying at this cutscene", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-050", "split": "train", "text": "noooo so close", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-051", "split": "train", "text": "wow the entire room changed", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-052", "split": "train", "text": "i gasped when the screen went red", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-053", "split": "train", "text": "that's hilarious the npc is dancing", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-054", "split": "train", "text": "the mascot fell over lool", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-055", "split": "train", "text": "everybody panic", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-056", "split": "train", "text": "we got the legendary!!", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-057", "split": "train", "text": "the music kicked in holy", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-058", "split": "train", "text": "the wall moved WHAT", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-059", "split": "train", "text": "phew that was close", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-reaction-060", "split": "train", "text": "the timer stopped at one second OMG", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-001", "split": "train", "text": "hey chat", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-002", "split": "train", "text": "just got home", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-003", "split": "train", "text": "lurk", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-004", "split": "train", "text": "brb getting water", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-005", "split": "train", "text": "good morning everyone", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-006", "split": "train", "text": "i'm eating noodles", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-007", "split": "train", "text": "back from the gym", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-008", "split": "train", "text": "happy saturday", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-009", "split": "train", "text": "first time here", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-010", "split": "train", "text": "my cat is asleep", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-011", "split": "train", "text": "watching on my phone", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-012", "split": "train", "text": "it's raining outside", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-013", "split": "train", "text": "i have work tomorrow", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-014", "split": "train", "text": "same here", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-015", "split": "train", "text": "yep", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-016", "split": "train", "text": "fair enough", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-017", "split": "train", "text": "i own that game too", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-018", "split": "train", "text": "it's almost noon here", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-019", "split": "train", "text": "i played it on console", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-020", "split": "train", "text": "back in five", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-021", "split": "train", "text": "my coffee is ready", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-022", "split": "train", "text": "i missed the opening segment", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-023", "split": "train", "text": "hello from canada", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-024", "split": "train", "text": "my dinner is in the oven", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-025", "split": "train", "text": "the game came out last year", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-026", "split": "train", "text": "i usually play on weekends", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-027", "split": "train", "text": "the red team has three players", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-028", "split": "train", "text": "i remember this map", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-029", "split": "train", "text": "my controller is charging", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-030", "split": "train", "text": "i have that skin", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-031", "split": "train", "text": "good night everyone", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-032", "split": "train", "text": "heading to bed soon", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-033", "split": "train", "text": "i'm here for the drops", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-034", "split": "train", "text": "my bus is late", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-035", "split": "train", "text": "i've been lurking all morning", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-036", "split": "train", "text": "the next round starts at eight", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-037", "split": "train", "text": "i took the day off", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-038", "split": "train", "text": "my dog is on my lap", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-039", "split": "train", "text": "i'm using headphones", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-040", "split": "train", "text": "today is my day off", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-041", "split": "train", "text": "that is the blue version", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-042", "split": "train", "text": "i have two monitors", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-043", "split": "train", "text": "the patch notes are on the website", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-044", "split": "train", "text": "i'm waiting for my lunch", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-045", "split": "train", "text": "my exam is next week", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-046", "split": "train", "text": "we are on chapter three", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-047", "split": "train", "text": "i bought the standard edition", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-048", "split": "train", "text": "i live near the coast", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-049", "split": "train", "text": "back after a snack", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-050", "split": "train", "text": "welcome everyone", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-051", "split": "train", "text": "i play on the eu server", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-052", "split": "train", "text": "the boss has two health bars", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-053", "split": "train", "text": "my keyboard is wireless", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-054", "split": "train", "text": "there are four matches today", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-055", "split": "train", "text": "i'm visiting family this weekend", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-056", "split": "train", "text": "i have the same mouse", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-057", "split": "train", "text": "i'll be here until dinner", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-058", "split": "train", "text": "the dlc is installed on my pc", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-059", "split": "train", "text": "i'm watching from the sofa", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-other-060", "split": "train", "text": "see you tomorrow chat", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-001", "split": "train", "text": "your mic is muted", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-002", "split": "train", "text": "we can't hear your voice", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-003", "split": "train", "text": "game audio is way too loud", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-004", "split": "train", "text": "there is a nasty echo", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-005", "split": "train", "text": "your microphone keeps cutting out", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-006", "split": "train", "text": "sound is only on the left", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-007", "split": "train", "text": "the music is overpowering your speech", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-008", "split": "train", "text": "your audio is crackling", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-009", "split": "train", "text": "there's a loud hum on the feed", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-010", "split": "train", "text": "mic volume is too low", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-011", "split": "train", "text": "your voice sounds distorted", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-012", "split": "train", "text": "the game has no sound", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-013", "split": "train", "text": "the audio is out of sync with the picture", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-014", "split": "train", "text": "we can hear your speakers through the mic", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-015", "split": "train", "text": "the alerts are deafening", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-016", "split": "train", "text": "stream picture is blurry", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-017", "split": "train", "text": "facecam is frozen", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-018", "split": "train", "text": "black screen but sound works", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-019", "split": "train", "text": "the gameplay capture is missing", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-020", "split": "train", "text": "the image keeps flickering", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-021", "split": "train", "text": "your webcam is upside down", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-022", "split": "train", "text": "the stream looks really pixelated", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-023", "split": "train", "text": "video is running at a very low frame rate", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-024", "split": "train", "text": "the colors are completely washed out", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-025", "split": "train", "text": "half the game is cropped out", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-026", "split": "train", "text": "your camera is blocking the entire screen", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-027", "split": "train", "text": "the picture is stretched sideways", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-028", "split": "train", "text": "the video stutters during movement", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-029", "split": "train", "text": "facecam is out of focus", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-030", "split": "train", "text": "the stream resolution just dropped", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-031", "split": "train", "text": "stream keeps buffering", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-032", "split": "train", "text": "the live player won't load", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-033", "split": "train", "text": "broadcast keeps disconnecting", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-034", "split": "train", "text": "i'm getting playback network errors", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-035", "split": "train", "text": "stream dropped again", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-036", "split": "train", "text": "the feed keeps reconnecting", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-037", "split": "train", "text": "loading wheel every few seconds", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-038", "split": "train", "text": "can't establish a connection to the live feed", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-039", "split": "train", "text": "the player keeps timing out", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-040", "split": "train", "text": "stream went offline mid sentence", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-041", "split": "train", "text": "the broadcast stops and then comes back", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-042", "split": "train", "text": "live feed is stuck at loading", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-043", "split": "train", "text": "the connection to the stream keeps resetting", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-044", "split": "train", "text": "the stream won't start even after refreshing", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-045", "split": "train", "text": "live playback repeatedly loses connection", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-046", "split": "train", "text": "sub alerts aren't appearing", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-047", "split": "train", "text": "the chat overlay is broken", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-048", "split": "train", "text": "the score widget is stuck", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-049", "split": "train", "text": "the stream title won't update", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-050", "split": "train", "text": "the poll button is not working", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-051", "split": "train", "text": "your timer widget stopped counting", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-052", "split": "train", "text": "the chat bot isn't responding", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-053", "split": "train", "text": "the scene transition failed", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-054", "split": "train", "text": "the overlay is displaying the wrong layout", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-055", "split": "train", "text": "captions are missing from the stream", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-056", "split": "train", "text": "the input display is stuck", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-057", "split": "train", "text": "channel rewards aren't registering", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-058", "split": "train", "text": "the command link is broken", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-059", "split": "train", "text": "your event progress counter isn't moving", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "train-technical_issue-060", "split": "train", "text": "the notification widget keeps repeating the same alert", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-001", "split": "validation", "text": "what's the difference between normal and hardcore?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-002", "split": "validation", "text": "any idea how matchmaking works here?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-003", "split": "validation", "text": "was that a scripted encounter?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-004", "split": "validation", "text": "where's the schedule posted?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-005", "split": "validation", "text": "how many retries have you used?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-006", "split": "validation", "text": "is the bracket single elimination?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-007", "split": "validation", "text": "what's the point of those coins?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-008", "split": "validation", "text": "which ability did you level first?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-009", "split": "validation", "text": "what language is the voice acting in?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-010", "split": "validation", "text": "is the map randomly generated?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-011", "split": "validation", "text": "can that enemy heal itself?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-012", "split": "validation", "text": "when do the weekly missions refresh?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-013", "split": "validation", "text": "who holds the record for this route?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-014", "split": "validation", "text": "what's the max party size?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-015", "split": "validation", "text": "does the game save between phases?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-016", "split": "validation", "text": "what are those green symbols?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-017", "split": "validation", "text": "which expansion introduced this area?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-018", "split": "validation", "text": "how long is overtime?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-019", "split": "validation", "text": "is that an official tournament?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-question-020", "split": "validation", "text": "what does the difficulty modifier change?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-001", "split": "validation", "text": "would love to see a racing stream", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-002", "split": "validation", "text": "let chat vote on your next quest", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-003", "split": "validation", "text": "could you cover the new expansion?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-004", "split": "validation", "text": "spend a session learning that combo", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-005", "split": "validation", "text": "take a look at the deck list", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-006", "split": "validation", "text": "how about a trivia night?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-007", "split": "validation", "text": "please spectate the other team", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-008", "split": "validation", "text": "show how to cancel that animation", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-009", "split": "validation", "text": "try the hardest settings for one run", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-010", "split": "validation", "text": "do a blind taste test stream", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-011", "split": "validation", "text": "give us a breakdown of the fight afterward", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-012", "split": "validation", "text": "pick a different genre for tomorrow", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-013", "split": "validation", "text": "run the challenge with starter gear", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-014", "split": "validation", "text": "let's have a community puzzle night", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-015", "split": "validation", "text": "read some of the in-game lore", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-016", "split": "validation", "text": "play a few matches with inverted controls", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-017", "split": "validation", "text": "bring back the old game show segment", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-018", "split": "validation", "text": "go hunting for hidden achievements", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-019", "split": "validation", "text": "review the new cosmetics", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-content_request-020", "split": "validation", "text": "do the raid with an unusual build", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-001", "split": "validation", "text": "the whole broadcast was worth tuning in for", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-002", "split": "validation", "text": "your breakdown of the mechanics was super helpful", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-003", "split": "validation", "text": "i'm really liking the direction of this channel", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-004", "split": "validation", "text": "the way you involve the audience is brilliant", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-005", "split": "validation", "text": "this playthrough has been consistently entertaining", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-006", "split": "validation", "text": "i respect how patient you are with beginners", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-007", "split": "validation", "text": "your coverage of the competition feels balanced", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-008", "split": "validation", "text": "that new recurring segment is a great addition", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-009", "split": "validation", "text": "the amount of preparation is really paying off", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-010", "split": "validation", "text": "i'm a big fan of this quieter format", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-011", "split": "validation", "text": "the hosting is making the event much more accessible", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-012", "split": "validation", "text": "this has been the best part of my evening", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-013", "split": "validation", "text": "you've got a great way of telling stories", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-014", "split": "validation", "text": "the production team deserves credit for this show", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-015", "split": "validation", "text": "your sense of timing keeps the stream interesting", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-016", "split": "validation", "text": "i genuinely look forward to this series", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-017", "split": "validation", "text": "your commentary makes the rules easy to follow", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-018", "split": "validation", "text": "the whole session has had a lovely atmosphere", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-019", "split": "validation", "text": "you make learning this game feel approachable", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-positive_feedback-020", "split": "validation", "text": "the stream has found a really good rhythm", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-001", "split": "validation", "text": "the whole discussion felt unnecessarily drawn out", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-002", "split": "validation", "text": "i find this recurring segment uninteresting", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-003", "split": "validation", "text": "the coverage hasn't been very informative", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-004", "split": "validation", "text": "your attempts at humor aren't landing for me", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-005", "split": "validation", "text": "the stream has been a chore to follow", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-006", "split": "validation", "text": "the event could have used better preparation", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-007", "split": "validation", "text": "the commentary is taking the fun out of the match", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-008", "split": "validation", "text": "this series no longer holds my attention", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-009", "split": "validation", "text": "the explanations have been inconsistent", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-010", "split": "validation", "text": "i'm not a fan of how the community event was handled", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-011", "split": "validation", "text": "the broadcast feels padded with irrelevant bits", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-012", "split": "validation", "text": "the pace of the story is making this hard to enjoy", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-013", "split": "validation", "text": "your teaching style isn't working for me", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-014", "split": "validation", "text": "the production choices are distracting from the game", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-015", "split": "validation", "text": "the channel's recent content has been disappointing", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-016", "split": "validation", "text": "the hosting hasn't done the competition justice", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-017", "split": "validation", "text": "the new segments feel less creative", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-018", "split": "validation", "text": "this stream has been a frustrating watch", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-019", "split": "validation", "text": "i miss the quality of the earlier episodes", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-negative_feedback-020", "split": "validation", "text": "the overall atmosphere tonight feels unpleasant", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-001", "split": "validation", "text": "the train went off the rails HAHA", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-002", "split": "validation", "text": "my jaw just dropped", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-003", "split": "validation", "text": "W W W", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-004", "split": "validation", "text": "they actually tied the game!!", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-005", "split": "validation", "text": "that scream scared me so bad", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-006", "split": "validation", "text": "nooo the treasure is gone", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-007", "split": "validation", "text": "i'm wheezing at the dancing skeleton", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-008", "split": "validation", "text": "THE EGG HATCHED", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-009", "split": "validation", "text": "wait WHAT the floor is moving", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-010", "split": "validation", "text": "rip that poor little robot", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-011", "split": "validation", "text": "the boss has ANOTHER phase?!", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-012", "split": "validation", "text": "that's heartbreaking the hero died", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-013", "split": "validation", "text": "ahahaha the chicken stole it", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-014", "split": "validation", "text": "my heart is racing after that chase", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-015", "split": "validation", "text": "we survived the storm LETS GO", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-016", "split": "validation", "text": "whoa the volcano erupted", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-017", "split": "validation", "text": "the entire crowd is cheering omg", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-018", "split": "validation", "text": "the surprise cameo made me gasp", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-019", "split": "validation", "text": "pain the chest was empty", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-reaction-020", "split": "validation", "text": "i did not see that ambush coming", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-001", "split": "validation", "text": "just finished my shift", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-002", "split": "validation", "text": "i used to play this on handheld", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-003", "split": "validation", "text": "the replay is on the channel page", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-004", "split": "validation", "text": "coffee break for me", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-005", "split": "validation", "text": "my train leaves soon", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-006", "split": "validation", "text": "we've reached the halfway point of the event", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-007", "split": "validation", "text": "my roommate is making lunch", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-008", "split": "validation", "text": "i have the older edition", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-009", "split": "validation", "text": "good evening to those just joining", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-010", "split": "validation", "text": "my desk is covered in books", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-011", "split": "validation", "text": "i started watching during the raid", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-012", "split": "validation", "text": "the next match is on map two", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-013", "split": "validation", "text": "i ordered a new controller", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-014", "split": "validation", "text": "my tea is still hot", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-015", "split": "validation", "text": "i have a meeting in ten minutes", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-016", "split": "validation", "text": "the green item is from the expansion", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-017", "split": "validation", "text": "i'll catch the vod later", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-018", "split": "validation", "text": "the game is in my library", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-019", "split": "validation", "text": "my alarm is set for six", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-other-020", "split": "validation", "text": "back from walking the dog", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-001", "split": "validation", "text": "your voice sounds robotic all of a sudden", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-002", "split": "validation", "text": "only the people in the call are audible", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-003", "split": "validation", "text": "the mic level keeps jumping", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-004", "split": "validation", "text": "there's feedback when you talk", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-005", "split": "validation", "text": "the sound vanished after the break", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-006", "split": "validation", "text": "the gameplay window is solid green", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-007", "split": "validation", "text": "your camera is showing a still photo instead of video", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-008", "split": "validation", "text": "the capture gets blocky whenever you move", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-009", "split": "validation", "text": "there are horizontal lines across the picture", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-010", "split": "validation", "text": "video is stuck in a tiny corner of the layout", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-011", "split": "validation", "text": "the player keeps kicking me back to loading", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-012", "split": "validation", "text": "feed won't reconnect after the scene switch", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-013", "split": "validation", "text": "network timeout on the broadcast again", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-014", "split": "validation", "text": "the live video stops every minute then resumes", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-015", "split": "validation", "text": "loading spinner has been stuck for ages", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-016", "split": "validation", "text": "the current song display is stuck on yesterday's track", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-017", "split": "validation", "text": "the poll results won't clear from the overlay", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-018", "split": "validation", "text": "new subscriber notifications stopped triggering", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-019", "split": "validation", "text": "the bot is sending the same response over and over", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "validation-technical_issue-020", "split": "validation", "text": "chat messages aren't appearing in the on-screen widget", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-001", "split": "test", "text": "anyone know the world seed?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-002", "split": "test", "text": "which platform has the beta?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-003", "split": "test", "text": "what triggered the cutscene?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-004", "split": "test", "text": "how many keys does that door require?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-005", "split": "test", "text": "is there a level cap?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-006", "split": "test", "text": "when was that mechanic added?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-007", "split": "test", "text": "what's the tie breaker in this league?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-008", "split": "test", "text": "where did you learn that route?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-009", "split": "test", "text": "which stat affects movement speed?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-010", "split": "test", "text": "does that shield block magic too?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-011", "split": "test", "text": "who built this level?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-012", "split": "test", "text": "what's the reward for finishing the event?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-013", "split": "test", "text": "is that a rare achievement?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-014", "split": "test", "text": "how many chapters does the dlc have?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-015", "split": "test", "text": "what was the name of the last opponent?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-016", "split": "test", "text": "which slot is the healing ability bound to?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-017", "split": "test", "text": "can you trade items across servers?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-018", "split": "test", "text": "is the replay publicly available?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-019", "split": "test", "text": "how far into the story are we?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-question-020", "split": "test", "text": "what does that abbreviation mean?", "intent": "QUESTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-001", "split": "test", "text": "can we have another drawing stream?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-002", "split": "test", "text": "please revisit the detective game", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-003", "split": "test", "text": "try the arena with no upgrades", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-004", "split": "test", "text": "put the tournament replay on next", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-005", "split": "test", "text": "create a custom level live", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-006", "split": "test", "text": "open a lobby for the community", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-007", "split": "test", "text": "let the audience pick your outfit", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-008", "split": "test", "text": "how about a session on the test server?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-009", "split": "test", "text": "show the difference between the two routes", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-010", "split": "test", "text": "do a beginner friendly walkthrough", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-011", "split": "test", "text": "play the boss rush instead", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-012", "split": "test", "text": "could you check out the soundtrack album?", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-013", "split": "test", "text": "give that farming sim another chance", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-014", "split": "test", "text": "try to finish a match using only traps", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-015", "split": "test", "text": "spend a stream exploring the ocean", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-016", "split": "test", "text": "make a ranking of the new maps", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-017", "split": "test", "text": "watch the developer presentation with chat", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-018", "split": "test", "text": "let's do one more attempt at the weekly challenge", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-019", "split": "test", "text": "bring on a coach for the next stream", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-content_request-020", "split": "test", "text": "please attempt the old world record route", "intent": "CONTENT_REQUEST", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-001", "split": "test", "text": "i would recommend this channel to anyone learning the game", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-002", "split": "test", "text": "the new schedule and format are working for me", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-003", "split": "test", "text": "i appreciate the thoughtful discussion tonight", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-004", "split": "test", "text": "your coverage is why i keep coming back", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-005", "split": "test", "text": "the show feels much more focused in a good way", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-006", "split": "test", "text": "you've managed to keep this series fresh", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-007", "split": "test", "text": "the tutorials are the clearest i've seen", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-008", "split": "test", "text": "really impressed by the overall quality of today's broadcast", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-009", "split": "test", "text": "the community challenge was run beautifully", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-010", "split": "test", "text": "your explanations make complicated stuff simple", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-011", "split": "test", "text": "this stream was exactly the break i needed", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-012", "split": "test", "text": "the way you keep everyone included is lovely", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-013", "split": "test", "text": "the balance of humor and information is spot on", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-014", "split": "test", "text": "i've enjoyed the entire marathon", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-015", "split": "test", "text": "the commentary was the highlight of the event for me", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-016", "split": "test", "text": "you've created a genuinely fun place to hang out", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-017", "split": "test", "text": "i like the effort you put into planning segments", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-018", "split": "test", "text": "your handling of setbacks throughout the run was admirable", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-019", "split": "test", "text": "this is one of the most engaging series on the channel", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-positive_feedback-020", "split": "test", "text": "i'd happily watch this format again every week", "intent": "POSITIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-001", "split": "test", "text": "i expected much better coverage of the finals", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-002", "split": "test", "text": "the show has lost what made it enjoyable", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-003", "split": "test", "text": "the new format makes it harder to follow the content", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-004", "split": "test", "text": "your explanations leave beginners more confused", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-005", "split": "test", "text": "the community challenge felt poorly planned", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-006", "split": "test", "text": "this series has become too predictable for me", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-007", "split": "test", "text": "i didn't get much value from today's tutorial", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-008", "split": "test", "text": "the stream keeps revisiting the same tired topics", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-009", "split": "test", "text": "the presentation doesn't do the game justice", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-010", "split": "test", "text": "i'm disappointed in how little effort went into the event", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-011", "split": "test", "text": "the commentary was my least favorite part of the broadcast", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-012", "split": "test", "text": "your approach to explaining the rules needs work", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-013", "split": "test", "text": "i find the new discussion format rather tedious", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-014", "split": "test", "text": "the show feels unfocused compared with last month", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-015", "split": "test", "text": "the constant side conversations made the stream hard to enjoy", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-016", "split": "test", "text": "i don't think this segment deserves a regular slot", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-017", "split": "test", "text": "the overall quality of the broadcast has dropped", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-018", "split": "test", "text": "this coverage feels superficial and repetitive", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-019", "split": "test", "text": "i'd rather watch the previous format than this one", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-negative_feedback-020", "split": "test", "text": "the stream hasn't been entertaining enough to keep me watching", "intent": "NEGATIVE_FEEDBACK", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-001", "split": "test", "text": "THEY FOUND THE EXIT!!", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-002", "split": "test", "text": "lmao the boat sank before it left", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-003", "split": "test", "text": "oh god the monster is behind the door", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-004", "split": "test", "text": "the final whistle NOOO", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-005", "split": "test", "text": "i nearly spilled my drink at that reveal", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-006", "split": "test", "text": "that little farewell scene got me crying", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-007", "split": "test", "text": "bruh the statue came alive", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-008", "split": "test", "text": "the whole arena just exploded WHAT", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-009", "split": "test", "text": "the trophy slipped out of his hands rip", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-010", "split": "test", "text": "i'm laughing so hard at the broken physics", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-011", "split": "test", "text": "YES the rescue team arrived", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-012", "split": "test", "text": "my stomach dropped when the countdown began", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-013", "split": "test", "text": "no shot the rare fish appeared", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-014", "split": "test", "text": "the lights went out and i screamed", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-015", "split": "test", "text": "omg the mascot is wearing a crown", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-016", "split": "test", "text": "the underdogs have equalized AAAAA", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-017", "split": "test", "text": "i can't believe the chest was a mimic", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-018", "split": "test", "text": "the portal opened at the last second phew", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-019", "split": "test", "text": "the sudden music made me jump", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-reaction-020", "split": "test", "text": "the credits scene has me in tears", "intent": "REACTION", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-001", "split": "test", "text": "made it home in time for the match", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-002", "split": "test", "text": "i've had this game since launch", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-003", "split": "test", "text": "the blue side starts first", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-004", "split": "test", "text": "i'll be lurking while i study", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-005", "split": "test", "text": "my brother has the same console", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-006", "split": "test", "text": "the expansion is on sale", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-007", "split": "test", "text": "i'm waiting for the kettle to boil", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-008", "split": "test", "text": "i usually watch from my tablet", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-009", "split": "test", "text": "the bracket has eight teams", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-010", "split": "test", "text": "my shift starts in an hour", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-011", "split": "test", "text": "just came back from the supermarket", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-012", "split": "test", "text": "the last save was at the castle", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-013", "split": "test", "text": "my headphones arrived yesterday", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-014", "split": "test", "text": "i have a day off next monday", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-015", "split": "test", "text": "that's the character from the sequel", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-016", "split": "test", "text": "watching from the living room", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-017", "split": "test", "text": "i've got some chores to finish", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-018", "split": "test", "text": "the map has three entrances", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-019", "split": "test", "text": "i'm heading out after this round", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-other-020", "split": "test", "text": "catch you all next stream", "intent": "OTHER", "topic": null, "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-001", "split": "test", "text": "the dialogue is barely audible over the effects", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-002", "split": "test", "text": "something pops every time you speak", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-003", "split": "test", "text": "your mic is picking up a constant hiss", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-004", "split": "test", "text": "the voices are arriving late compared with the video", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-005", "split": "test", "text": "the audio mix has completely lost the background track", "intent": "TECHNICAL_ISSUE", "topic": "AUDIO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-006", "split": "test", "text": "purple artifacts all over the game capture", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-007", "split": "test", "text": "your camera feed is several seconds behind the gameplay", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-008", "split": "test", "text": "the stream picture keeps tearing", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-009", "split": "test", "text": "the bottom of the gameplay window isn't visible", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-010", "split": "test", "text": "the image is so dark we can't see the level", "intent": "TECHNICAL_ISSUE", "topic": "VIDEO", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-011", "split": "test", "text": "getting a playback connection failed banner", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-012", "split": "test", "text": "the broadcast cut out and hasn't returned", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-013", "split": "test", "text": "anyone else unable to connect to the live player?", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-014", "split": "test", "text": "the feed keeps losing the live edge and reconnecting", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-015", "split": "test", "text": "every refresh ends in another network timeout", "intent": "TECHNICAL_ISSUE", "topic": "CONNECTION", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-016", "split": "test", "text": "the countdown widget is displaying negative numbers", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-017", "split": "test", "text": "the automated welcome message is firing nonstop", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-018", "split": "test", "text": "the reward overlay stays visible after redemption", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-019", "split": "test", "text": "live subtitles are stuck on one sentence", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}
+{"example_id": "test-technical_issue-020", "split": "test", "text": "the charity progress bar won't update after donations", "intent": "TECHNICAL_ISSUE", "topic": "OTHER", "source": "synthetic", "dataset_version": 1}

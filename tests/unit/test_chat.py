@@ -85,6 +85,7 @@ def test_extract_and_minimize(
         "channel_id",
         "event_time",
         "text",
+        "fragments",
     }
 
     representation = repr(result)
@@ -296,3 +297,130 @@ def test_message_length_boundaries(
 
     assert result is not None
     assert result.text == text
+
+
+def test_native_emote_extraction(
+    payload: dict[str, Any],
+) -> None:
+    payload["event"]["message"] = {
+        "text": "WW Kappa",
+        "fragments": [
+            {
+                "type": "text",
+                "text": "WW ",
+            },
+            {
+                "type": "emote",
+                "text": "Kappa",
+                "emote": {
+                    "id": "25",
+                    "owner_id": "unused-owner-id",
+                    "emote_set_id": "0",
+                },
+            },
+        ],
+    }
+
+    result = extract(payload)
+
+    assert result is not None
+
+    assert result.fragments == (
+        chat.ChatFragment("text", "WW "),
+        chat.ChatFragment("emote", "Kappa", "25"),
+    )
+
+    assert "Kappa" not in repr(result)
+    assert "unused-owner-id" not in repr(result.fragments)
+
+
+def test_missing_fragments() -> None:
+    assert chat.extract_chat_fragments(None, "WW") == ()
+
+
+def test_mismatched_fragments() -> None:
+    result = chat.extract_chat_fragments(
+        [{"type": "text", "text": "different"}],
+        "original",
+    )
+
+    assert result == (chat.ChatFragment("opaque"),)
+
+
+@pytest.mark.parametrize(
+    "emote_id",
+    [None, "", "../invalid", 25, "a" * 129],
+)
+def test_invalid_emote_identifier(
+    emote_id: object,
+) -> None:
+    result = chat.extract_chat_fragments(
+        [
+            {
+                "type": "emote",
+                "text": "Kappa",
+                "emote": {"id": emote_id},
+            }
+        ],
+        "Kappa",
+    )
+
+    assert result == (chat.ChatFragment("opaque"),)
+
+
+@pytest.mark.parametrize(
+    "kind",
+    ["mention", "cheermote", "gif", "unknown"],
+)
+def test_unsupported_fragment(kind: str) -> None:
+    result = chat.extract_chat_fragments(
+        [
+            {
+                "type": kind,
+                "text": "example",
+            }
+        ],
+        "example",
+    )
+
+    assert result == (chat.ChatFragment("opaque"),)
+
+
+def test_repeated_emotes() -> None:
+    fragment = {
+        "type": "emote",
+        "text": "Kappa",
+        "emote": {"id": "25"},
+    }
+
+    result = chat.extract_chat_fragments(
+        [
+            fragment,
+            {"type": "text", "text": " "},
+            fragment,
+        ],
+        "Kappa Kappa",
+    )
+
+    assert result == (
+        chat.ChatFragment("emote", "Kappa", "25"),
+        chat.ChatFragment("text", " "),
+        chat.ChatFragment("emote", "Kappa", "25"),
+    )
+
+
+def test_modern_twitch_emote_identifier() -> None:
+    result = chat.extract_chat_fragments(
+        [
+            {
+                "type": "emote",
+                "text": "Example",
+                "emote": {
+                    "id": "emotesv2_abc123",
+                },
+            }
+        ],
+        "Example",
+    )
+
+    assert result[0].emote_id == "emotesv2_abc123"
