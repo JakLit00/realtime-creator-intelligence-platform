@@ -1,0 +1,260 @@
+import os
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+import pytest
+from pymongo import MongoClient
+
+from src.insights.repository import InsightsRepository
+from src.insights.schema import ANOMALIES_COLLECTION
+from src.insights.storage import InsightsStore
+from src.serving.mongo_sink import MongoServingSink
+from src.serving.schema import (
+    CHAT_COLLECTION,
+    DATABASE_NAME,
+    HEALTH_COLLECTION,
+    INTENT_COUNT_FIELDS,
+    TECHNICAL_COUNT_FIELDS,
+)
+
+pytestmark = pytest.mark.skipif(
+    os.getenv("RUN_MONGODB_INTEGRATION") != "1",
+    reason="MongoDB integration tests are disabled.",
+)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+NOW = datetime(2026, 12, 16, 12, 30, tzinfo=UTC)
+
+
+def create_client(
+    username: str,
+    secret: str,
+) -> MongoClient[dict[str, Any]]:
+    password = (
+        (PROJECT_ROOT / "secrets" / secret)
+        .read_text(
+            encoding="utf-8-sig",
+        )
+        .strip()
+    )
+
+    return MongoClient(
+        host="127.0.0.1",
+        port=27017,
+        username=username,
+        password=password,
+        authSource=DATABASE_NAME,
+        serverSelectionTimeoutMS=5000,
+        tz_aware=True,
+    )
+
+
+def chat_row(
+    channel_id: str,
+    start: datetime,
+    *,
+    anomalous: bool = False,
+) -> dict[str, Any]:
+    return {
+        "source": "synthetic",
+        "channel_id": channel_id,
+        "window_start": start,
+        "window_end": start + timedelta(minutes=1),
+        "message_count": 200 if anomalous else 100,
+        "classified_count": 180 if anomalous else 90,
+        "classification_coverage": 0.9,
+        **dict.fromkeys(INTENT_COUNT_FIELDS, 0),
+        **dict.fromkeys(TECHNICAL_COUNT_FIELDS, 0),
+        "question_count": 100 if anomalous else 20,
+        "positive_feedback_count": 60 if anomalous else 30,
+        "reaction_count": 20 if anomalous else 40,
+        "unclassified_count": 20 if anomalous else 10,
+    }
+
+
+def test_insights_storage_roundtrip() -> None:
+    run_id = f"insights-test-{uuid4().hex}"
+
+    gap_id = f"{run_id}-gap"
+
+    scope = {
+        "source": "synthetic",
+        "channel_id": run_id,
+    }
+
+    health_scope = {
+        "source": "synthetic",
+        "gap_id": gap_id,
+    }
+
+    with (
+        create_client(
+            "pipeline_writer",
+            "mongo_writer.txt",
+        ) as writer,
+        create_client(
+            "dashboard_reader",
+            "mongo_reader.txt",
+        ) as reader,
+    ):
+        database = writer[DATABASE_NAME]
+
+        reader_database = reader[DATABASE_NAME]
+
+        mongo_sink = MongoServingSink(database)
+
+        repository = InsightsRepository(
+            reader_database,
+        )
+
+        store = InsightsStore(database)
+
+        try:
+            baseline = [
+                chat_row(
+                    run_id,
+                    NOW - timedelta(minutes=index),
+                )
+                for index in range(1, 21)
+            ]
+
+            current = chat_row(
+                run_id,
+                NOW,
+                anomalous=True,
+            )
+
+            mongo_sink.write(
+                CHAT_COLLECTION,
+                [*baseline, current],
+            )
+
+            assert (
+                len(
+                    repository.load_history("chat", current),
+                )
+                == 20
+            )
+
+            print("\nPASS: MongoDB historical window extraction")
+
+            evaluation = repository.evaluate(
+                "chat",
+                current,
+            )
+
+            detected_metrics = {
+                metric
+                for metric, result in evaluation.results.items()
+                if result.status == "ANOMALY"
+            }
+
+            assert detected_metrics == {
+                "message_count",
+                "question_share",
+                "reaction_share",
+            }
+
+            print("PASS: Anomaly detection from MongoDB aggregates")
+
+            first = store.persist_evaluation(
+                "chat",
+                current,
+                evaluation,
+            )
+
+            assert len(first) == 3
+
+            assert len({document["group_id"] for document in first}) == 1
+
+            print("PASS: Anomaly group persistence")
+
+            replay = store.persist_evaluation(
+                "chat",
+                current,
+                evaluation,
+            )
+
+            assert replay == first
+
+            assert database[ANOMALIES_COLLECTION].count_documents(scope) == 3
+
+            print("PASS: Idempotent anomaly replay")
+            print("PASS: Stable anomaly identifiers")
+
+            next_window = NOW + timedelta(minutes=1)
+
+            affected_row = chat_row(
+                run_id,
+                next_window,
+                anomalous=True,
+            )
+
+            mongo_sink.write(
+                CHAT_COLLECTION,
+                [affected_row],
+            )
+
+            gap_start = next_window + timedelta(seconds=10)
+
+            gap_end = next_window + timedelta(seconds=20)
+
+            mongo_sink.write(
+                HEALTH_COLLECTION,
+                [
+                    {
+                        "source": "synthetic",
+                        "event_id": f"{run_id}-close",
+                        "event_time": gap_end,
+                        "ingested_at": gap_end,
+                        "channel_id": run_id,
+                        "stream_id": None,
+                        "gap_id": gap_id,
+                        "source_session_id": f"{run_id}-session",
+                        "transport": "EVENTSUB",
+                        "status": "GAP_CLOSED",
+                        "reason": "CONNECTION_LOST",
+                        "gap_start": gap_start,
+                        "gap_end": gap_end,
+                        "gap_duration_us": 10_000_000,
+                    },
+                ],
+            )
+
+            affected_evaluation = repository.evaluate(
+                "chat",
+                affected_row,
+            )
+
+            assert affected_evaluation.status == "GAP_OVERLAP"
+
+            assert (
+                store.persist_evaluation(
+                    "chat",
+                    affected_row,
+                    affected_evaluation,
+                )
+                == []
+            )
+
+            print("PASS: Source gap suppression")
+            print("Detected anomalies: 3")
+            print("Anomaly groups: 1")
+
+        finally:
+            database[CHAT_COLLECTION].delete_many(scope)
+
+            database[ANOMALIES_COLLECTION].delete_many(scope)
+
+            database[HEALTH_COLLECTION].delete_many(
+                health_scope,
+            )
+
+            assert database[ANOMALIES_COLLECTION].count_documents(scope) == 0
+
+            print("PASS: Insights test data cleanup")
+
+        print("Insights storage integration: PASS")

@@ -19,8 +19,10 @@ ADMIN_SECRET = PROJECT_ROOT / "secrets" / "mongo_admin.txt"
 
 def initialize_collections(
     database: Database[dict[str, Any]],
+    validators: dict[str, Any],
+    indexes: dict[str, Any],
 ) -> None:
-    for name, validator in COLLECTION_VALIDATORS.items():
+    for name, validator in validators.items():
         existing = list(
             database.list_collections(
                 filter={"name": name},
@@ -53,7 +55,7 @@ def initialize_collections(
 
         collection = database[name]
 
-        for index_name, keys, unique in COLLECTION_INDEXES[name]:
+        for index_name, keys, unique in indexes[name]:
             collection.create_index(
                 keys,
                 name=index_name,
@@ -72,8 +74,9 @@ def initialize_collections(
 
 def verify_validation(
     database: Database[dict[str, Any]],
+    validators: dict[str, Any],
 ) -> None:
-    for name in COLLECTION_VALIDATORS:
+    for name in validators:
         collection = database[name]
 
         probe_id = ObjectId()
@@ -97,7 +100,7 @@ def verify_validation(
         invalid_documents = collection.count_documents(
             {
                 "$nor": [
-                    COLLECTION_VALIDATORS[name],
+                    validators[name],
                 ],
             },
         )
@@ -133,8 +136,15 @@ def main() -> int:
 
             database = client[DATABASE_NAME]
 
-            initialize_collections(database)
-            verify_validation(database)
+            initialize_collections(
+                database,
+                COLLECTION_VALIDATORS,
+                COLLECTION_INDEXES,
+            )
+            verify_validation(
+                database,
+                COLLECTION_VALIDATORS,
+            )
 
         print("MongoDB serving initialization: PASS")
 
