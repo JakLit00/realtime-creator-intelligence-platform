@@ -32,6 +32,33 @@ RUN --mount=type=bind,source=requirements-streaming.txt,target=requirements-stre
     -r requirements-streaming.txt && \
     python -m pip check
 
+RUN mkdir -p /opt/spark-kafka /opt/spark-conf && \
+    printf '%s\n' \
+    '<ivysettings>' \
+    '  <settings defaultResolver="central"/>' \
+    '  <resolvers>' \
+    '    <ibiblio name="central" m2compatible="true" root="https://repo.maven.apache.org/maven2"/>' \
+    '  </resolvers>' \
+    '</ivysettings>' \
+    > /tmp/ivysettings.xml && \
+    printf '%s\n' \
+    'print("Kafka connector dependencies resolved.")' \
+    > /tmp/resolve-kafka.py && \
+    spark-submit \
+    --master local[1] \
+    --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.4 \
+    --conf spark.jars.ivy=/tmp/spark-ivy \
+    --conf spark.jars.ivySettings=/tmp/ivysettings.xml \
+    /tmp/resolve-kafka.py && \
+    test -n "$(find /tmp/spark-ivy/jars -name '*spark-sql-kafka-0-10_2.13-4.0.4.jar' -print -quit)" && \
+    cp /tmp/spark-ivy/jars/*.jar /opt/spark-kafka/ && \
+    printf 'spark.jars %s\n' \
+    "$(find /opt/spark-kafka -type f -name '*.jar' | sort | paste -sd ',' -)" \
+    > /opt/spark-conf/spark-defaults.conf && \
+    rm -rf /tmp/spark-ivy /tmp/ivysettings.xml /tmp/resolve-kafka.py
+
+ENV SPARK_CONF_DIR=/opt/spark-conf
+
 USER 10001:10001
 
 LABEL org.opencontainers.image.title="Creator Intelligence Streaming" \
