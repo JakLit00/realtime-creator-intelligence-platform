@@ -291,3 +291,43 @@ def test_non_object_event(event: object) -> None:
         validate_event(event)
 
     assert error.value.code == "INVALID_SCHEMA"
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [
+        None,
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_offset",
+    ],
+)
+def test_dead_letter_kafka_metadata(
+    missing: str | None,
+) -> None:
+    payload = {
+        "component": "STREAMING",
+        "error_code": "INVALID_SCHEMA",
+        "original_event_id": None,
+        "original_event_type": "chat.signal",
+        "retry_count": 0,
+        "kafka_topic": "creator.chat.signals.v1",
+        "kafka_partition": 0,
+        "kafka_offset": 100,
+    }
+
+    if missing is not None:
+        del payload[missing]
+
+    event = make_event(
+        "dead.letter",
+        payload,
+        channel_id=None,
+        stream_id=None,
+    )
+
+    if missing is None:
+        validate_event(event)
+    else:
+        with pytest.raises(EventValidationError):
+            validate_event(event)

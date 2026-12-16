@@ -89,7 +89,35 @@
         "retry_count": {
           "type": "integer",
           "minimum": 0
+        },
+        "kafka_topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 249,
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "kafka_partition": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kafka_offset": {
+          "type": "integer",
+          "minimum": 0
         }
+      },
+      "dependentRequired": {
+        "kafka_topic": [
+          "kafka_partition",
+          "kafka_offset"
+        ],
+        "kafka_partition": [
+          "kafka_topic",
+          "kafka_offset"
+        ],
+        "kafka_offset": [
+          "kafka_topic",
+          "kafka_partition"
+        ]
       }
     }
   },
