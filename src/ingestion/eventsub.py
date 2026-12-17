@@ -135,7 +135,7 @@ def open_connection(
             max_size=MAX_MESSAGE_SIZE,
             max_queue=16,
             compression=None,
-            proxy=False,
+            proxy=None,
             logger=TRANSPORT_LOGGER,
         )
     except (OSError, WebSocketException):

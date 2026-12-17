@@ -178,7 +178,7 @@ def test_connection_parameters(
     assert kwargs["max_size"] == 256 * 1024
     assert kwargs["max_queue"] == 16
     assert kwargs["compression"] is None
-    assert kwargs["proxy"] is False
+    assert kwargs["proxy"] is None
     assert kwargs["logger"] is eventsub.TRANSPORT_LOGGER
 
 
