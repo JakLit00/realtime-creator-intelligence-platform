@@ -1,3 +1,5 @@
+from src.nlp.text_cleaning import strip_urls
+
 FAREWELL_PHRASES: frozenset[str] = frozenset(
     {
         "bye",
@@ -30,7 +32,7 @@ FAREWELL_PHRASES: frozenset[str] = frozenset(
 
 def is_farewell(text: str) -> bool:
     """Detect explicit English farewell expressions."""
-    normalized = " ".join(text.casefold().split())
+    normalized = " ".join(strip_urls(text).casefold().split())
     normalized = normalized.rstrip(".!").rstrip()
 
     return normalized in FAREWELL_PHRASES

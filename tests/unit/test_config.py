@@ -120,3 +120,47 @@ def test_invalid_hmac_key(
 
     with pytest.raises(ConfigurationError):
         load_hmac_key(path)
+
+
+@pytest.mark.parametrize(
+    "environ",
+    [
+        {},
+        {"INGESTION_CHANNEL_IDS": "1001,1002"},
+        {"INGESTION_CHANNEL_IDS": "invalid"},
+    ],
+)
+def test_dynamic_configuration(environ: dict[str, str]) -> None:
+    config = load_config(environ, dynamic=True)
+
+    assert config.channel_ids == ()
+    assert config.bootstrap_servers == "kafka:9092"
+    assert config.queue_capacity == 1024
+
+
+def test_dynamic_custom_configuration() -> None:
+    config = load_config(
+        {
+            "KAFKA_BOOTSTRAP_SERVERS": "test-kafka:9092",
+            "INGESTION_QUEUE_CAPACITY": "2048",
+        },
+        dynamic=True,
+    )
+
+    assert config.channel_ids == ()
+    assert config.bootstrap_servers == "test-kafka:9092"
+    assert config.queue_capacity == 2048
+
+
+@pytest.mark.parametrize(
+    "environ",
+    [
+        {"KAFKA_BOOTSTRAP_SERVERS": ""},
+        {"INGESTION_QUEUE_CAPACITY": "0"},
+    ],
+)
+def test_dynamic_invalid_configuration(
+    environ: dict[str, str],
+) -> None:
+    with pytest.raises(ConfigurationError):
+        load_config(environ, dynamic=True)

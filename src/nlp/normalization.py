@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from src.nlp.emote_resolver import ResolvedMessage
 from src.nlp.emote_semantics import EmoteSemantics
 from src.nlp.semantic_cache import SemanticCache
+from src.nlp.text_cleaning import strip_urls
 
 
 @dataclass(frozen=True)
@@ -27,7 +28,7 @@ def normalize_text(text: str) -> str:
 
     cleaned = "".join(" " if unicodedata.category(char) in {"Cc", "Cs"} else char for char in text)
 
-    return " ".join(cleaned.split())
+    return " ".join(strip_urls(cleaned).split())
 
 
 def normalize_message(

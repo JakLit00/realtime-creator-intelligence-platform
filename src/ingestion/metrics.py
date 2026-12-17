@@ -44,6 +44,13 @@ CHAT_RECEIVED = Counter(
     registry=INGESTION_REGISTRY,
 )
 
+MODERATION_NOTICES = Counter(
+    "creator_ingestion_moderation_notices_total",
+    "Moderation notices received by the gateway.",
+    ["event_type"],
+    registry=INGESTION_REGISTRY,
+)
+
 CLASSIFICATIONS = Counter(
     "creator_ingestion_classifications_total",
     "Validated NLP classification outcomes.",

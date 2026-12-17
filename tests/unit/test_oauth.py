@@ -35,7 +35,7 @@ def isolated_secrets(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     client_file = tmp_path / "client_id.txt"
-    token_file = tmp_path / "tokens.json"
+    token_file = tmp_path / "twitch_state" / "tokens.json"
 
     client_file.write_text(CLIENT_ID, encoding="ascii")
 
@@ -177,6 +177,8 @@ def test_missing_token_file() -> None:
 
 
 def test_invalid_token_file() -> None:
+    oauth.TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+
     oauth.TOKEN_FILE.write_text(
         "invalid-json",
         encoding="utf-8",

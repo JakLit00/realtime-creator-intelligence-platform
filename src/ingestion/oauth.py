@@ -16,7 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SECRETS_DIR = PROJECT_ROOT / "secrets"
 
 CLIENT_ID_FILE = SECRETS_DIR / "twitch_client_id.txt"
-TOKEN_FILE = SECRETS_DIR / "twitch_tokens.json"
+TOKEN_FILE = SECRETS_DIR / "twitch_state" / "twitch_tokens.json"
 
 AUTHORIZE_URL = "https://id.twitch.tv/oauth2/authorize"
 TOKEN_URL = "https://id.twitch.tv/oauth2/token"
@@ -241,10 +241,12 @@ def save_tokens(tokens: dict[str, Any]) -> None:
     temporary_path: Path | None = None
 
     try:
+        TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+
         with tempfile.NamedTemporaryFile(
             mode="w",
             encoding="utf-8",
-            dir=SECRETS_DIR,
+            dir=TOKEN_FILE.parent,
             prefix=".twitch_tokens_",
             delete=False,
         ) as temporary_file:

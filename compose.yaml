@@ -98,6 +98,7 @@ services:
 
     restart: "no"
     init: true
+    stop_grace_period: 90s
 
     mem_limit: 3g
     cpus: 4.0
@@ -142,6 +143,34 @@ services:
         source: ./artifacts/ml/classifier.v1.json
         target: /app/artifacts/ml/classifier.v1.json
         read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./secrets/twitch_client_id.txt
+        target: /app/secrets/twitch_client_id.txt
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./secrets/chat_hmac.key
+        target: /app/secrets/chat_hmac.key
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./secrets/twitch_state
+        target: /app/secrets/twitch_state
+        read_only: false
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./artifacts/runtime
+        target: /app/artifacts/runtime
+        read_only: false
         bind:
           create_host_path: false
 

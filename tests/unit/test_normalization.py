@@ -44,6 +44,9 @@ def cache() -> SemanticCache:
         ("Fix\x00audio", "Fix audio"),
         ("Cafe\u0301", "Café"),
         ("NOT GOOD!!!", "NOT GOOD!!!"),
+        ("Your mic is muted https://example.com", "Your mic is muted"),
+        ("https://example.com", ""),
+        ("www.example.com discord.gg/test", ""),
         ("", ""),
     ],
 )

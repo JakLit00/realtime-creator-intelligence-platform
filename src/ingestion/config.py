@@ -30,21 +30,26 @@ class GatewayConfig:
 
 def load_config(
     environ: Mapping[str, str] | None = None,
+    *,
+    dynamic: bool = False,
 ) -> GatewayConfig:
     env = os.environ if environ is None else environ
 
-    raw_channels = env.get("INGESTION_CHANNEL_IDS", "")
+    channels: tuple[str, ...] = ()
 
-    channels = tuple(value.strip() for value in raw_channels.split(","))
+    if not dynamic:
+        raw_channels = env.get("INGESTION_CHANNEL_IDS", "")
 
-    if not 1 <= len(channels) <= MAX_CHANNELS:
-        raise ConfigurationError("Invalid number of channels.")
+        channels = tuple(value.strip() for value in raw_channels.split(","))
 
-    if any(not channel.isascii() or not channel.isdecimal() for channel in channels):
-        raise ConfigurationError("Invalid channel identifiers.")
+        if not 1 <= len(channels) <= MAX_CHANNELS:
+            raise ConfigurationError("Invalid number of channels.")
 
-    if len(set(channels)) != len(channels):
-        raise ConfigurationError("Duplicate channel identifiers.")
+        if any(not channel.isascii() or not channel.isdecimal() for channel in channels):
+            raise ConfigurationError("Invalid channel identifiers.")
+
+        if len(set(channels)) != len(channels):
+            raise ConfigurationError("Duplicate channel identifiers.")
 
     bootstrap_servers = env.get(
         "KAFKA_BOOTSTRAP_SERVERS",
