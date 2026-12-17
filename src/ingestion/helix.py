@@ -129,8 +129,8 @@ class HelixClient:
         if not isinstance(data, list) or not isinstance(pagination, dict):
             raise HelixError("Invalid stream response structure.")
 
-        if pagination.get("cursor"):
-            raise HelixError("Unexpected pagination in filtered response.")
+        if "cursor" in pagination and not isinstance(pagination["cursor"], str):
+            raise HelixError("Invalid pagination cursor.")
 
         streams: dict[str, LiveStream] = {}
 

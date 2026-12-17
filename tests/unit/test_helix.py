@@ -231,7 +231,7 @@ def test_invalid_json(
         [],
         {"data": {}, "pagination": {}},
         {"data": [], "pagination": []},
-        {"data": [], "pagination": {"cursor": "unexpected"}},
+        {"data": [], "pagination": {"cursor": 123}},
     ],
 )
 def test_invalid_response_structure(
@@ -283,3 +283,24 @@ def test_duplicate_stream_record(
 
     with pytest.raises(helix.HelixError):
         client.get_streams(["1001"])
+
+
+def test_filtered_response_with_cursor(
+    client: helix.HelixClient,
+    http_mock: Mock,
+) -> None:
+    http_mock.side_effect = None
+
+    http_mock.return_value = BytesIO(
+        json.dumps(
+            {
+                "data": [stream_record()],
+                "pagination": {"cursor": "valid-cursor"},
+            }
+        ).encode("utf-8")
+    )
+
+    result = client.get_streams(["1001", "1002"])
+
+    assert set(result) == {"1001"}
+    assert http_mock.call_count == 1
