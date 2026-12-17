@@ -81,11 +81,8 @@ def run_helix(
     *,
     poll_interval: float = POLL_INTERVAL_SECONDS,
     max_failures: int = MAX_CONSECUTIVE_FAILURES,
-    channel_provider: Callable[
-        [],
-        tuple[str, ...],
-    ]
-    | None = None,
+    channel_provider: Callable[[], tuple[str, ...]] | None = None,
+    category_observer: Callable[[dict[str, str]], None] | None = None,
 ) -> Iterator[dict[str, Any]]:
     dynamic = channel_provider is not None
 
@@ -193,6 +190,16 @@ def run_helix(
                 break
 
             continue
+
+        if category_observer is not None:
+            categories = {
+                stream.category_id: stream.category_name
+                for stream in streams.values()
+                if stream.category_id and stream.category_name
+            }
+
+            if categories:
+                category_observer(categories)
 
         failures = 0
         consecutive_503 = 0

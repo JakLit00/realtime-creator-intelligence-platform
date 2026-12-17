@@ -230,3 +230,54 @@ def test_invalid_dynamic_channels(
         )
 
     client.get_streams.assert_not_called()
+
+
+def test_category_observation(
+    client: Mock,
+    stop: Mock,
+) -> None:
+    client.get_streams.return_value = {
+        "1": LiveStream(
+            channel_id="1",
+            stream_id="stream-1",
+            category_id="100",
+            category_name="Just Chatting",
+            viewer_count=1000,
+            started_at="2026-12-17T10:00:00Z",
+        ),
+    }
+
+    observer = Mock()
+
+    list(
+        run_helix(
+            client,
+            [],
+            stop,
+            channel_provider=lambda: ("1", "2"),
+            category_observer=observer,
+        )
+    )
+
+    observer.assert_called_once_with({"100": "Just Chatting"})
+
+
+def test_failed_poll_does_not_update_catalog(
+    client: Mock,
+    stop: Mock,
+) -> None:
+    client.get_streams.side_effect = HelixHTTPError(503)
+
+    observer = Mock()
+
+    list(
+        run_helix(
+            client,
+            [],
+            stop,
+            channel_provider=lambda: ("1",),
+            category_observer=observer,
+        )
+    )
+
+    observer.assert_not_called()

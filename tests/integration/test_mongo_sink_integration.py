@@ -43,6 +43,8 @@ def create_chat_row(channel_id: str) -> dict[str, Any]:
         "question_count": 5,
         "reaction_count": 3,
         "unclassified_count": 2,
+        "farewell_count": 2,
+        "farewell_evaluated_count": 8,
     }
 
 
@@ -166,6 +168,10 @@ def test_mongodb_serving_sink() -> None:
 
             assert replayed_chat == original_chat
             assert replayed_chat["message_count"] == 10
+            assert replayed_chat["farewell_count"] == 2
+            assert replayed_chat["farewell_evaluated_count"] == 8
+
+            print("PASS: Farewell aggregate persistence")
 
             print("PASS: Chat window idempotency")
             print("PASS: Stable document identity")

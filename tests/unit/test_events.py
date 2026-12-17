@@ -69,6 +69,7 @@ def test_chat_signal(
         "topic": "AUDIO",
         "confidence": 0.95,
         "model_version": "test-v1",
+        "farewell": False,
     }
 
     assert message.text not in json.dumps(event)

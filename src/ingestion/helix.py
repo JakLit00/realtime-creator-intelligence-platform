@@ -35,6 +35,7 @@ class LiveStream:
     category_id: str | None
     viewer_count: int
     started_at: str
+    category_name: str | None = None
 
 
 class HelixClient:
@@ -141,6 +142,7 @@ class HelixClient:
             channel_id = item.get("user_id")
             stream_id = item.get("id")
             category_id = item.get("game_id")
+            category_name = item.get("game_name")
             viewer_count = item.get("viewer_count")
             started_at = item.get("started_at")
 
@@ -151,6 +153,7 @@ class HelixClient:
                 or not isinstance(stream_id, str)
                 or not stream_id
                 or not isinstance(category_id, str)
+                or (category_name is not None and not isinstance(category_name, str))
                 or type(viewer_count) is not int
                 or viewer_count < 0
                 or not isinstance(started_at, str)
@@ -165,6 +168,7 @@ class HelixClient:
                 category_id=category_id or None,
                 viewer_count=viewer_count,
                 started_at=started_at,
+                category_name=(category_name or None if category_id else None),
             )
 
         return streams

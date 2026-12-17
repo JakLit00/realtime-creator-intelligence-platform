@@ -27,6 +27,7 @@ def aggregate_chat_windows(events: DataFrame) -> DataFrame:
 
     intent = F.col("payload.intent")
     topic = F.col("payload.topic")
+    farewell = F.col("payload.farewell")
 
     technical = intent == "TECHNICAL_ISSUE"
 
@@ -51,6 +52,8 @@ def aggregate_chat_windows(events: DataFrame) -> DataFrame:
         *intent_counts,
         *topic_counts,
         F.count_if(technical & topic.isNull()).alias("technical_topic_unclassified_count"),
+        F.count_if(farewell).alias("farewell_count"),
+        F.count(farewell).alias("farewell_evaluated_count"),
     )
 
     return (
@@ -73,5 +76,7 @@ def aggregate_chat_windows(events: DataFrame) -> DataFrame:
             *INTENT_COUNT_COLUMNS.values(),
             *TECHNICAL_TOPIC_COUNT_COLUMNS.values(),
             "technical_topic_unclassified_count",
+            "farewell_count",
+            "farewell_evaluated_count",
         )
     )

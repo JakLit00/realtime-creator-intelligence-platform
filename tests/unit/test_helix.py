@@ -304,3 +304,21 @@ def test_filtered_response_with_cursor(
 
     assert set(result) == {"1001"}
     assert http_mock.call_count == 1
+
+
+def test_stream_category_name(
+    client: helix.HelixClient,
+    http_mock: Mock,
+) -> None:
+    http_mock.side_effect = None
+
+    http_mock.return_value = api_response(
+        stream_record(
+            game_name="Just Chatting",
+        )
+    )
+
+    result = client.get_streams(["1001"])
+
+    assert result["1001"].category_id == "5001"
+    assert result["1001"].category_name == "Just Chatting"

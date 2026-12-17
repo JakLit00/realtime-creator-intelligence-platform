@@ -3,11 +3,16 @@ from datetime import UTC, datetime, timedelta
 import streamlit as st
 from pymongo.errors import PyMongoError
 
+from src.dashboard.category_view import (
+    render_category_history,
+    render_latest_category,
+)
 from src.dashboard.config import (
     DashboardConfigurationError,
     load_creators,
 )
 from src.dashboard.database import create_reader_client
+from src.dashboard.lifecycle_view import render_lifecycle
 from src.dashboard.repository import (
     DashboardData,
     DashboardQueryError,
@@ -34,6 +39,7 @@ PAGES = (
     "Overview",
     "Audience Analytics",
     "Chat Intelligence",
+    "Stream Lifecycle",
     "AI Insights",
     "Data Quality",
 )
@@ -90,13 +96,36 @@ def main() -> None:
         st.error("Creator configuration is unavailable.")
         return
 
+    if not creators:
+        st.title("Creator Intelligence")
+        st.info("Waiting for the first monitored creator.")
+
+        @st.fragment(run_every=30)
+        def wait_for_creators() -> None:
+            try:
+                available = load_creators()
+
+            except DashboardConfigurationError:
+                st.warning("Creator registry is temporarily unavailable.")
+                return
+
+            if available:
+                st.rerun()
+
+        wait_for_creators()
+        return
+
     creator_mapping = {creator.alias: creator.channel_id for creator in creators}
 
     st.sidebar.header("Creator Intelligence")
 
+    if st.session_state.get("creator-selection") not in creator_mapping:
+        st.session_state["creator-selection"] = next(iter(creator_mapping))
+
     alias = st.sidebar.selectbox(
         "Creator",
         options=list(creator_mapping),
+        key="creator-selection",
     )
 
     page = st.sidebar.radio(
@@ -173,6 +202,16 @@ def main() -> None:
         run_every=30 if auto_refresh else None,
     )
     def render_dashboard() -> None:
+        try:
+            latest_creators = load_creators()
+
+        except DashboardConfigurationError:
+            st.warning("Creator registry could not be refreshed.")
+            latest_creators = creators
+
+        if latest_creators != creators:
+            st.rerun()
+
         now = current_minute()
 
         if time_range == "Custom range":
@@ -225,13 +264,18 @@ def main() -> None:
             return
 
         if page == "Overview":
+            render_latest_category(data)
             render_overview(data, scope)
 
         elif page == "Audience Analytics":
             render_audience(data, scope)
+            render_category_history(data)
 
         elif page == "Chat Intelligence":
             render_chat(data, scope)
+
+        elif page == "Stream Lifecycle":
+            render_lifecycle(data, scope)
 
         elif page == "AI Insights":
             render_ai_insights(data)

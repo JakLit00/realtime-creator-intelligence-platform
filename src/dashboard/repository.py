@@ -29,6 +29,8 @@ CHAT_PROJECTION = {
     "message_count": 1,
     "classified_count": 1,
     "classification_coverage": 1,
+    "farewell_count": 1,
+    "farewell_evaluated_count": 1,
     **{field: 1 for field in INTENT_COUNT_FIELDS},
     **{field: 1 for field in TECHNICAL_COUNT_FIELDS},
 }
@@ -46,6 +48,7 @@ AUDIENCE_PROJECTION = {
     "first_observed_at": 1,
     "last_observed_at": 1,
     "status": 1,
+    "category_id": 1,
 }
 
 HEALTH_PROJECTION = {

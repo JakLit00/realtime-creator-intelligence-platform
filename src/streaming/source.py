@@ -16,6 +16,7 @@ PAYLOAD_SCHEMA = T.StructType(
         T.StructField("topic", T.StringType()),
         T.StructField("confidence", T.DoubleType()),
         T.StructField("model_version", T.StringType()),
+        T.StructField("farewell", T.BooleanType(), True),
         T.StructField("status", T.StringType()),
         T.StructField("category_id", T.StringType()),
         T.StructField("viewer_count", T.LongType()),

@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from threading import Event, Lock
 
+from src.common.category_catalog import CategoryCatalog
 from src.common.creator_registry import CreatorRegistry
 from src.ingestion.config import GatewayConfig, load_hmac_key
 from src.ingestion.creator_controller import (
@@ -67,6 +68,8 @@ def run_dynamic_gateway(
 
     creator_registry = CreatorRegistry()
 
+    category_catalog = CategoryCatalog()
+
     monitored = MonitoredChannels()
 
     producer = KafkaProducer(
@@ -114,6 +117,7 @@ def run_dynamic_gateway(
             stop,
             poll_interval=config.helix_poll_interval,
             channel_provider=monitored.get,
+            category_observer=category_catalog.update,
         )
 
     def emote_source() -> Iterator[EventRecord]:

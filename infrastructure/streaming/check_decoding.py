@@ -66,6 +66,7 @@ def main() -> None:
                 "topic": "AUDIO",
                 "confidence": 0.94,
                 "model_version": "test-model-v1",
+                "farewell": True,
             },
         )
 
@@ -184,6 +185,11 @@ def main() -> None:
             assert rows[0].event.event_time.microsecond == 123456
             assert rows[0].event.payload.intent == "TECHNICAL_ISSUE"
             assert rows[0].event.payload.confidence == 0.94
+            assert rows[0].event.payload.farewell is True
+            assert rows[1].event.payload.farewell is None
+            assert rows[2].event.payload.farewell is None
+
+            print("Farewell signal decoding: PASS")
             assert rows[1].event.payload.viewer_count == 1500
             assert rows[1].event.payload.started_at is not None
             assert rows[2].event.payload.gap_start is not None

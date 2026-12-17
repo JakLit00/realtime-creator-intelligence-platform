@@ -10,6 +10,7 @@ from src.serving.schema import (
     AUDIENCE_COLLECTION,
     AUDIENCE_FIELDS,
     CHAT_COLLECTION,
+    CHAT_FAREWELL_FIELDS,
     CHAT_FIELDS,
     HEALTH_COLLECTION,
     HEALTH_FIELDS,
@@ -93,6 +94,18 @@ def validate_chat(document: dict[str, Any]) -> None:
     )
 
     classified = validate_integer(document["classified_count"])
+
+    if "farewell_count" in document:
+        farewell = validate_integer(document["farewell_count"])
+
+        evaluated = validate_integer(
+            document["farewell_evaluated_count"],
+        )
+
+        if not farewell <= evaluated <= messages:
+            raise ServingValidationError(
+                "Farewell counts do not reconcile.",
+            )
 
     for field in (
         *INTENT_COUNT_FIELDS,
@@ -232,7 +245,14 @@ def prepare_document(
 
     expected_fields = set(fields) - {"schema_version"}
 
-    if set(row) != expected_fields:
+    accepted_field_sets = [expected_fields]
+
+    if collection_name == CHAT_COLLECTION:
+        accepted_field_sets.append(
+            expected_fields | set(CHAT_FAREWELL_FIELDS),
+        )
+
+    if set(row) not in accepted_field_sets:
         raise ServingValidationError("Unexpected serving document fields.")
 
     document = {

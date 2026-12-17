@@ -7,6 +7,7 @@ from src.common.validation import validate_event
 from src.ingestion.chat import ChatMessage
 from src.ingestion.helix import LiveStream
 from src.ingestion.source_health import utc_timestamp
+from src.nlp.farewell import is_farewell
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ def build_chat_signal(
             "topic": classification.topic,
             "confidence": classification.confidence,
             "model_version": classification.model_version,
+            "farewell": is_farewell(message.text),
         },
     }
 

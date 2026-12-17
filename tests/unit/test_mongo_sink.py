@@ -286,3 +286,58 @@ def test_unacknowledged_write():
 
     with pytest.raises(RuntimeError, match="Unacknowledged"):
         sink.write(CHAT_COLLECTION, [chat_row()])
+
+
+@pytest.mark.parametrize(
+    ("farewell", "evaluated"),
+    [
+        (0, 0),
+        (2, 8),
+        (10, 10),
+    ],
+)
+def test_valid_farewell_counts(farewell, evaluated):
+    row = chat_row()
+
+    row.update(
+        {
+            "farewell_count": farewell,
+            "farewell_evaluated_count": evaluated,
+        }
+    )
+
+    document = prepare_document(CHAT_COLLECTION, row)
+
+    assert document["farewell_count"] == farewell
+    assert document["farewell_evaluated_count"] == evaluated
+
+
+@pytest.mark.parametrize(
+    "extra_fields",
+    [
+        {"farewell_count": 1},
+        {"farewell_evaluated_count": 1},
+        {"farewell_count": -1, "farewell_evaluated_count": 5},
+        {"farewell_count": True, "farewell_evaluated_count": 5},
+        {"farewell_count": 1, "farewell_evaluated_count": 11},
+        {"farewell_count": 6, "farewell_evaluated_count": 5},
+        {"farewell_count": 1.5, "farewell_evaluated_count": 5},
+        {"farewell_count": None, "farewell_evaluated_count": 5},
+    ],
+)
+def test_invalid_farewell_counts(extra_fields):
+    row = chat_row()
+    row.update(extra_fields)
+
+    with pytest.raises(ServingValidationError):
+        prepare_document(CHAT_COLLECTION, row)
+
+
+def test_legacy_chat_without_farewell_counts():
+    document = prepare_document(
+        CHAT_COLLECTION,
+        chat_row(),
+    )
+
+    assert "farewell_count" not in document
+    assert "farewell_evaluated_count" not in document

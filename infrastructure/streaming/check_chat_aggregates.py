@@ -21,6 +21,7 @@ def make_event(
     *,
     channel_id: str = "channel-a",
     source: str = "synthetic",
+    farewell: bool | None = None,
 ) -> dict[str, Any]:
     timestamp = (BASE_TIME + timedelta(seconds=seconds)).isoformat().replace("+00:00", "Z")
 
@@ -40,6 +41,7 @@ def make_event(
             "topic": topic,
             "confidence": 0.95 if classified else None,
             "model_version": "test-model-v1" if classified else None,
+            **({"farewell": farewell} if farewell is not None else {}),
         },
     }
 
@@ -102,8 +104,8 @@ def main() -> None:
             input_path.mkdir()
 
             initial_events = [
-                make_event("question-1", 0, "QUESTION"),
-                make_event("request-1", 1, "CONTENT_REQUEST"),
+                make_event("question-1", 0, "QUESTION", farewell=True),
+                make_event("request-1", 1, "CONTENT_REQUEST", farewell=False),
                 make_event("audio-1", 2, "TECHNICAL_ISSUE", "AUDIO"),
                 make_event("video-1", 3, "TECHNICAL_ISSUE", "VIDEO"),
                 make_event("connection-1", 4, "TECHNICAL_ISSUE", "CONNECTION"),
@@ -113,8 +115,8 @@ def main() -> None:
                 make_event("negative-1", 8, "NEGATIVE_FEEDBACK"),
                 make_event("reaction-1", 9, "REACTION"),
                 make_event("other-1", 10, "OTHER"),
-                make_event("unknown-1", 11, "UNCLASSIFIED"),
-                make_event("question-1", 12, "QUESTION"),
+                make_event("unknown-1", 11, "UNCLASSIFIED", farewell=True),
+                make_event("question-1", 12, "QUESTION", farewell=True),
                 make_event(
                     "channel-b-question",
                     20,
@@ -218,6 +220,17 @@ def main() -> None:
             assert first.technical_connection_count == 1
             assert first.technical_other_count == 1
             assert first.technical_topic_unclassified_count == 1
+            assert first.farewell_count == 2
+            assert first.farewell_evaluated_count == 3
+
+            legacy = indexed[("synthetic", "channel-b", 0)]
+
+            assert legacy.farewell_count == 0
+            assert legacy.farewell_evaluated_count == 0
+
+            print("Farewell aggregation: PASS")
+            print("Farewell deduplication: PASS")
+            print("Legacy event compatibility: PASS")
 
             assert indexed[("synthetic", "channel-b", 0)].message_count == 1
 
@@ -258,6 +271,7 @@ def main() -> None:
                 assert technical_total == row.technical_issue_count
 
                 assert row.classified_count + row.unclassified_count == row.message_count
+                assert 0 <= row.farewell_count <= row.farewell_evaluated_count <= row.message_count
 
             print("One-minute window aggregation: PASS")
             print("All intent categories: PASS")

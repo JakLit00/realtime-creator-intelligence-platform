@@ -89,6 +89,12 @@ CHAT_FIELDS = {
     **{field: NON_NEGATIVE_INTEGER for field in TECHNICAL_COUNT_FIELDS},
 }
 
+CHAT_FAREWELL_FIELDS = {
+    "farewell_count": NON_NEGATIVE_INTEGER,
+    "farewell_evaluated_count": NON_NEGATIVE_INTEGER,
+}
+
+
 AUDIENCE_FIELDS = {
     **WINDOW_FIELDS,
     "stream_id": NULLABLE_IDENTIFIER,
@@ -165,8 +171,23 @@ def build_validator(
     }
 
 
+def build_chat_validator() -> dict[str, Any]:
+    validator = build_validator(CHAT_FIELDS)
+
+    schema = validator["$jsonSchema"]
+
+    schema["properties"].update(CHAT_FAREWELL_FIELDS)
+
+    schema["dependencies"] = {
+        "farewell_count": ["farewell_evaluated_count"],
+        "farewell_evaluated_count": ["farewell_count"],
+    }
+
+    return validator
+
+
 COLLECTION_VALIDATORS = {
-    CHAT_COLLECTION: build_validator(CHAT_FIELDS),
+    CHAT_COLLECTION: build_chat_validator(),
     AUDIENCE_COLLECTION: build_validator(AUDIENCE_FIELDS),
     HEALTH_COLLECTION: build_validator(HEALTH_FIELDS),
 }

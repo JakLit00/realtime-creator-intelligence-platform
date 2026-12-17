@@ -27,7 +27,7 @@ LOGGER = logging.getLogger(__name__)
 TRIGGER_INTERVAL = "5 seconds"
 
 CHECKPOINT_NAMES = {
-    "chat": "chat.v1",
+    "chat": "chat.v2",
     "audience": "audience.v1",
     "source_health": "source-health.v1",
     "dlq": "dlq.v1",

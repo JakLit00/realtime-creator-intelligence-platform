@@ -30,6 +30,7 @@ PAGES = (
     "Overview",
     "Audience Analytics",
     "Chat Intelligence",
+    "Stream Lifecycle",
     "AI Insights",
     "Data Quality",
 )
@@ -287,3 +288,185 @@ def test_database_failure_is_handled() -> None:
         assert len(app.error) == 1
 
         assert "Dashboard data is currently unavailable" in (app.error[0].value)
+
+
+def make_lifecycle_dataset(
+    scope: DashboardScope,
+) -> DashboardData:
+    template = make_test_dataset(scope)
+
+    start = scope.end - timedelta(minutes=12)
+
+    chat = []
+    audience = []
+
+    for minute in range(8):
+        window_start = start + timedelta(minutes=minute)
+        window_end = window_start + timedelta(minutes=1)
+
+        online = minute < 3
+
+        messages = 100 if online else 10
+        classified = 80 if online else 8
+
+        chat.append(
+            {
+                **template.chat[0],
+                **dict.fromkeys(INTENT_COUNT_FIELDS, 0),
+                **dict.fromkeys(TECHNICAL_COUNT_FIELDS, 0),
+                "window_start": window_start,
+                "window_end": window_end,
+                "message_count": messages,
+                "classified_count": classified,
+                "classification_coverage": 0.8,
+                "other_count": classified,
+                "unclassified_count": messages - classified,
+                "farewell_count": 20 if online else 2,
+                "farewell_evaluated_count": messages,
+            }
+        )
+
+        audience.append(
+            {
+                **template.audience[0],
+                "window_start": window_start,
+                "window_end": window_end,
+                "status": "ONLINE" if online else "OFFLINE",
+                "snapshot_count": 2,
+                "viewer_sample_count": 2 if online else 0,
+                "viewer_avg": 120.0 if online else None,
+                "viewer_min": 110 if online else None,
+                "viewer_max": 130 if online else None,
+                "viewer_latest": 125 if online else None,
+                "first_observed_at": window_start,
+                "last_observed_at": (window_start + timedelta(seconds=30)),
+            }
+        )
+
+    return DashboardData(
+        chat=chat,
+        audience=audience,
+        gaps=[],
+        intelligence=[],
+    )
+
+
+def test_lifecycle_dashboard() -> None:
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=CREATORS,
+        ),
+        patch(
+            "src.dashboard.database.create_reader_client",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "src.dashboard.repository.DashboardRepository.load",
+            autospec=True,
+            side_effect=lambda repository, scope: make_lifecycle_dataset(
+                scope,
+            ),
+        ),
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        app.sidebar.radio[0].set_value(
+            "Stream Lifecycle",
+        ).run()
+
+        assert not app.exception
+        assert not app.error
+
+        metrics = {metric.label: metric.value for metric in app.metric}
+
+        assert metrics["Observed offline transitions"] == "1"
+        assert metrics["Likely planned ends"] == "1"
+        assert metrics["Likely unexpected interruptions"] == "0"
+        assert metrics["Unknown"] == "0"
+
+        assert len(app.dataframe) == 2
+
+
+def test_dashboard_waits_for_first_creator() -> None:
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=(),
+        ),
+        patch(
+            "src.dashboard.database.create_reader_client",
+        ) as client_factory,
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        assert not app.exception
+        assert not app.error
+
+        assert any("Waiting for the first monitored creator" in item.value for item in app.info)
+
+        client_factory.assert_not_called()
+
+
+def test_dashboard_creator_registry_growth() -> None:
+    expanded = (
+        *CREATORS,
+        Creator(
+            alias="Creator 03",
+            channel_id="333",
+        ),
+    )
+
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=CREATORS,
+        ) as registry_loader,
+        patch(
+            "src.dashboard.database.create_reader_client",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "src.dashboard.repository.DashboardRepository.load",
+            autospec=True,
+            side_effect=lambda repository, scope: make_empty_dataset(
+                scope,
+            ),
+        ),
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        assert not app.exception
+
+        app.sidebar.selectbox[0].set_value(
+            "Creator 02",
+        ).run()
+
+        registry_loader.return_value = expanded
+
+        app.run()
+
+        assert not app.exception
+
+        assert app.sidebar.selectbox[0].options == [
+            "Creator 01",
+            "Creator 02",
+            "Creator 03",
+        ]
+
+        assert app.sidebar.selectbox[0].value == "Creator 02"
