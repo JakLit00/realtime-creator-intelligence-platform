@@ -1,0 +1,289 @@
+from datetime import timedelta
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
+import streamlit as st
+from streamlit.testing.v1 import AppTest
+
+from src.dashboard.config import Creator
+from src.dashboard.repository import DashboardData, DashboardScope
+from src.serving.schema import (
+    INTENT_COUNT_FIELDS,
+    TECHNICAL_COUNT_FIELDS,
+)
+
+APP_PATH = Path(__file__).resolve().parents[2] / "src" / "dashboard" / "app.py"
+
+CREATORS = (
+    Creator(
+        alias="Creator 01",
+        channel_id="111",
+    ),
+    Creator(
+        alias="Creator 02",
+        channel_id="222",
+    ),
+)
+
+PAGES = (
+    "Overview",
+    "Audience Analytics",
+    "Chat Intelligence",
+    "AI Insights",
+    "Data Quality",
+)
+
+
+@pytest.fixture(autouse=True)
+def clear_streamlit_cache():
+    st.cache_data.clear()
+    st.cache_resource.clear()
+
+    yield
+
+    st.cache_data.clear()
+    st.cache_resource.clear()
+
+
+def make_empty_dataset(
+    scope: DashboardScope,
+) -> DashboardData:
+    return DashboardData(
+        chat=[],
+        audience=[],
+        gaps=[],
+        intelligence=[],
+    )
+
+
+def make_test_dataset(
+    scope: DashboardScope,
+) -> DashboardData:
+    start = scope.end - timedelta(minutes=2)
+    end = start + timedelta(minutes=1)
+
+    chat = {
+        **dict.fromkeys(INTENT_COUNT_FIELDS, 0),
+        **dict.fromkeys(TECHNICAL_COUNT_FIELDS, 0),
+        "window_start": start,
+        "window_end": end,
+        "message_count": 100,
+        "classified_count": 80,
+        "classification_coverage": 0.8,
+        "question_count": 40,
+        "technical_issue_count": 10,
+        "positive_feedback_count": 30,
+        "unclassified_count": 20,
+        "technical_audio_count": 10,
+    }
+
+    audience = {
+        "window_start": start,
+        "window_end": end,
+        "status": "ONLINE",
+        "snapshot_count": 4,
+        "viewer_sample_count": 4,
+        "viewer_avg": 120.0,
+        "viewer_min": 110,
+        "viewer_max": 130,
+        "viewer_latest": 125,
+        "first_observed_at": start,
+        "last_observed_at": end - timedelta(seconds=1),
+    }
+
+    gap = {
+        "transport": "EVENTSUB",
+        "status": "GAP_CLOSED",
+        "reason": "CONNECTION_LOST",
+        "gap_start": start,
+        "gap_end": start + timedelta(seconds=30),
+    }
+
+    intelligence = {
+        "window_start": start,
+        "window_end": end,
+        "window_kind": "chat",
+        "status": "COMPLETED",
+        "anomalies": [
+            {
+                "metric": "question_share",
+                "direction": "INCREASE",
+                "observed_value": 0.4,
+                "baseline_value": 0.2,
+                "score": 2.2,
+            }
+        ],
+        "insight": {
+            "summary": "Above baseline: question share.",
+            "suggested_action": "Review recent stream events.",
+            "model": "qwen3:8b-q4_K_M",
+            "prompt_version": "insight-v4",
+            "generated_at": end,
+        },
+    }
+
+    return DashboardData(
+        chat=[chat],
+        audience=[audience],
+        gaps=[gap],
+        intelligence=[intelligence],
+    )
+
+
+@pytest.mark.parametrize(
+    "dataset_factory",
+    [
+        make_empty_dataset,
+        make_test_dataset,
+    ],
+)
+def test_all_dashboard_views(
+    dataset_factory,
+) -> None:
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=CREATORS,
+        ),
+        patch(
+            "src.dashboard.database.create_reader_client",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "src.dashboard.repository.DashboardRepository.load",
+            autospec=True,
+            side_effect=lambda repository, scope: dataset_factory(
+                scope,
+            ),
+        ),
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        assert not app.exception
+        assert not app.error
+
+        for page in PAGES:
+            app.sidebar.radio[0].set_value(page).run()
+
+            assert not app.exception, page
+            assert not app.error, page
+
+            assert app.title[0].value == page
+
+
+def test_overview_displays_correct_kpis() -> None:
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=CREATORS,
+        ),
+        patch(
+            "src.dashboard.database.create_reader_client",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "src.dashboard.repository.DashboardRepository.load",
+            autospec=True,
+            side_effect=lambda repository, scope: make_test_dataset(
+                scope,
+            ),
+        ),
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        assert not app.exception
+
+        metrics = {metric.label: metric.value for metric in app.metric}
+
+        assert metrics["Total messages"] == "100"
+        assert metrics["Average viewers"] == "120"
+        assert metrics["Peak viewers"] == "130"
+        assert metrics["Classification coverage"] == "80.0%"
+        assert metrics["Completed AI insights"] == "1"
+
+
+def test_creator_and_time_filtering() -> None:
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=CREATORS,
+        ),
+        patch(
+            "src.dashboard.database.create_reader_client",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "src.dashboard.repository.DashboardRepository.load",
+            autospec=True,
+            side_effect=lambda repository, scope: make_empty_dataset(
+                scope,
+            ),
+        ) as loader,
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        assert not app.exception
+
+        app.sidebar.selectbox[0].set_value(
+            "Creator 02",
+        ).run()
+
+        assert not app.exception
+
+        selected_scope = loader.call_args.args[1]
+
+        assert selected_scope.channel_id == "222"
+
+        app.sidebar.selectbox[1].set_value(
+            "Last 6 hours",
+        ).run()
+
+        assert not app.exception
+
+        selected_scope = loader.call_args.args[1]
+
+        assert selected_scope.end - selected_scope.start == timedelta(
+            hours=6,
+        )
+
+
+def test_database_failure_is_handled() -> None:
+    with (
+        patch(
+            "src.dashboard.config.load_creators",
+            return_value=CREATORS,
+        ),
+        patch(
+            "src.dashboard.database.create_reader_client",
+            side_effect=RuntimeError(
+                "Controlled database failure.",
+            ),
+        ),
+    ):
+        app = AppTest.from_file(
+            str(APP_PATH),
+            default_timeout=30,
+        )
+
+        app.run()
+
+        assert not app.exception
+        assert len(app.error) == 1
+
+        assert "Dashboard data is currently unavailable" in (app.error[0].value)

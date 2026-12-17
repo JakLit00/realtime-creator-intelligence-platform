@@ -49,6 +49,7 @@ jobs:
             requirements.txt
             requirements-dev.txt
             requirements-ml.txt
+            requirements-dashboard.txt
 
       - name: Install CPU PyTorch
         run: |
@@ -60,7 +61,8 @@ jobs:
           python -m pip install \
             -r requirements.txt \
             -r requirements-dev.txt \
-            -r requirements-ml.txt
+            -r requirements-ml.txt \
+            -r requirements-dashboard.txt
           python -m pip check
 
       - name: Verify CPU runtime
