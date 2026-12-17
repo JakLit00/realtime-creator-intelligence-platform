@@ -27,6 +27,23 @@ from src.dashboard.repository import (
     DashboardScope,
 )
 
+COVERAGE_METRICS = frozenset(
+    {
+        "unclassified_share",
+        "technical_topic_unclassified_share",
+    }
+)
+
+
+def creator_insight_groups(
+    groups: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    return [
+        group
+        for group in groups
+        if any(anomaly["metric"] not in COVERAGE_METRICS for anomaly in group["anomalies"])
+    ]
+
 
 def format_number(
     value: int | float | None,
@@ -175,7 +192,7 @@ def render_overview(
     chat = calculate_chat_kpis(data.chat)
     audience = calculate_audience_kpis(data.audience)
     intelligence = calculate_intelligence_kpis(
-        data.intelligence,
+        creator_insight_groups(data.intelligence),
     )
 
     metric_cards(
@@ -521,8 +538,10 @@ def anomaly_table(
 def render_ai_insights(
     data: DashboardData,
 ) -> None:
+    creator_groups = creator_insight_groups(data.intelligence)
+
     metrics = calculate_intelligence_kpis(
-        data.intelligence,
+        creator_groups,
     )
 
     metric_cards(
@@ -552,12 +571,12 @@ def render_ai_insights(
     if metrics.missing_completed_insights:
         st.error("Some completed jobs do not have a persisted insight.")
 
-    if not data.intelligence:
-        st.info("No eligible anomaly groups in the selected period.")
+    if not creator_groups:
+        st.info("No creator-facing anomaly groups in the selected period.")
         return
 
     groups = sorted(
-        data.intelligence,
+        creator_groups,
         key=lambda group: group["window_start"],
         reverse=True,
     )
@@ -757,3 +776,42 @@ def render_data_quality(
             ),
             key="quality-coverage",
         )
+
+    quality_groups = []
+
+    for group in data.intelligence:
+        anomalies = [
+            anomaly for anomaly in group["anomalies"] if anomaly["metric"] in COVERAGE_METRICS
+        ]
+
+        if anomalies:
+            quality_groups.append(
+                {
+                    **group,
+                    "anomalies": anomalies,
+                }
+            )
+
+    st.subheader("Classification coverage anomalies")
+
+    if quality_groups:
+        records = anomaly_table(
+            sorted(
+                quality_groups,
+                key=lambda group: group["window_start"],
+                reverse=True,
+            )
+        )
+
+        st.dataframe(
+            records[:500],
+            width="stretch",
+            hide_index=True,
+        )
+    else:
+        st.info("No classification coverage anomalies in this period.")
+
+    st.caption(
+        "Coverage changes describe classification outcomes, "
+        "not classification accuracy or a confirmed system defect."
+    )

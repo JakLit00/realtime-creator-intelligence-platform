@@ -155,7 +155,10 @@ def test_generate_and_persist_insight(service_context):
 
     stored = {
         **identity,
-        "summary": ("Above baseline: message count, question share."),
+        "summary": (
+            "Message count: 200.0 vs 100.0 baseline (+100.0). "
+            "Question share: 40.0% vs 10.0% baseline (+30.0 pp)."
+        ),
         "suggested_action": "Review recent stream content.",
         "generated_at": NOW,
     }

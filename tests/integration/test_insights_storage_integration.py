@@ -368,7 +368,9 @@ def test_generated_insight_roundtrip() -> None:
             print("PASS: Model and prompt metadata")
 
             assert first["summary"] == (
-                "Above baseline: message count, question share. Below baseline: reaction share."
+                "Message count: 200.0 vs 100.0 baseline (+100.0). "
+                "Question share: 50.0% vs 20.0% baseline (+30.0 pp). "
+                "Reaction share: 10.0% vs 40.0% baseline (-30.0 pp)."
             )
 
             print("PASS: Deterministic factual summary")
