@@ -50,7 +50,7 @@ class GatewayBackpressure(GatewayError):
 
 
 def chat_events(
-    client: EventSubClient,
+    client: EventSubClient | None,
     classifier: Classifier,
     moderation_handler: ModerationHandler,
     stop: Event,
@@ -59,6 +59,7 @@ def chat_events(
     batch_timeout: float = CHAT_BATCH_TIMEOUT,
     queue_capacity: int = 1024,
     queue_put_timeout: float = 1.0,
+    source_factory: Callable[[], Iterator[RecoveryItem]] | None = None,
 ) -> Iterator[EventRecord]:
     if batch_size < 1 or batch_timeout <= 0 or queue_capacity < 1 or queue_put_timeout <= 0:
         raise ValueError("Invalid chat batching configuration.")
@@ -83,7 +84,14 @@ def chat_events(
 
     def read_source() -> None:
         try:
-            items = run_eventsub(client, stop)
+            if source_factory is not None:
+                items = source_factory()
+
+            elif client is not None:
+                items = run_eventsub(client, stop)
+
+            else:
+                raise GatewayError("Chat source is unavailable.")
 
             try:
                 for item in items:

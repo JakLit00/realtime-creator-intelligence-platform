@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Event
@@ -60,6 +61,8 @@ def load_runtime_cache(
 
 def initialize_nlp(
     channel_ids: tuple[str, ...],
+    *,
+    allow_partial_emotes: bool = False,
 ) -> NlpRuntime:
     try:
         cache = load_runtime_cache()
@@ -75,7 +78,13 @@ def initialize_nlp(
         refresh = registry.refresh_due()
 
         if refresh.failed:
-            raise RuntimeInitializationError("Initial emote registry refresh failed.")
+            if not allow_partial_emotes:
+                raise RuntimeInitializationError("Initial emote registry refresh failed.")
+
+            logger.warning(
+                "Initial emote registry refresh failures: %d",
+                refresh.failed,
+            )
 
         resolver = EmoteResolver(registry)
 
@@ -99,9 +108,18 @@ def initialize_nlp(
 def refresh_registry(
     registry: EmoteRegistry,
     stop: Event,
+    *,
+    channel_provider: Callable[
+        [],
+        tuple[str, ...],
+    ]
+    | None = None,
 ) -> None:
     try:
         while not stop.wait(REFRESH_CHECK_INTERVAL):
+            if channel_provider is not None:
+                registry.update_channels(channel_provider())
+
             result = registry.refresh_due()
 
             if result.failed:

@@ -2,6 +2,7 @@ import json
 from dataclasses import dataclass, field
 from typing import Any
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from src.ingestion.token_manager import TokenManager, TokenSession
@@ -172,3 +173,83 @@ class SubscriptionClient:
             response = self._request(body, refreshed)
 
         return self._parse_response(response, body)
+
+    def _delete_request(
+        self,
+        subscription_id: str,
+        session: TokenSession,
+    ) -> None:
+        parameters = urlencode({"id": subscription_id})
+
+        request = Request(
+            f"{SUBSCRIPTIONS_URL}?{parameters}",
+            headers={
+                "Authorization": f"Bearer {session.access_token}",
+                "Client-Id": self._token_manager.client_id,
+                "Accept": "application/json",
+            },
+            method="DELETE",
+        )
+
+        try:
+            with urlopen(
+                request,
+                timeout=HTTP_TIMEOUT,
+            ) as response:
+                if response.status != 204:
+                    raise SubscriptionError("Unexpected deletion response status.")
+
+        except HTTPError as error:
+            if error.code == 404:
+                return
+
+            reset = error.headers.get("Ratelimit-Reset", "") if error.headers is not None else ""
+
+            raise SubscriptionHTTPError(
+                status_code=error.code,
+                rate_limit_reset=(int(reset) if reset.isdigit() else None),
+            ) from None
+
+        except (URLError, TimeoutError, ValueError):
+            raise SubscriptionError("EventSub deletion request failed.") from None
+
+    def delete_subscription(
+        self,
+        subscription_id: str,
+        *,
+        expected_user_id: str,
+    ) -> None:
+        if (
+            not isinstance(subscription_id, str)
+            or not subscription_id.strip()
+            or subscription_id != subscription_id.strip()
+        ):
+            raise ValueError("Invalid subscription identifier.")
+
+        if not isinstance(expected_user_id, str) or not expected_user_id.strip():
+            raise ValueError("Invalid subscription owner.")
+
+        session = self._token_manager.get_session()
+
+        if session.user_id != expected_user_id:
+            raise SubscriptionError("Subscription owner identity mismatch.")
+
+        try:
+            self._delete_request(
+                subscription_id,
+                session,
+            )
+
+        except SubscriptionHTTPError as error:
+            if error.status_code != 401:
+                raise
+
+            refreshed = self._token_manager.refresh_after_unauthorized(session.access_token)
+
+            if refreshed.user_id != expected_user_id:
+                raise SubscriptionError("Token user identity changed.") from None
+
+            self._delete_request(
+                subscription_id,
+                refreshed,
+            )

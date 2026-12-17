@@ -13,6 +13,8 @@ from src.nlp.seventv import (
 REFRESH_INTERVAL = 300.0
 RETRY_INTERVAL = 60.0
 
+MAX_INACTIVE_CHANNELS = 10
+
 
 @dataclass(frozen=True)
 class RefreshResult:
@@ -28,7 +30,7 @@ class EmoteRegistry:
         channel_ids: tuple[str, ...],
         clock: Callable[[], float] = monotonic,
     ) -> None:
-        if not channel_ids or len(set(channel_ids)) != len(channel_ids):
+        if len(set(channel_ids)) != len(channel_ids):
             raise ValueError("Invalid channel configuration.")
 
         self._client = client
@@ -37,13 +39,58 @@ class EmoteRegistry:
 
         self._global: dict[str, SevenTVEmote] = {}
 
-        self._channels: dict[str, dict[str, SevenTVEmote]] = {}
+        self._channels: dict[
+            str,
+            dict[str, SevenTVEmote],
+        ] = {}
 
-        self._next_refresh: dict[str | None, float] = {}
+        self._next_refresh: dict[
+            str | None,
+            float,
+        ] = {}
+
         self._blocked_until = 0.0
 
         self._cache_lock = Lock()
         self._refresh_lock = Lock()
+
+    def update_channels(
+        self,
+        channel_ids: tuple[str, ...],
+    ) -> None:
+        if len(set(channel_ids)) != len(channel_ids):
+            raise ValueError("Duplicate emote registry channel.")
+
+        with self._refresh_lock:
+            previous = set(self._channel_ids)
+            current = set(channel_ids)
+
+            if previous == current:
+                return
+
+            self._channel_ids = channel_ids
+
+            for channel_id in previous - current:
+                self._next_refresh.pop(
+                    channel_id,
+                    None,
+                )
+
+            with self._cache_lock:
+                inactive = [
+                    channel_id for channel_id in self._channels if channel_id not in current
+                ]
+
+                excess = max(
+                    0,
+                    len(inactive) - MAX_INACTIVE_CHANNELS,
+                )
+
+                for channel_id in inactive[:excess]:
+                    self._channels.pop(
+                        channel_id,
+                        None,
+                    )
 
     def resolve(
         self,
@@ -70,12 +117,18 @@ class EmoteRegistry:
             if self._clock() < self._blocked_until:
                 return RefreshResult(0, 0, 0)
 
-            keys = (None, *self._channel_ids)
+            keys = (
+                None,
+                *self._channel_ids,
+            )
 
             for key in keys:
                 now = self._clock()
 
-                if now < self._next_refresh.get(key, float("-inf")):
+                if now < self._next_refresh.get(
+                    key,
+                    float("-inf"),
+                ):
                     continue
 
                 attempted += 1
@@ -83,6 +136,7 @@ class EmoteRegistry:
                 try:
                     if key is None:
                         emotes = self._client.get_global_emotes()
+
                     else:
                         emotes = self._client.get_channel_emotes(key)
 
@@ -93,6 +147,7 @@ class EmoteRegistry:
 
                     if isinstance(error, SevenTVHTTPError) and error.status_code == 429:
                         self._blocked_until = self._clock() + RETRY_INTERVAL
+
                         break
 
                     continue
@@ -100,6 +155,7 @@ class EmoteRegistry:
                 with self._cache_lock:
                     if key is None:
                         self._global = dict(emotes)
+
                     else:
                         self._channels[key] = dict(emotes)
 

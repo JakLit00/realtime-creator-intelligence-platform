@@ -1,9 +1,12 @@
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator, Sequence
 from datetime import UTC, datetime
 from threading import Event
 from typing import Any
 
-from src.ingestion.events import build_stream_snapshot
+from src.ingestion.events import (
+    build_offline_snapshot,
+    build_stream_snapshot,
+)
 from src.ingestion.helix import (
     MAX_CHANNELS,
     POLL_INTERVAL_SECONDS,
@@ -35,7 +38,11 @@ def failure_policy(
             )
 
         if status in {401, 403}:
-            return "AUTHENTICATION_FAILED", False, None
+            return (
+                "AUTHENTICATION_FAILED",
+                False,
+                None,
+            )
 
         return (
             "API_UNAVAILABLE",
@@ -52,15 +59,12 @@ def failure_policy(
     return "UNKNOWN", False, None
 
 
-def run_helix(
-    client: HelixClient,
-    channel_ids: list[str],
-    stop: Event,
+def validate_poll_channels(
+    channel_ids: Sequence[str],
     *,
-    poll_interval: float = POLL_INTERVAL_SECONDS,
-    max_failures: int = MAX_CONSECUTIVE_FAILURES,
-) -> Iterator[dict[str, Any]]:
-    if not channel_ids or len(channel_ids) > MAX_CHANNELS:
+    allow_empty: bool = False,
+) -> None:
+    if len(channel_ids) > MAX_CHANNELS or (not channel_ids and not allow_empty):
         raise ValueError("Invalid number of channels.")
 
     if any(not channel_id.isascii() or not channel_id.isdecimal() for channel_id in channel_ids):
@@ -69,25 +73,94 @@ def run_helix(
     if len(set(channel_ids)) != len(channel_ids):
         raise ValueError("Duplicate channel identifiers.")
 
+
+def run_helix(
+    client: HelixClient,
+    channel_ids: list[str],
+    stop: Event,
+    *,
+    poll_interval: float = POLL_INTERVAL_SECONDS,
+    max_failures: int = MAX_CONSECUTIVE_FAILURES,
+    channel_provider: Callable[
+        [],
+        tuple[str, ...],
+    ]
+    | None = None,
+) -> Iterator[dict[str, Any]]:
+    dynamic = channel_provider is not None
+
+    validate_poll_channels(
+        channel_ids,
+        allow_empty=dynamic,
+    )
+
     if poll_interval <= 0 or max_failures < 1:
         raise ValueError("Invalid polling configuration.")
 
     channels = list(channel_ids)
+
     tracker = GapTracker("HELIX")
 
     failures = 0
     consecutive_503 = 0
+
     last_contact: datetime | None = None
 
     while not stop.is_set():
+        if channel_provider is not None:
+            channels = list(channel_provider())
+
+            validate_poll_channels(
+                channels,
+                allow_empty=True,
+            )
+
+        if not channels:
+            last_contact = None
+
+            closed = tracker.close_gap(datetime.now(UTC))
+
+            if closed is not None:
+                yield closed
+
+            if stop.wait(poll_interval):
+                break
+
+            continue
+
         try:
             streams = client.get_streams(channels)
+
             observed_at = datetime.now(UTC)
 
-            snapshots = [build_stream_snapshot(stream, observed_at) for stream in streams.values()]
+            if dynamic:
+                snapshots = [
+                    (
+                        build_stream_snapshot(
+                            streams[channel_id],
+                            observed_at,
+                        )
+                        if channel_id in streams
+                        else build_offline_snapshot(
+                            channel_id,
+                            observed_at,
+                        )
+                    )
+                    for channel_id in channels
+                ]
+
+            else:
+                snapshots = [
+                    build_stream_snapshot(
+                        stream,
+                        observed_at,
+                    )
+                    for stream in streams.values()
+                ]
 
         except (HelixError, OAuthError) as error:
             reason, retryable, reset = failure_policy(error)
+
             observed_at = datetime.now(UTC)
 
             opened = tracker.open_gap(
@@ -103,6 +176,7 @@ def run_helix(
 
             if getattr(error, "status_code", None) == 503:
                 consecutive_503 += 1
+
             else:
                 consecutive_503 = 0
 
@@ -122,6 +196,7 @@ def run_helix(
 
         failures = 0
         consecutive_503 = 0
+
         last_contact = observed_at
 
         closed = tracker.close_gap(observed_at)

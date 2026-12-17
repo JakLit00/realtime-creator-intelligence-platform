@@ -306,3 +306,36 @@ def test_batch_cardinality_mismatch(
     monkeypatch.setattr(gateway, "run_eventsub", Mock(return_value=iter([message])))
     with pytest.raises(ValueError):
         list(gateway.chat_events(client, classifier, Mock(), stop))
+
+
+def test_injected_chat_source(
+    classifier: Mock,
+    message: ChatMessage,
+    stop: Event,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original = Mock(side_effect=AssertionError("Static source must not be used."))
+
+    monkeypatch.setattr(
+        gateway,
+        "run_eventsub",
+        original,
+    )
+
+    events = list(
+        gateway.chat_events(
+            None,
+            classifier,
+            Mock(),
+            stop,
+            source_factory=lambda: iter([message]),
+        )
+    )
+
+    assert len(events) == 1
+    assert events[0]["event_type"] == "chat.signal"
+    assert events[0]["event_id"] == message.event_id
+
+    classifier.assert_called_once_with([message])
+
+    original.assert_not_called()
