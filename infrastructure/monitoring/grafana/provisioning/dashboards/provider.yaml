@@ -1,0 +1,13 @@
+apiVersion: 1
+
+providers:
+  - name: Creator Intelligence
+    orgId: 1
+    folder: Creator Intelligence
+    folderUid: creator-intelligence
+    type: file
+    disableDeletion: false
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/creator-dashboards

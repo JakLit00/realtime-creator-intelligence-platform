@@ -1,4 +1,5 @@
 import argparse
+import json
 import logging
 import os
 import signal
@@ -9,12 +10,18 @@ from types import FrameType
 from pyspark.sql import SparkSession
 from pyspark.sql.streaming import StreamingQuery
 
+from src.common.metrics_http import serve_metrics
 from src.serving.mongo_sink import MongoServingSink
 from src.serving.runtime import (
     create_writer_client,
     verify_serving_collections,
 )
 from src.serving.schema import DATABASE_NAME
+from src.streaming.metrics import (
+    QUERY_NAMES,
+    STREAMING_METRICS,
+    STREAMING_REGISTRY,
+)
 from src.streaming.mongo_adapter import build_mongo_sinks
 from src.streaming.pipeline import (
     StreamingConfig,
@@ -24,6 +31,8 @@ from src.streaming.pipeline import (
 )
 
 LOGGER = logging.getLogger(__name__)
+
+QUERY_NAME_MAPPING = {f"creator-{name}-v1": name for name in QUERY_NAMES}
 
 
 def create_spark_session() -> SparkSession:
@@ -44,6 +53,35 @@ def create_spark_session() -> SparkSession:
     spark.sparkContext.setLogLevel("WARN")
 
     return spark
+
+
+def refresh_query_metrics(
+    queries: list[StreamingQuery],
+) -> None:
+    for query in queries:
+        name = QUERY_NAME_MAPPING.get(query.name)
+
+        if name is None:
+            raise ValueError("Unexpected streaming query name.")
+
+        STREAMING_METRICS.set_active(
+            name,
+            query.isActive,
+        )
+
+        progress = query.lastProgress
+
+        if progress is None:
+            STREAMING_METRICS.observe(
+                name,
+                None,
+            )
+            continue
+
+        STREAMING_METRICS.observe(
+            name,
+            json.loads(progress.json),
+        )
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -138,28 +176,36 @@ def run_streaming(*, check_only: bool) -> None:
                 print("Streaming startup check: PASS")
                 return
 
-            try:
-                queries = start_pipeline(
-                    frames,
-                    sinks,
-                    config,
-                )
+            with serve_metrics(STREAMING_REGISTRY) as port:
+                print(f"Streaming metrics endpoint port: {port}")
 
-                print("Active streaming queries:", len(queries))
-                print("Streaming pipeline: RUNNING")
+                try:
+                    queries = start_pipeline(
+                        frames,
+                        sinks,
+                        config,
+                    )
 
-                while not shutdown_requested.is_set():
-                    terminated = spark.streams.awaitAnyTermination(1)
+                    print("Active streaming queries:", len(queries))
+                    print("Streaming pipeline: RUNNING")
 
-                    if terminated and not shutdown_requested.is_set():
-                        raise RuntimeError(
-                            "Unexpected streaming query termination.",
-                        )
+                    while not shutdown_requested.is_set():
+                        refresh_query_metrics(queries)
 
-            finally:
-                stop_queries(queries)
+                        terminated = spark.streams.awaitAnyTermination(1)
 
-                print("Streaming queries stopped.")
+                        if terminated and not shutdown_requested.is_set():
+                            raise RuntimeError(
+                                "Unexpected streaming query termination.",
+                            )
+
+                finally:
+                    stop_queries(queries)
+
+                    for name in QUERY_NAMES:
+                        STREAMING_METRICS.set_active(name, False)
+
+                    print("Streaming queries stopped.")
 
     finally:
         spark.stop()

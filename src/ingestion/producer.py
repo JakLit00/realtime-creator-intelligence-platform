@@ -1,5 +1,6 @@
 import json
 import time
+from functools import partial
 from typing import Any
 
 from confluent_kafka import (
@@ -11,6 +12,11 @@ from confluent_kafka import (
 
 from src.common.topics import EVENT_TOPICS, event_partition_key
 from src.common.validation import validate_event
+from src.ingestion.metrics import (
+    BACKPRESSURE,
+    KAFKA_DELIVERIES,
+    KAFKA_ENQUEUED,
+)
 
 BOOTSTRAP_SERVERS = "kafka:9092"
 
@@ -96,11 +102,24 @@ class KafkaProducer:
         self,
         error: KafkaError | None,
         message: Message,
+        *,
+        event_type: str,
     ) -> None:
         if error is not None:
             self._failed += 1
+
+            KAFKA_DELIVERIES.labels(
+                event_type=event_type,
+                result="failure",
+            ).inc()
+
         else:
             self._delivered += 1
+
+            KAFKA_DELIVERIES.labels(
+                event_type=event_type,
+                result="success",
+            ).inc()
 
     def _check_delivery(self) -> None:
         if self._failed:
@@ -109,6 +128,7 @@ class KafkaProducer:
     def poll(self, timeout: float = 0.0) -> None:
         try:
             self._producer.poll(timeout)
+
         except KafkaException:
             raise ProducerError("Kafka producer polling failed.") from None
 
@@ -118,6 +138,7 @@ class KafkaProducer:
         self.poll()
 
         topic, key, value = serialize_event(event)
+        event_type = event["event_type"]
 
         deadline = time.monotonic() + QUEUE_WAIT_TIMEOUT
 
@@ -127,16 +148,28 @@ class KafkaProducer:
                     topic=topic,
                     key=key,
                     value=value,
-                    on_delivery=self._on_delivery,
+                    on_delivery=partial(
+                        self._on_delivery,
+                        event_type=event_type,
+                    ),
                 )
 
                 self._enqueued += 1
+
+                KAFKA_ENQUEUED.labels(
+                    event_type=event_type,
+                ).inc()
+
                 break
 
             except BufferError:
                 remaining = deadline - time.monotonic()
 
                 if remaining <= 0:
+                    BACKPRESSURE.labels(
+                        stage="producer",
+                    ).inc()
+
                     raise ProducerBackpressure("Kafka producer queue is full.") from None
 
                 self.poll(min(QUEUE_POLL_INTERVAL, remaining))
@@ -152,6 +185,7 @@ class KafkaProducer:
     ) -> None:
         try:
             remaining = self._producer.flush(timeout)
+
         except KafkaException:
             raise ProducerError("Kafka producer flush failed.") from None
 

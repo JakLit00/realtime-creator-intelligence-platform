@@ -11,9 +11,19 @@ from pymongo import MongoClient
 from pymongo.database import Database
 from pymongo.errors import PyMongoError
 
+from src.common.metrics_http import serve_metrics
 from src.insights.features import WindowKind
 from src.insights.llm import DEFAULT_MODEL, PROMPT_VERSION
+from src.insights.metrics import AI_REGISTRY
+from src.insights.monitoring import run_monitoring_loop
 from src.insights.queue_worker import InsightQueueWorker
+from src.insights.runtime_metrics import (
+    DATABASE_FAILURES,
+    DETECTION_DURATION,
+    DETECTION_WINDOWS,
+    GENERATION_OUTCOMES,
+    WORKER_RUNNING,
+)
 from src.insights.schema import (
     INSIGHTS_INDEXES,
     INSIGHTS_VALIDATORS,
@@ -126,7 +136,13 @@ def detect_batch(
                 window,
             )
 
-            results[result["status"]] += 1
+            status = result["status"]
+
+            results[status] += 1
+
+            DETECTION_WINDOWS.labels(
+                status=status,
+            ).inc()
 
     return results
 
@@ -140,33 +156,48 @@ def run_detection_loop(
 
     LOGGER.info("Detection worker started.")
 
-    while not stop.is_set():
-        try:
-            results = detect_batch(
-                store,
-                source,
-                stop,
-            )
+    WORKER_RUNNING.labels(
+        worker="detection",
+    ).set(1)
 
-            if results:
-                LOGGER.info(
-                    "Detection batch: %s",
-                    dict(results),
+    try:
+        while not stop.is_set():
+            try:
+                with DETECTION_DURATION.time():
+                    results = detect_batch(
+                        store,
+                        source,
+                        stop,
+                    )
+
+                if results:
+                    LOGGER.info(
+                        "Detection batch: %s",
+                        dict(results),
+                    )
+
+                delay = DETECTION_BACKLOG_POLL_SECONDS if results else DETECTION_POLL_SECONDS
+
+            except PyMongoError as error:
+                DATABASE_FAILURES.labels(
+                    worker="detection",
+                ).inc()
+
+                LOGGER.warning(
+                    "Detection database failure: %s",
+                    type(error).__name__,
                 )
 
-            delay = DETECTION_BACKLOG_POLL_SECONDS if results else DETECTION_POLL_SECONDS
+                delay = DATABASE_RETRY_SECONDS
 
-        except PyMongoError as error:
-            LOGGER.warning(
-                "Detection database failure: %s",
-                type(error).__name__,
-            )
+            stop.wait(delay)
 
-            delay = DATABASE_RETRY_SECONDS
+    finally:
+        WORKER_RUNNING.labels(
+            worker="detection",
+        ).set(0)
 
-        stop.wait(delay)
-
-    LOGGER.info("Detection worker stopped.")
+        LOGGER.info("Detection worker stopped.")
 
 
 def run_generation_loop(
@@ -178,36 +209,54 @@ def run_generation_loop(
 
     LOGGER.info("Generation worker started.")
 
-    while not stop.is_set():
-        try:
-            status = worker.process_next(source)
+    WORKER_RUNNING.labels(
+        worker="generation",
+    ).set(1)
 
-            if status is not None:
-                LOGGER.info(
-                    "Insight work item: %s",
-                    status,
+    try:
+        while not stop.is_set():
+            try:
+                status = worker.process_next(source)
+
+                if status is not None:
+                    GENERATION_OUTCOMES.labels(
+                        status=status,
+                    ).inc()
+
+                    LOGGER.info(
+                        "Insight work item: %s",
+                        status,
+                    )
+
+                if status is None:
+                    delay = GENERATION_POLL_SECONDS
+
+                elif status in {"PENDING", "FAILED"}:
+                    delay = GENERATION_FAILURE_POLL_SECONDS
+
+                else:
+                    delay = 0
+
+            except PyMongoError as error:
+                DATABASE_FAILURES.labels(
+                    worker="generation",
+                ).inc()
+
+                LOGGER.warning(
+                    "Generation database failure: %s",
+                    type(error).__name__,
                 )
 
-            if status is None:
-                delay = GENERATION_POLL_SECONDS
+                delay = DATABASE_RETRY_SECONDS
 
-            elif status in {"PENDING", "FAILED"}:
-                delay = GENERATION_FAILURE_POLL_SECONDS
+            stop.wait(delay)
 
-            else:
-                delay = 0
+    finally:
+        WORKER_RUNNING.labels(
+            worker="generation",
+        ).set(0)
 
-        except PyMongoError as error:
-            LOGGER.warning(
-                "Generation database failure: %s",
-                type(error).__name__,
-            )
-
-            delay = DATABASE_RETRY_SECONDS
-
-        stop.wait(delay)
-
-    LOGGER.info("Generation worker stopped.")
+        LOGGER.info("Generation worker stopped.")
 
 
 def run_workers(
@@ -216,7 +265,7 @@ def run_workers(
     stop: Event,
 ) -> None:
     with ThreadPoolExecutor(
-        max_workers=2,
+        max_workers=3,
         thread_name_prefix="insights",
     ) as executor:
         futures = [
@@ -228,6 +277,12 @@ def run_workers(
             ),
             executor.submit(
                 run_generation_loop,
+                database,
+                source,
+                stop,
+            ),
+            executor.submit(
+                run_monitoring_loop,
                 database,
                 source,
                 stop,
@@ -321,18 +376,26 @@ def main() -> int:
             print(f"Prompt: {PROMPT_VERSION}")
             print("Detection workers: 1")
             print("Generation workers: 1")
+            print("Monitoring workers: 1")
             print("AI worker database readiness: PASS")
 
             if args.check:
                 return 0
 
-            LOGGER.info("AI worker started.")
+            with serve_metrics(
+                AI_REGISTRY,
+                port=8001,
+                address="127.0.0.1",
+            ) as port:
+                print(f"AI metrics endpoint port: {port}")
 
-            run_workers(
-                database,
-                args.source,
-                stop,
-            )
+                LOGGER.info("AI worker started.")
+
+                run_workers(
+                    database,
+                    args.source,
+                    stop,
+                )
 
             LOGGER.info("AI worker shutdown completed.")
 

@@ -197,11 +197,201 @@ services:
 
     stop_grace_period: 60s
 
+  kafka-exporter:
+    image: danielqsj/kafka-exporter:v1.10.0
+
+    profiles:
+      - monitoring
+
+    restart: unless-stopped
+
+    mem_limit: 128m
+    cpus: 0.5
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+    command:
+      - --kafka.server=kafka:9092
+      - --kafka.version=4.1.1
+      - --web.listen-address=:9308
+      - --topic.filter=^creator[.]
+      - --refresh.metadata=15s
+      - --topic.workers=4
+
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:9308/
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  mongodb-exporter:
+    image: creator-mongodb-exporter:0.54.0
+
+    build:
+      context: ./infrastructure/monitoring/mongodb-exporter
+      dockerfile: Dockerfile
+
+    profiles:
+      - monitoring
+
+    restart: unless-stopped
+
+    mem_limit: 128m
+    cpus: 0.5
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+    environment:
+      MONGODB_USER: "monitoring_reader"
+
+    secrets:
+      - mongo_monitor
+
+    command:
+      - --mongodb.uri=mongodb://mongodb:27017/admin
+      - --web.listen-address=:9216
+      - --collector.diagnosticdata
+      - --collector.dbstats
+
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:9216/
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  prometheus:
+    image: prom/prometheus:v3.17.0
+
+    profiles:
+      - monitoring
+
+    restart: unless-stopped
+
+    mem_limit: 512m
+    cpus: 1.0
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+
+    volumes:
+      - prometheus-data:/prometheus
+      - ./infrastructure/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:9090/-/ready
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  grafana:
+    image: grafana/grafana:13.4.0
+
+    profiles:
+      - monitoring
+
+    restart: unless-stopped
+
+    mem_limit: 512m
+    cpus: 1.0
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    depends_on:
+      prometheus:
+        condition: service_healthy
+
+    environment:
+      GF_SECURITY_ADMIN_USER: "admin"
+      GF_SECURITY_ADMIN_PASSWORD__FILE: "/run/secrets/grafana_admin"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_METRICS_ENABLED: "true"
+
+    secrets:
+      - grafana_admin
+
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./infrastructure/monitoring/grafana/provisioning/datasources/prometheus.yaml:/etc/grafana/provisioning/datasources/prometheus.yaml:ro
+      - ./infrastructure/monitoring/grafana/provisioning/dashboards/provider.yaml:/etc/grafana/provisioning/dashboards/provider.yaml:ro
+      - ./infrastructure/monitoring/grafana/dashboards:/etc/grafana/creator-dashboards:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:3000/api/health
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
 volumes:
   kafka-data:
   mongodb-data:
   mongodb-config:
   spark-checkpoints:
+  prometheus-data:
+  grafana-data:
 
 secrets:
   mongo_admin:
@@ -210,3 +400,7 @@ secrets:
     file: ./secrets/mongo_writer.txt
   mongo_reader:
     file: ./secrets/mongo_reader.txt
+  grafana_admin:
+    file: ./secrets/grafana_admin.txt
+  mongo_monitor:
+    file: ./secrets/mongo_monitor.txt

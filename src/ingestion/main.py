@@ -1,11 +1,14 @@
 import argparse
 from datetime import UTC, datetime
+from time import sleep
 
 from confluent_kafka.admin import AdminClient
 
+from src.common.metrics_http import serve_metrics
 from src.ingestion.chat import ChatMessage
 from src.ingestion.config import GatewayConfig, load_config
 from src.ingestion.events import build_chat_signal
+from src.ingestion.metrics import INGESTION_REGISTRY
 from src.ingestion.producer import EVENT_TOPICS
 from src.ingestion.source_health import utc_timestamp
 from src.nlp.runtime import initialize_nlp
@@ -96,11 +99,27 @@ def main() -> int:
         help="Validate runtime without consuming Twitch chat.",
     )
 
-    parser.parse_args()
+    parser.add_argument(
+        "--metrics-hold-seconds",
+        type=int,
+        default=0,
+        help="Expose metrics temporarily after the startup check.",
+    )
+
+    args = parser.parse_args()
+
+    if not 0 <= args.metrics_hold_seconds <= 600:
+        parser.error("Metrics hold duration must be between 0 and 600 seconds.")
 
     try:
         config = load_config()
         check_runtime(config)
+
+        if args.metrics_hold_seconds:
+            with serve_metrics(INGESTION_REGISTRY) as port:
+                print(f"Metrics endpoint listening on port {port}")
+                print("Metrics endpoint: PASS")
+                sleep(args.metrics_hold_seconds)
 
     except Exception as error:
         print(f"Gateway startup failed: {type(error).__name__}")
