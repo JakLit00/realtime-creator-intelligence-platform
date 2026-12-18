@@ -62,6 +62,7 @@ def test_dynamic_gateway_worker_wiring(
             return_value=controller,
         ),
         "CreatorRegistry": Mock(),
+        "load_previous_gaps": Mock(return_value=()),
         "KafkaProducer": Mock(
             return_value=producer,
         ),

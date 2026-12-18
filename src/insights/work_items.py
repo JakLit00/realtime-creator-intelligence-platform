@@ -1,5 +1,5 @@
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from pymongo.database import Database
@@ -149,6 +149,47 @@ class WorkItemStore:
             ),
         )
 
+    def _is_episode_continuation(
+        self,
+        identity: Mapping[str, Any],
+        anomalies: list[dict[str, Any]],
+    ) -> bool:
+        previous = self._collection.find_one(
+            {
+                "source": identity["source"],
+                "channel_id": identity["channel_id"],
+                "stream_id": identity["stream_id"],
+                "window_kind": identity["window_kind"],
+                "detector_version": identity["detector_version"],
+                "window_start": (identity["window_start"] - timedelta(minutes=1)),
+                "evaluation_status": "EVALUATED",
+                "$or": [
+                    {"status": {"$in": ["PENDING", "COMPLETED"]}},
+                    {
+                        "status": "SUPPRESSED",
+                        "last_error": "EPISODE_CONTINUATION",
+                    },
+                ],
+            },
+        )
+
+        if previous is None:
+            return False
+
+        previous_anomalies = self._anomalies.load_group(
+            previous["group_id"],
+        )
+
+        previous_signals = {
+            (anomaly["metric"], anomaly["direction"]) for anomaly in previous_anomalies
+        }
+
+        current_signals = {(anomaly["metric"], anomaly["direction"]) for anomaly in anomalies}
+
+        return bool(current_signals) and current_signals.issubset(
+            previous_signals,
+        )
+
     def process_window(
         self,
         kind: WindowKind,
@@ -191,14 +232,15 @@ class WorkItemStore:
 
         if evaluation.status != "EVALUATED":
             status = "SUPPRESSED"
-
         elif not anomaly_documents_match(expected, persisted):
             status = "SUPPRESSED"
             last_error = "ANOMALY_GROUP_CHANGED"
-
         elif anomaly_ids:
-            status = "PENDING"
-
+            if self._is_episode_continuation(identity, persisted):
+                status = "SUPPRESSED"
+                last_error = "EPISODE_CONTINUATION"
+            else:
+                status = "PENDING"
         else:
             status = "NO_ANOMALY"
 

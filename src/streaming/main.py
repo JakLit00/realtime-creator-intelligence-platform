@@ -101,10 +101,20 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
     )
 
+    mode.add_argument(
+        "--drain",
+        action="store_true",
+        help="Process available Kafka records and terminate.",
+    )
+
     return parser.parse_args()
 
 
-def run_streaming(*, check_only: bool) -> None:
+def run_streaming(
+    *,
+    check_only: bool,
+    drain_only: bool = False,
+) -> None:
     shutdown_requested = Event()
 
     def request_shutdown(
@@ -184,20 +194,37 @@ def run_streaming(*, check_only: bool) -> None:
                         frames,
                         sinks,
                         config,
+                        available_now=drain_only,
                     )
 
                     print("Active streaming queries:", len(queries))
-                    print("Streaming pipeline: RUNNING")
 
-                    while not shutdown_requested.is_set():
-                        refresh_query_metrics(queries)
+                    if drain_only:
+                        print("Streaming pipeline: DRAINING")
 
-                        terminated = spark.streams.awaitAnyTermination(1)
+                        for query in queries:
+                            while not shutdown_requested.is_set():
+                                if query.awaitTermination(1):
+                                    break
 
-                        if terminated and not shutdown_requested.is_set():
-                            raise RuntimeError(
-                                "Unexpected streaming query termination.",
-                            )
+                            if shutdown_requested.is_set():
+                                raise RuntimeError(
+                                    "Streaming drain interrupted.",
+                                )
+
+                        print("Streaming backlog drain: PASS")
+
+                    else:
+                        print("Streaming pipeline: RUNNING")
+
+                        while not shutdown_requested.is_set():
+                            refresh_query_metrics(queries)
+
+                            terminated = spark.streams.awaitAnyTermination(1)
+                            if terminated and not shutdown_requested.is_set():
+                                raise RuntimeError(
+                                    "Unexpected streaming query termination.",
+                                )
 
                 finally:
                     stop_queries(queries)
@@ -222,6 +249,7 @@ def main() -> int:
     try:
         run_streaming(
             check_only=arguments.check,
+            drain_only=arguments.drain,
         )
 
     except Exception as error:

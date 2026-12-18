@@ -131,7 +131,7 @@ def test_projections_exclude_identifiers() -> None:
         assert not sensitive.intersection(projection)
 
 
-def test_intelligence_pipeline_excludes_suppressed_jobs() -> None:
+def test_intelligence_pipeline_includes_episode_continuations() -> None:
     pipeline = build_intelligence_pipeline(SCOPE)
 
     match = pipeline[0]["$match"]
@@ -139,10 +139,20 @@ def test_intelligence_pipeline_excludes_suppressed_jobs() -> None:
     assert match["source"] == "twitch"
     assert match["detector_version"] == DETECTOR_VERSION
 
-    assert match["status"]["$in"] == [
-        "PENDING",
-        "COMPLETED",
-        "FAILED",
+    assert match["$or"] == [
+        {
+            "status": {
+                "$in": [
+                    "PENDING",
+                    "COMPLETED",
+                    "FAILED",
+                ],
+            },
+        },
+        {
+            "status": "SUPPRESSED",
+            "last_error": "EPISODE_CONTINUATION",
+        },
     ]
 
     assert match["anomaly_ids.0"]["$exists"] is True

@@ -20,6 +20,8 @@ def anomaly(
         "baseline_value": baseline,
         "observed_value": observed,
         "direction": ("INCREASE" if observed > baseline else "DECREASE"),
+        "score": 2.0,
+        "sample_size": 100 if metric.endswith("_share") else None,
     }
 
 

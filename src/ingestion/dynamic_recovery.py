@@ -1,6 +1,7 @@
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from datetime import UTC, datetime
 from threading import Event
+from typing import Any
 
 from src.common.creator_registry import CreatorRegistry
 from src.ingestion.chat import ChatExtractionError
@@ -15,6 +16,7 @@ from src.ingestion.eventsub import (
     EventSubError,
     EventSubFrame,
 )
+from src.ingestion.gap_recovery import close_previous_gaps
 from src.ingestion.oauth import OAuthError
 from src.ingestion.recovery import (
     MAX_CONSECUTIVE_FAILURES,
@@ -57,6 +59,7 @@ def run_dynamic_eventsub(
         None,
     ]
     | None = None,
+    previous_gaps: Sequence[Mapping[str, Any]] = (),
 ) -> Iterator[RecoveryItem]:
     if max_failures < 1:
         raise ValueError("Invalid failure limit.")
@@ -119,6 +122,14 @@ def run_dynamic_eventsub(
                 publish_channels(snapshot.plan.channel_ids)
 
                 applied_revision = snapshot.revision
+
+                yield from close_previous_gaps(
+                    previous_gaps,
+                    "EVENTSUB",
+                    last_contact,
+                )
+
+                previous_gaps = ()
 
                 closed = tracker.close_gap(
                     last_contact,

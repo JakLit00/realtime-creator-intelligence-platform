@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from src.common.validation import EventValidationError
+from src.ingestion.gap_recovery import close_previous_gaps
 from src.ingestion.source_health import GapTracker
 
 START = datetime(2026, 12, 15, 17, 0, tzinfo=UTC)
@@ -165,3 +166,38 @@ def test_invalid_recovery_preserves_open_gap() -> None:
         tracker.close_gap(START)
 
     assert tracker.has_open_gap
+
+
+def test_previous_session_gap_recovery() -> None:
+    gaps = [
+        {
+            "source": "twitch",
+            "gap_id": "previous-gap",
+            "source_session_id": "previous-session",
+            "transport": "EVENTSUB",
+            "reason": "PLANNED_SHUTDOWN",
+            "gap_start": START,
+        }
+    ]
+
+    resumed_at = START + timedelta(days=3)
+
+    events = list(
+        close_previous_gaps(
+            gaps,
+            "EVENTSUB",
+            resumed_at,
+        )
+    )
+
+    assert len(events) == 1
+
+    payload = events[0]["payload"]
+
+    assert payload["gap_id"] == "previous-gap"
+    assert payload["source_session_id"] == "previous-session"
+    assert payload["status"] == "GAP_CLOSED"
+    assert payload["reason"] == "PLANNED_SHUTDOWN"
+    assert payload["gap_end"] == "2026-12-18T17:00:00Z"
+
+    assert list(close_previous_gaps(gaps, "HELIX", resumed_at)) == []

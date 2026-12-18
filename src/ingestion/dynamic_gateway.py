@@ -10,6 +10,7 @@ from src.ingestion.creator_controller import (
 )
 from src.ingestion.discovery import DiscoveryClient
 from src.ingestion.dynamic_recovery import run_dynamic_eventsub
+from src.ingestion.gap_recovery import load_previous_gaps
 from src.ingestion.gateway import (
     EventRecord,
     ModerationHandler,
@@ -53,6 +54,13 @@ def run_dynamic_gateway(
     token_manager = TokenManager()
 
     hmac_key = load_hmac_key()
+
+    previous_gaps = load_previous_gaps()
+
+    print(
+        f"Previous open source gaps: {len(previous_gaps)}",
+        flush=True,
+    )
 
     discovery_client = DiscoveryClient(
         token_manager,
@@ -107,6 +115,7 @@ def run_dynamic_gateway(
                 creator_registry,
                 stop,
                 channels_changed=monitored.update,
+                previous_gaps=previous_gaps,
             ),
         )
 
@@ -118,6 +127,7 @@ def run_dynamic_gateway(
             poll_interval=config.helix_poll_interval,
             channel_provider=monitored.get,
             category_observer=category_catalog.update,
+            previous_gaps=previous_gaps,
         )
 
     def emote_source() -> Iterator[EventRecord]:

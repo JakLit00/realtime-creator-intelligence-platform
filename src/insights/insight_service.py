@@ -4,6 +4,7 @@ from typing import Any
 
 from pymongo.database import Database
 
+from src.insights.context import load_recent_context
 from src.insights.llm import (
     DEFAULT_MODEL,
     PROMPT_VERSION,
@@ -81,6 +82,7 @@ class InsightService:
         self,
         database: Database[dict[str, Any]],
     ) -> None:
+        self._database = database
         self._store = InsightsStore(database)
         self._collection = database[INSIGHTS_COLLECTION]
 
@@ -102,10 +104,16 @@ class InsightService:
             INSIGHT_CACHE_HITS.inc()
             return existing
 
+        context = load_recent_context(
+            self._database,
+            identity,
+        )
+
         with observe_generation():
             result = generate_insight(
                 DEFAULT_MODEL,
                 anomalies,
+                context=context,
             )
 
         summary = build_factual_summary(anomalies)

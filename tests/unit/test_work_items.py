@@ -1,10 +1,12 @@
 from datetime import UTC, datetime
+from unittest.mock import MagicMock
 
 import pytest
 
 from src.insights.detector import DETECTOR_VERSION
 from src.insights.schema import WORK_ITEMS_COLLECTION
 from src.insights.work_items import (
+    WorkItemStore,
     anomaly_documents_match,
     build_unprocessed_pipeline,
 )
@@ -148,3 +150,39 @@ def test_missing_anomaly_rejected():
 
 def test_empty_anomaly_groups_match():
     assert anomaly_documents_match([], [])
+
+
+def test_episode_continuation():
+    database = MagicMock()
+    store = WorkItemStore(database)
+
+    identity = {
+        "source": "twitch",
+        "channel_id": "test-channel",
+        "stream_id": "test-stream",
+        "window_kind": "audience",
+        "detector_version": DETECTOR_VERSION,
+        "window_start": datetime(2026, 12, 17, 12, 30, tzinfo=UTC),
+    }
+
+    anomaly = {
+        "metric": "viewer_avg",
+        "direction": "DECREASE",
+    }
+
+    store._collection.find_one.return_value = {
+        "group_id": "previous-group",
+    }
+
+    store._anomalies.load_group = MagicMock(return_value=[anomaly])
+
+    assert store._is_episode_continuation(identity, [anomaly])
+
+    assert not store._is_episode_continuation(
+        identity,
+        [{**anomaly, "direction": "INCREASE"}],
+    )
+
+    store._collection.find_one.return_value = None
+
+    assert not store._is_episode_continuation(identity, [anomaly])

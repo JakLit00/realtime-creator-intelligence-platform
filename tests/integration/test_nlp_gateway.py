@@ -84,7 +84,7 @@ def test_nlp_gateway_roundtrip(
         "TECHNICAL_ISSUE",
         "CONTENT_REQUEST",
         "QUESTION",
-        "UNCLASSIFIED",
+        "REACTION",
     ]
 
     run_id = uuid4().hex

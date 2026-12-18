@@ -1,4 +1,4 @@
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from datetime import UTC, datetime
 from threading import Event
 from typing import Any
@@ -7,6 +7,7 @@ from src.ingestion.events import (
     build_offline_snapshot,
     build_stream_snapshot,
 )
+from src.ingestion.gap_recovery import close_previous_gaps
 from src.ingestion.helix import (
     MAX_CHANNELS,
     POLL_INTERVAL_SECONDS,
@@ -83,6 +84,7 @@ def run_helix(
     max_failures: int = MAX_CONSECUTIVE_FAILURES,
     channel_provider: Callable[[], tuple[str, ...]] | None = None,
     category_observer: Callable[[dict[str, str]], None] | None = None,
+    previous_gaps: Sequence[Mapping[str, Any]] = (),
 ) -> Iterator[dict[str, Any]]:
     dynamic = channel_provider is not None
 
@@ -205,6 +207,14 @@ def run_helix(
         consecutive_503 = 0
 
         last_contact = observed_at
+
+        yield from close_previous_gaps(
+            previous_gaps,
+            "HELIX",
+            observed_at,
+        )
+
+        previous_gaps = ()
 
         closed = tracker.close_gap(observed_at)
 

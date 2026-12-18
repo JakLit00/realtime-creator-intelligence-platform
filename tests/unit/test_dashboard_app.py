@@ -8,6 +8,8 @@ from streamlit.testing.v1 import AppTest
 
 from src.dashboard.config import Creator
 from src.dashboard.repository import DashboardData, DashboardScope
+from src.dashboard.views import insight_status
+from src.insights.llm import NO_ACTION, PROMPT_VERSION
 from src.serving.schema import (
     INTENT_COUNT_FIELDS,
     TECHNICAL_COUNT_FIELDS,
@@ -470,3 +472,30 @@ def test_dashboard_creator_registry_growth() -> None:
         ]
 
         assert app.sidebar.selectbox[0].value == "Creator 02"
+
+
+def test_ai_insight_status():
+    group = {
+        "status": "COMPLETED",
+        "insight": {
+            "prompt_version": PROMPT_VERSION,
+            "suggested_action": NO_ACTION,
+        },
+    }
+
+    assert insight_status(group) == "Monitor only"
+
+    group["insight"]["suggested_action"] = (
+        "Check microphone levels and audio output, then monitor audio reports."
+    )
+
+    assert insight_status(group) == "Action recommended"
+
+    group["insight"]["prompt_version"] = "insight-v5"
+
+    assert insight_status(group) == "Historical insight"
+
+    group["status"] = "SUPPRESSED"
+    group["insight"] = None
+
+    assert insight_status(group) == "Episode continuation"

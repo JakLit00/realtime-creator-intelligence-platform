@@ -173,13 +173,21 @@ def build_intelligence_pipeline(
                 "window_kind": {
                     "$in": ["chat", "audience"],
                 },
-                "status": {
-                    "$in": [
-                        "PENDING",
-                        "COMPLETED",
-                        "FAILED",
-                    ],
-                },
+                "$or": [
+                    {
+                        "status": {
+                            "$in": [
+                                "PENDING",
+                                "COMPLETED",
+                                "FAILED",
+                            ],
+                        },
+                    },
+                    {
+                        "status": "SUPPRESSED",
+                        "last_error": "EPISODE_CONTINUATION",
+                    },
+                ],
                 "anomaly_ids.0": {
                     "$exists": True,
                 },

@@ -263,6 +263,8 @@ def run_workers(
     database: Database[dict[str, Any]],
     source: str,
     stop: Event,
+    *,
+    stop_file: Path | None = None,
 ) -> None:
     with ThreadPoolExecutor(
         max_workers=3,
@@ -291,6 +293,11 @@ def run_workers(
 
         try:
             while not stop.is_set():
+                if stop_file is not None and stop_file.exists():
+                    LOGGER.info("Shutdown requested via stop file.")
+                    stop.set()
+                    break
+
                 completed, _ = wait(
                     futures,
                     timeout=1,
@@ -335,7 +342,21 @@ def main() -> int:
         default="twitch",
     )
 
+    parser.add_argument(
+        "--stop-file",
+        type=Path,
+        default=None,
+        help="Gracefully stop workers when the specified file appears.",
+    )
+
     args = parser.parse_args()
+
+    if args.stop_file is not None:
+        if not args.run:
+            parser.error("--stop-file requires --run.")
+
+        if args.stop_file.exists():
+            parser.error("Stop file already exists.")
 
     logging.basicConfig(
         level=logging.INFO,
@@ -395,6 +416,7 @@ def main() -> int:
                     database,
                     args.source,
                     stop,
+                    stop_file=args.stop_file,
                 )
 
             LOGGER.info("AI worker shutdown completed.")

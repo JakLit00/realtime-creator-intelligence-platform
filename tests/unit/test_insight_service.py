@@ -60,7 +60,11 @@ def make_group() -> list[dict]:
 
 
 @pytest.fixture
-def service_context():
+def service_context(monkeypatch):
+    monkeypatch.setattr(
+        "src.insights.insight_service.load_recent_context",
+        MagicMock(return_value={"lookback_minutes": 5}),
+    )
     group = make_group()
 
     database = MagicMock()
@@ -177,6 +181,7 @@ def test_generate_and_persist_insight(service_context):
     generator.assert_called_once_with(
         DEFAULT_MODEL,
         group,
+        context={"lookback_minutes": 5},
     )
 
     collection.update_one.assert_called_once()

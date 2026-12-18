@@ -49,28 +49,30 @@ def test_emote_only_reaction() -> None:
     result = classifier.classify(NormalizedMessage("", (POSITIVE,), 1, 0))
 
     assert result.intent == "REACTION"
-    assert result.confidence == 0.95
+    assert result.confidence == 1.0
 
     intent_model.predict_proba.assert_not_called()
 
 
 @pytest.mark.parametrize(
-    "message",
+    ("message", "expected_intent", "expected_confidence"),
     [
-        NormalizedMessage("", (), 0, 0),
-        NormalizedMessage("", (), 1, 1),
-        NormalizedMessage("", (POSITIVE,), 2, 1),
+        (NormalizedMessage("", (), 0, 0), "UNCLASSIFIED", None),
+        (NormalizedMessage("", (), 1, 1), "REACTION", 1.0),
+        (NormalizedMessage("", (POSITIVE,), 2, 1), "REACTION", 1.0),
     ],
 )
-def test_insufficient_emote_evidence(
+def test_emote_evidence(
     message: NormalizedMessage,
+    expected_intent: str,
+    expected_confidence: float | None,
 ) -> None:
     classifier = HybridClassifier(Mock(), Mock())
 
     result = classifier.classify(message)
 
-    assert result.intent == "UNCLASSIFIED"
-    assert result.confidence is None
+    assert result.intent == expected_intent
+    assert result.confidence == expected_confidence
 
 
 def test_text_priority() -> None:
@@ -213,7 +215,7 @@ def test_emote_only_batch() -> None:
 
     assert [r.intent for r in results] == [
         "REACTION",
-        "UNCLASSIFIED",
+        "REACTION",
     ]
 
     intent_model.predict_proba.assert_not_called()
@@ -259,7 +261,7 @@ def test_mixed_batch_order() -> None:
         "QUESTION",
         "REACTION",
         "TECHNICAL_ISSUE",
-        "UNCLASSIFIED",
+        "REACTION",
     ]
 
     assert results[2].topic == "AUDIO"

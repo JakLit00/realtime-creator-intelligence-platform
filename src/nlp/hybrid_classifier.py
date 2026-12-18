@@ -10,7 +10,7 @@ INTENT_THRESHOLD = 0.30
 TOPIC_THRESHOLD = 0.35
 
 MODEL_VERSION = "minilm-hybrid-v1"
-EMOTE_MODEL_VERSION = "7tv-emote-rule-v1"
+EMOTE_MODEL_VERSION = "emote-reaction-rule-v2"
 
 
 class HybridClassifier:
@@ -44,15 +44,11 @@ class HybridClassifier:
     def _classify_emotes(
         message: NormalizedMessage,
     ) -> Classification:
-        if (
-            message.resolved_emote_count > 0
-            and message.ignored_emote_count == 0
-            and all(item.usable and item.reaction != "SARCASM" for item in message.emote_semantics)
-        ):
+        if not message.text and message.resolved_emote_count > 0:
             return Classification(
                 intent="REACTION",
                 topic=None,
-                confidence=min(item.confidence for item in message.emote_semantics),
+                confidence=1.0,
                 model_version=EMOTE_MODEL_VERSION,
             )
 

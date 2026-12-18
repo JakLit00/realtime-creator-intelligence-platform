@@ -1,7 +1,9 @@
 import pytest
 
 from src.insights.llm import (
+    NO_ACTION,
     InsightGenerationError,
+    allowed_actions,
     prepare_evidence,
     validate_response,
 )
@@ -15,6 +17,8 @@ def valid_evidence():
                 "direction": "INCREASE",
                 "observed_value": 0.30,
                 "baseline_value": 0.10,
+                "score": 2.0,
+                "sample_size": 100,
             },
         ],
     )
@@ -29,7 +33,7 @@ def valid_response():
             },
         ],
         "summary": "The share of questions increased.",
-        "suggested_action": "Consider addressing common questions.",
+        "suggested_action": ("Clarify the current topic and monitor subsequent question share."),
     }
 
 
@@ -129,6 +133,8 @@ def test_invalid_input_share():
                     "direction": "INCREASE",
                     "observed_value": 1.50,
                     "baseline_value": 0.10,
+                    "score": 2.0,
+                    "sample_size": 100,
                 },
             ],
         )
@@ -146,3 +152,57 @@ def test_inconsistent_input_direction():
                 },
             ],
         )
+
+
+def test_question_action_requires_question_increase():
+    evidence = prepare_evidence(
+        [
+            {
+                "metric": "reaction_share",
+                "direction": "INCREASE",
+                "observed_value": 0.30,
+                "baseline_value": 0.10,
+            },
+        ],
+    )
+
+    response = valid_response()
+    response["summary"] = "Reaction share increased."
+    response["suggested_action"] = (
+        "Pause for a short Q&A and monitor whether question share decreases."
+    )
+
+    with pytest.raises(
+        InsightGenerationError,
+        match="Action not supported by evidence",
+    ):
+        validate_response(response, evidence)
+
+
+def test_business_action_eligibility():
+    evidence = valid_evidence()
+
+    clarification = "Clarify the current topic and monitor subsequent question share."
+
+    qa = "Pause for a short Q&A and monitor whether question share decreases."
+
+    assert clarification in allowed_actions(evidence)
+    assert qa not in allowed_actions(evidence)
+
+    weak_evidence = [{**evidence[0], "score": 1.1}]
+
+    assert allowed_actions(weak_evidence) == [NO_ACTION]
+
+    context = {
+        "chat": {
+            "available_windows": 4,
+            "shares": {
+                "question_share": 0.25,
+            },
+        },
+    }
+
+    assert qa in allowed_actions(
+        weak_evidence,
+        context=context,
+    )

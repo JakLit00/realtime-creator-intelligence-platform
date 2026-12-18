@@ -1,5 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
+from src.insights.context import build_recent_context
 from src.insights.features import (
     audience_features,
     chat_features,
@@ -267,3 +268,38 @@ def test_audience_drop():
 
     assert anomaly is not None
     assert anomaly.direction == "DECREASE"
+
+
+def test_recent_context_weighted_aggregation():
+    first = chat_document(multiplier=1)
+    second = chat_document(
+        NOW - timedelta(minutes=1),
+        multiplier=3,
+    )
+
+    second["question_count"] = 0
+
+    identity = {
+        **first,
+        "window_kind": "chat",
+    }
+
+    result = build_recent_context(
+        identity,
+        [first, second],
+        [
+            audience_document(viewers=1000),
+            audience_document(
+                NOW - timedelta(minutes=1),
+                viewers=1200,
+            ),
+        ],
+        [],
+    )
+
+    assert result["chat"]["available_windows"] == 2
+    assert result["chat"]["message_count"] == 400
+    assert result["chat"]["shares"]["question_share"] == 0.05
+
+    assert result["audience"]["viewer_avg"] == 1100.0
+    assert result["audience"]["viewer_change"] == -200.0

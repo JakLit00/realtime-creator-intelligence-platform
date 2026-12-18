@@ -226,6 +226,8 @@ def main() -> None:
     def controlled_generation(
         model: str,
         anomalies: list[dict[str, Any]],
+        *,
+        context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         nonlocal llm_calls
 
@@ -240,6 +242,7 @@ def main() -> None:
         return generate_insight(
             model,
             anomalies,
+            context=context,
         )
 
     with create_local_writer_client() as client:
