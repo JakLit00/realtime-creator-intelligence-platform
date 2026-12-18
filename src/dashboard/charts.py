@@ -193,6 +193,14 @@ def apply_chart_style(
             "x": 0,
         },
         hovermode="x unified",
+        hoverlabel={
+            "bgcolor": "#243247",
+            "bordercolor": "#52627A",
+            "font": {
+                "color": "#E8EEF5",
+                "size": 12,
+            },
+        },
     )
 
     figure.update_xaxes(

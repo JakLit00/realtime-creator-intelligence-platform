@@ -116,16 +116,42 @@ def main() -> None:
         return
 
     creator_mapping = {creator.alias: creator.channel_id for creator in creators}
+    creator_aliases = list(creator_mapping)
 
     st.sidebar.header("Creator Intelligence")
 
     if st.session_state.get("creator-selection") not in creator_mapping:
-        st.session_state["creator-selection"] = next(iter(creator_mapping))
+        st.session_state["creator-selection"] = creator_aliases[0]
 
     alias = st.sidebar.selectbox(
         "Creator",
-        options=list(creator_mapping),
+        options=creator_aliases,
         key="creator-selection",
+    )
+
+    selected_index = creator_aliases.index(alias)
+
+    def select_creator(target: str) -> None:
+        st.session_state["creator-selection"] = target
+
+    previous, following = st.sidebar.columns(2)
+
+    previous.button(
+        "Previous",
+        key="creator-previous",
+        on_click=select_creator,
+        args=(creator_aliases[max(0, selected_index - 1)],),
+        disabled=selected_index == 0,
+        width="stretch",
+    )
+
+    following.button(
+        "Next",
+        key="creator-next",
+        on_click=select_creator,
+        args=(creator_aliases[min(len(creator_aliases) - 1, selected_index + 1)],),
+        disabled=selected_index == len(creator_aliases) - 1,
+        width="stretch",
     )
 
     page = st.sidebar.radio(
