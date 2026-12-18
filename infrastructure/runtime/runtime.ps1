@@ -111,7 +111,7 @@ function Get-ManagedProcess {
     }
 
     $state = Get-Content -LiteralPath $statePath -Raw |
-        ConvertFrom-Json -DateKind String
+        ConvertFrom-Json
 
     $process = Get-Process -Id $state.Pid `
         -ErrorAction SilentlyContinue
@@ -122,7 +122,7 @@ function Get-ManagedProcess {
 
     if (
         $process.StartTime.ToUniversalTime().ToString("o") `
-            -ne $state.StartTime
+            -ne ([datetime]$state.StartTime).ToUniversalTime().ToString("o")
     ) {
         return
     }
@@ -202,18 +202,18 @@ function Wait-Http {
 
     while ((Get-Date) -lt $deadline) {
         try {
-            $response = Invoke-WebRequest `
-                -Uri $Uri `
-                -NoProxy `
-                -TimeoutSec 5
+            $status = & curl.exe --noproxy "*" --silent `
+                --output NUL --write-out "%{http_code}" `
+                --max-time 5 $Uri
 
-            if ($response.StatusCode -eq 200) {
+            if ($LASTEXITCODE -eq 0 -and $status -eq "200") {
                 return
             }
         }
         catch {
-            Start-Sleep -Seconds 2
         }
+
+        Start-Sleep -Seconds 2
     }
 
     throw "Readiness timeout: $Uri"
@@ -275,9 +275,14 @@ function Start-OllamaRuntime {
 
     Wait-Http "http://127.0.0.1:11434/api/tags"
 
-    $models = Invoke-RestMethod `
-        -Uri "http://127.0.0.1:11434/api/tags" `
-        -NoProxy
+    $body = & curl.exe --noproxy "*" --silent --fail `
+        --max-time 5 "http://127.0.0.1:11434/api/tags"
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not retrieve Ollama models."
+    }
+
+    $models = ($body -join "`n") | ConvertFrom-Json
 
     $model = & $Python -c `
         "from src.insights.llm import DEFAULT_MODEL; print(DEFAULT_MODEL)"
