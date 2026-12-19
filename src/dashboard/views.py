@@ -168,18 +168,7 @@ def render_audience_activity(
     show_chart(
         time_series_chart(
             frame,
-            [
-                (
-                    "average_viewers",
-                    "Average viewers",
-                    COLORS["cyan"],
-                ),
-                (
-                    "peak_viewers",
-                    "Peak viewers",
-                    COLORS["purple"],
-                ),
-            ],
+            [("average_viewers", "Average viewers", COLORS["cyan"])],
             y_title="Viewers",
         ),
         key=key,
