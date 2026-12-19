@@ -19,7 +19,7 @@ from src.dashboard.repository import (
     build_window_filter,
     enforce_row_limit,
 )
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.detector import DETECTOR_VERSIONS
 from src.insights.schema import WORK_ITEMS_COLLECTION
 
 START = datetime(2026, 12, 16, 12, tzinfo=UTC)
@@ -137,7 +137,7 @@ def test_intelligence_pipeline_includes_episode_continuations() -> None:
     match = pipeline[0]["$match"]
 
     assert match["source"] == "twitch"
-    assert match["detector_version"] == DETECTOR_VERSION
+    assert match["detector_version"] == {"$in": list(DETECTOR_VERSIONS)}
 
     assert match["$or"] == [
         {

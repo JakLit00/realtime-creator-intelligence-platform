@@ -453,6 +453,17 @@ def build_dashboards() -> list[dict[str, Any]]:
                 unit="s",
             ),
             chart(
+                "Source health transitions",
+                [
+                    (
+                        "sum by (transport, status, reason) ("
+                        "increase(creator_ingestion_source_health_transitions_total[5m]))",
+                        "{{transport}} - {{status}} - {{reason}}",
+                    )
+                ],
+                description="Planned shutdown is distinct from unexpected source disruption.",
+            ),
+            chart(
                 "NLP batch outcomes",
                 [
                     (
@@ -662,7 +673,7 @@ def build_dashboards() -> list[dict[str, Any]]:
                 unit="s",
             ),
             chart(
-                "Generation attempts",
+                "LLM inference attempts",
                 [
                     (
                         "sum by (result) (increase(creator_ai_llm_generation_attempts_total[5m]))",
@@ -671,11 +682,45 @@ def build_dashboards() -> list[dict[str, Any]]:
                 ],
             ),
             chart(
+                "Recommendation decision routing",
+                [
+                    (
+                        "sum by (source) (increase(creator_ai_decisions_total[5m]))",
+                        "{{source}}",
+                    )
+                ],
+                description=(
+                    "Rules-only, LLM and fallback decisions over the previous five minutes."
+                ),
+            ),
+            chart(
+                "LLM failures by reason",
+                [
+                    (
+                        "sum by (reason) (increase(creator_ai_llm_failures_total[5m]))",
+                        "{{reason}}",
+                    )
+                ],
+                description="Failed LLM requests, including those recovered by fallback.",
+            ),
+            chart(
+                "Rules-only decision share",
+                [
+                    (
+                        'sum(increase(creator_ai_decisions_total{source="rules"}[5m])) / '
+                        "(sum(increase(creator_ai_decisions_total[5m])) > 0)",
+                        "Rules only",
+                    )
+                ],
+                unit="percentunit",
+                description="Share of generated recommendations that did not call Ollama.",
+            ),
+            chart(
                 "Reused insights",
                 [("increase(creator_ai_insight_cache_hits_total[5m])", "Cache hits")],
             ),
             chart(
-                "Generation outcomes",
+                "Work item processing outcomes",
                 [
                     (
                         "sum by (status) (increase(creator_ai_generation_outcomes_total[5m]))",

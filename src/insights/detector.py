@@ -10,7 +10,15 @@ from src.serving.schema import (
     TECHNICAL_COUNT_FIELDS,
 )
 
-DETECTOR_VERSION = "robust-mad-v2"
+LEGACY_DETECTOR_VERSION = "robust-mad-v2"
+DETECTOR_VERSION = "robust-mad-v3"
+DETECTOR_VERSIONS = (LEGACY_DETECTOR_VERSION, DETECTOR_VERSION)
+
+TECHNICAL_SIGNAL_METRICS = {
+    "technical_audio_share",
+    "technical_video_share",
+    "technical_connection_share",
+}
 
 LOOKBACK_MINUTES = 30
 MIN_HISTORY_SAMPLES = 15
@@ -42,6 +50,14 @@ SHARE_POLICY = MetricPolicy(
     minimum_sample_size=30,
     mad_multiplier=2.0,
 )
+
+TECHNICAL_SIGNAL_POLICY = MetricPolicy(
+    minimum_absolute_change=0.005,
+    minimum_relative_change=0.50,
+    minimum_sample_size=30,
+    mad_multiplier=2.0,
+)
+
 
 METRIC_POLICIES = {
     "message_count": MetricPolicy(
@@ -227,3 +243,63 @@ def detect_anomaly(
         baseline_size=baseline_size,
         anomaly=anomaly,
     )
+
+
+def detect_technical_report_anomaly(
+    metric: str,
+    current: Observation,
+    history: Iterable[Observation],
+) -> DetectionResult:
+    observations = tuple(history)
+    standard = detect_anomaly(metric, current, observations)
+
+    if metric not in TECHNICAL_SIGNAL_METRICS or standard.status != "NORMAL":
+        return standard
+
+    recent_start = current.window_start - timedelta(minutes=4)
+    baseline_start = current.window_start - timedelta(minutes=LOOKBACK_MINUTES)
+
+    recent = {
+        row.window_start: row
+        for row in observations
+        if recent_start <= row.window_start < current.window_start
+    }
+    recent[current.window_start] = current
+
+    if len(recent) != 5:
+        return standard
+
+    def report_count(row: Observation) -> int:
+        return round(row.value * (row.sample_size or 0))
+
+    counts = [report_count(row) for row in recent.values()]
+    current_count = report_count(current)
+
+    if current_count < 3 or sum(counts) < 5 or sum(count > 0 for count in counts) < 2:
+        return standard
+
+    baseline_history = [
+        row
+        for row in observations
+        if baseline_start <= row.window_start < recent_start and is_eligible(row, SHARE_POLICY)
+    ]
+
+    if len(baseline_history) < MIN_HISTORY_SAMPLES:
+        return standard
+
+    baseline_count = median(report_count(row) for row in baseline_history)
+
+    if current_count < max(3, 2 * baseline_count):
+        return standard
+
+    candidate = detect_anomaly(
+        metric,
+        current,
+        baseline_history,
+        policy_override=TECHNICAL_SIGNAL_POLICY,
+    )
+
+    if candidate.anomaly is not None and candidate.anomaly.direction == "INCREASE":
+        return candidate
+
+    return standard

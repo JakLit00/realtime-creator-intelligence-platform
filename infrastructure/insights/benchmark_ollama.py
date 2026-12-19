@@ -119,7 +119,7 @@ def main() -> None:
 
     valid = [record for record in results if record["valid"]]
 
-    warm = [record["elapsed_seconds"] for record in valid if record["case"] != "activity_spike"]
+    warm = [record["elapsed_seconds"] for record in valid if record["model"] == model]
 
     metrics = {
         "model": model,
@@ -127,6 +127,9 @@ def main() -> None:
         "cases": len(results),
         "valid_responses": len(valid),
         "valid_response_rate": len(valid) / len(results),
+        "llm_decisions": sum(record["model"] == model for record in valid),
+        "rule_decisions": sum(record["model"] == "rules" for record in valid),
+        "fallback_decisions": sum(record["model"] == "rules-fallback" for record in valid),
         "mean_warm_seconds": (round(mean(warm), 3) if warm else None),
         "max_warm_seconds": (round(max(warm), 3) if warm else None),
     }

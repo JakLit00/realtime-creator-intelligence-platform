@@ -4,7 +4,7 @@ from typing import Any
 
 from pymongo.database import Database
 
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.detector import DETECTOR_VERSIONS
 from src.insights.schema import (
     ANOMALIES_COLLECTION,
     INSIGHTS_COLLECTION,
@@ -47,6 +47,7 @@ AUDIENCE_PROJECTION = {
     "viewer_latest": 1,
     "first_observed_at": 1,
     "last_observed_at": 1,
+    "stream_started_at": 1,
     "status": 1,
     "category_id": 1,
 }
@@ -169,7 +170,7 @@ def build_intelligence_pipeline(
         {
             "$match": {
                 **build_window_filter(scope),
-                "detector_version": DETECTOR_VERSION,
+                "detector_version": {"$in": list(DETECTOR_VERSIONS)},
                 "window_kind": {
                     "$in": ["chat", "audience"],
                 },
@@ -233,6 +234,7 @@ def build_intelligence_pipeline(
                 "window_end": 1,
                 "window_kind": 1,
                 "status": 1,
+                "last_error": 1,
                 "anomalies": 1,
                 "insight": {
                     "$cond": [

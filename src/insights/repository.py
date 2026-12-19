@@ -4,7 +4,7 @@ from typing import Any
 
 from pymongo.database import Database
 
-from src.insights.detector import LOOKBACK_MINUTES
+from src.insights.detector import DETECTOR_VERSION, LOOKBACK_MINUTES
 from src.insights.features import (
     TRANSPORTS,
     WindowEvaluation,
@@ -109,10 +109,13 @@ class InsightsRepository:
         self,
         kind: WindowKind,
         current: Mapping[str, Any],
+        *,
+        detector_version: str = DETECTOR_VERSION,
     ) -> WindowEvaluation:
         return evaluate_window(
             kind,
             current,
             self.load_history(kind, current),
             self.load_relevant_gaps(kind, current),
+            detector_version=detector_version,
         )

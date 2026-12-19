@@ -8,13 +8,10 @@ from src.insights.context import load_recent_context
 from src.insights.llm import (
     DEFAULT_MODEL,
     PROMPT_VERSION,
-    build_factual_summary,
+    build_decision_summary,
     generate_insight,
 )
-from src.insights.metrics import (
-    INSIGHT_CACHE_HITS,
-    observe_generation,
-)
+from src.insights.metrics import INSIGHT_CACHE_HITS
 from src.insights.schema import (
     EVALUATION_FIELDS,
     INSIGHTS_COLLECTION,
@@ -109,15 +106,14 @@ class InsightService:
             identity,
         )
 
-        with observe_generation():
-            result = generate_insight(
-                DEFAULT_MODEL,
-                anomalies,
-                context=context,
-            )
+        result = generate_insight(
+            DEFAULT_MODEL,
+            anomalies,
+            context=context,
+        )
 
-        summary = build_factual_summary(anomalies)
         suggested_action = result["suggested_action"].strip()
+        summary = build_decision_summary(anomalies, suggested_action, context=context)
 
         if not 1 <= len(summary) <= 600:
             raise ValueError("Invalid insight summary length.")
@@ -127,6 +123,7 @@ class InsightService:
 
         document = {
             **identity,
+            "model": result["model"],
             "summary": summary,
             "suggested_action": suggested_action,
             "generated_at": datetime.now(UTC),

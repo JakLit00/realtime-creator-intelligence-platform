@@ -838,7 +838,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Generation attempts",
+      "title": "LLM inference attempts",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -899,8 +899,8 @@
     },
     {
       "type": "timeseries",
-      "title": "Reused insights",
-      "description": "",
+      "title": "Recommendation decision routing",
+      "description": "Rules-only, LLM and fallback decisions over the previous five minutes.",
       "datasource": {
         "type": "prometheus",
         "uid": "creator-prometheus"
@@ -910,6 +910,189 @@
         "h": 8,
         "x": 12,
         "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "creator-prometheus"
+          },
+          "expr": "sum by (source) (increase(creator_ai_decisions_total[5m]))",
+          "legendFormat": "{{source}}",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "spanNulls": false,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [],
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 14
+    },
+    {
+      "type": "timeseries",
+      "title": "LLM failures by reason",
+      "description": "Failed LLM requests, including those recovered by fallback.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "creator-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 32
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "creator-prometheus"
+          },
+          "expr": "sum by (reason) (increase(creator_ai_llm_failures_total[5m]))",
+          "legendFormat": "{{reason}}",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "spanNulls": false,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [],
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 15
+    },
+    {
+      "type": "timeseries",
+      "title": "Rules-only decision share",
+      "description": "Share of generated recommendations that did not call Ollama.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "creator-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 32
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "creator-prometheus"
+          },
+          "expr": "sum(increase(creator_ai_decisions_total{source=\"rules\"}[5m])) / (sum(increase(creator_ai_decisions_total[5m])) > 0)",
+          "legendFormat": "Rules only",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "spanNulls": false,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [],
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 16
+    },
+    {
+      "type": "timeseries",
+      "title": "Reused insights",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "creator-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 40
       },
       "targets": [
         {
@@ -956,11 +1139,11 @@
           "sort": "desc"
         }
       },
-      "id": 14
+      "id": 17
     },
     {
       "type": "timeseries",
-      "title": "Generation outcomes",
+      "title": "Work item processing outcomes",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -969,8 +1152,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 0,
-        "y": 32
+        "x": 12,
+        "y": 40
       },
       "targets": [
         {
@@ -1017,7 +1200,7 @@
           "sort": "desc"
         }
       },
-      "id": 15
+      "id": 18
     },
     {
       "type": "timeseries",
@@ -1030,8 +1213,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 12,
-        "y": 32
+        "x": 0,
+        "y": 48
       },
       "targets": [
         {
@@ -1078,7 +1261,7 @@
           "sort": "desc"
         }
       },
-      "id": 16
+      "id": 19
     },
     {
       "type": "timeseries",
@@ -1091,8 +1274,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 0,
-        "y": 40
+        "x": 12,
+        "y": 48
       },
       "targets": [
         {
@@ -1139,7 +1322,7 @@
           "sort": "desc"
         }
       },
-      "id": 17
+      "id": 20
     },
     {
       "type": "timeseries",
@@ -1152,8 +1335,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 12,
-        "y": 40
+        "x": 0,
+        "y": 56
       },
       "targets": [
         {
@@ -1200,7 +1383,7 @@
           "sort": "desc"
         }
       },
-      "id": 18
+      "id": 21
     },
     {
       "type": "timeseries",
@@ -1213,8 +1396,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 0,
-        "y": 48
+        "x": 12,
+        "y": 56
       },
       "targets": [
         {
@@ -1283,7 +1466,7 @@
           "sort": "desc"
         }
       },
-      "id": 19
+      "id": 22
     },
     {
       "type": "timeseries",
@@ -1296,8 +1479,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 12,
-        "y": 48
+        "x": 0,
+        "y": 64
       },
       "targets": [
         {
@@ -1344,7 +1527,7 @@
           "sort": "desc"
         }
       },
-      "id": 20
+      "id": 23
     },
     {
       "type": "timeseries",
@@ -1357,8 +1540,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 0,
-        "y": 56
+        "x": 12,
+        "y": 64
       },
       "targets": [
         {
@@ -1416,7 +1599,7 @@
           "sort": "desc"
         }
       },
-      "id": 21
+      "id": 24
     },
     {
       "type": "timeseries",
@@ -1429,8 +1612,8 @@
       "gridPos": {
         "w": 12,
         "h": 8,
-        "x": 12,
-        "y": 56
+        "x": 0,
+        "y": 72
       },
       "targets": [
         {
@@ -1499,7 +1682,7 @@
           "sort": "desc"
         }
       },
-      "id": 22
+      "id": 25
     }
   ]
 }

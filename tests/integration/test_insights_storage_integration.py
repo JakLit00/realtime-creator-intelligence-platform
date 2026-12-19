@@ -12,7 +12,9 @@ from pymongo import MongoClient
 from src.insights.insight_service import InsightService
 from src.insights.llm import (
     DEFAULT_MODEL,
+    FALLBACK_MODEL,
     PROMPT_VERSION,
+    RULES_MODEL,
     generate_insight,
 )
 from src.insights.queue_worker import InsightQueueWorker
@@ -357,9 +359,9 @@ def test_generated_insight_roundtrip() -> None:
 
             generator.assert_called_once()
 
-            print("PASS: Real Ollama inference")
+            print("PASS: Recommendation generation")
 
-            assert first["model"] == DEFAULT_MODEL
+            assert first["model"] in {DEFAULT_MODEL, RULES_MODEL, FALLBACK_MODEL}
             assert first["prompt_version"] == PROMPT_VERSION
 
             assert first["anomaly_ids"] == sorted(anomaly["anomaly_id"] for anomaly in anomalies)

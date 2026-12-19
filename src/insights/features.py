@@ -3,9 +3,13 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from src.insights.detector import (
+    DETECTOR_VERSION,
+    DETECTOR_VERSIONS,
+    TECHNICAL_SIGNAL_METRICS,
     DetectionResult,
     Observation,
     detect_anomaly,
+    detect_technical_report_anomaly,
 )
 from src.serving.schema import (
     INTENT_COUNT_FIELDS,
@@ -146,7 +150,12 @@ def evaluate_window(
     current: Mapping[str, Any],
     history: Iterable[Mapping[str, Any]],
     gaps: Iterable[Mapping[str, Any]],
+    *,
+    detector_version: str = DETECTOR_VERSION,
 ) -> WindowEvaluation:
+    if detector_version not in DETECTOR_VERSIONS:
+        raise ValueError("Unsupported detector version.")
+
     relevant_gaps = tuple(gaps)
 
     if any(overlaps_source_gap(kind, current, gap) for gap in relevant_gaps):
@@ -183,7 +192,11 @@ def evaluate_window(
     return WindowEvaluation(
         status="EVALUATED",
         results={
-            metric: detect_anomaly(
+            metric: (
+                detect_technical_report_anomaly
+                if detector_version == DETECTOR_VERSION and metric in TECHNICAL_SIGNAL_METRICS
+                else detect_anomaly
+            )(
                 metric,
                 observation,
                 baseline[metric],

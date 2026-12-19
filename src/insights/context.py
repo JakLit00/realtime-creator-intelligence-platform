@@ -121,6 +121,19 @@ def build_recent_context(
         row["category_id"] for row in valid_audience if row.get("category_id") is not None
     ]
 
+    viewer_tail = []
+    by_start = {row["window_start"]: row for row in valid_audience}
+    cursor = end - timedelta(minutes=1)
+    while cursor in by_start:
+        viewer_tail.append(float(by_start[cursor]["viewer_avg"]))
+        cursor -= timedelta(minutes=1)
+    viewer_tail.reverse()
+
+    technical_counts = {
+        field.removesuffix("_count") + "_share": sum(row[field] for row in valid_chat)
+        for field in TECHNICAL_COUNT_FIELDS
+    }
+
     return {
         "lookback_minutes": CONTEXT_MINUTES,
         "chat": {
@@ -128,6 +141,7 @@ def build_recent_context(
             "excluded_gap_windows": len(chat) - len(valid_chat),
             "message_count": messages if valid_chat else None,
             "shares": shares,
+            "technical_counts": technical_counts,
         },
         "audience": {
             "available_windows": len(valid_audience),
@@ -135,6 +149,7 @@ def build_recent_context(
             "viewer_sample_count": viewer_samples,
             "viewer_avg": viewer_avg,
             "viewer_change": viewer_change,
+            "viewer_tail": viewer_tail,
             "category_change_observed": (
                 len(set(categories)) > 1 if len(categories) >= 2 else None
             ),

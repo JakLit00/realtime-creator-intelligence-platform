@@ -21,6 +21,7 @@ from src.dashboard.charts import (
     distribution_chart,
     time_series_chart,
 )
+from src.dashboard.recommendations import RecommendationHistory, action_priority
 from src.dashboard.repository import (
     DashboardData,
     DashboardScope,
@@ -564,32 +565,29 @@ def render_ai_insights(
     data: DashboardData,
 ) -> None:
     creator_groups = creator_insight_groups(data.intelligence)
-
     metrics = calculate_intelligence_kpis(creator_groups)
+    history = RecommendationHistory(data)
 
     groups = sorted(
         creator_groups,
         key=lambda group: group["window_start"],
         reverse=True,
     )
-
     actionable = [group for group in groups if insight_status(group) == "Action recommended"]
-
     monitoring = [group for group in groups if insight_status(group) == "Monitor only"]
-
     historical = [group for group in groups if insight_status(group) == "Historical insight"]
-
+    episodes = history.group_actions(actionable)
+    highlights = history.highlights(groups)
     continuations = sum(insight_status(group) == "Episode continuation" for group in groups)
 
     metric_cards(
         [
             ("Anomalous windows", format_number(metrics.anomaly_groups)),
-            ("Detected anomalies", format_number(metrics.anomalies)),
-            ("Action recommendations", format_number(len(actionable))),
+            ("Action episodes", format_number(len(episodes))),
+            ("Highlight candidates", format_number(len(highlights))),
             ("Monitor only", format_number(len(monitoring))),
         ]
     )
-
     metric_cards(
         [
             ("Episode continuations", format_number(continuations)),
@@ -600,103 +598,141 @@ def render_ai_insights(
 
     if metrics.failed_insights:
         st.warning(f"{metrics.failed_insights} insight generation jobs failed.")
-
     if metrics.missing_completed_insights:
         st.error("Some completed jobs do not have a persisted insight.")
-
     if not groups:
         st.info("No creator-facing anomalies in the selected period.")
         return
+
+    st.subheader("Top Highlight Moments")
+    if highlights:
+        st.dataframe(
+            [
+                {
+                    "Segment start": format_timestamp(row["start"]),
+                    "Segment end": format_timestamp(row["end"]),
+                    "Peak minute": format_timestamp(row["peak_start"]),
+                    "Activity vs baseline": f"{row['ratio']:.1f}x",
+                    "Peak messages": format_number(row["peak_messages"]),
+                    "Reaction share": format_percentage(row["reaction_share"]),
+                    "Reaction baseline": format_percentage(row["reaction_baseline"]),
+                    "Matching windows": row["windows"],
+                }
+                for row in highlights[:10]
+            ],
+            width="stretch",
+            hide_index=True,
+        )
+        st.caption(
+            "Review these segments in the recording for potential highlight editing. "
+            "Reaction spikes do not establish positive sentiment or clip quality."
+        )
+    else:
+        st.info("No highlight candidates in the selected period.")
 
     completed = [
         group
         for group in groups
         if group["status"] == "COMPLETED" and group.get("insight") is not None
     ]
-
     insight_filters = {
-        "Action recommendations": actionable,
-        "Monitor only": monitoring,
-        "Historical insights": historical,
-        "All completed": completed,
+        "Action recommendations": episodes,
+        "Monitor only": [[group] for group in monitoring],
+        "Historical insights": [[group] for group in historical],
+        "All completed": [[group] for group in completed],
     }
 
     st.subheader("Creator recommendations")
-
     selected_filter = st.radio(
         "Insight type",
         options=list(insight_filters),
         horizontal=True,
         key="ai-insight-filter",
     )
-
     filtered = insight_filters[selected_filter]
 
     if not filtered:
         st.info("No insights matching the selected type.")
-
     else:
         selected = st.selectbox(
             "Select an insight",
             options=list(range(len(filtered))),
             format_func=lambda index: (
-                format_timestamp(filtered[index]["window_start"])
+                format_timestamp(filtered[index][-1]["window_start"])
                 + " | "
-                + filtered[index]["window_kind"].title()
-                + f" | {len(filtered[index]['anomalies'])} signals"
+                + action_priority(filtered[index][-1]["insight"]["suggested_action"])
+                + f" | {len(filtered[index])} recommendation windows"
             ),
             key="ai-insight-selection",
         )
-
-        group = filtered[selected]
+        episode = filtered[selected]
+        group = episode[-1]
         insight = group["insight"]
         status = insight_status(group)
 
         with st.container(border=True):
-            if status == "Action recommended":
-                st.warning("Action recommended")
-            elif status == "Monitor only":
-                st.info("Monitor only")
+            if status == "Historical insight":
+                st.info("Historical insight - previous recommendation policy")
+            elif action_priority(insight["suggested_action"]) == "Check now":
+                st.warning("Check now")
             else:
-                st.info("Historical insight — previous recommendation policy")
+                st.info(action_priority(insight["suggested_action"]))
 
+            if len(episode) > 1:
+                st.caption(
+                    f"{len(episode)} related recommendations from "
+                    f"{format_timestamp(episode[0]['window_start'])} to "
+                    f"{format_timestamp(group['window_end'])}. Latest recommendation shown."
+                )
             st.markdown("**Observed change**")
             st.write(insight["summary"])
-
             st.markdown("**Suggested action**")
             st.write(insight["suggested_action"])
 
+            model = insight["model"]
+            decision = {
+                "rules": "Deterministic rules",
+                "rules-fallback": "Validated rule fallback",
+            }.get(model, model)
             st.caption(
-                f"Model: {insight['model']} | "
-                f"Prompt: {insight['prompt_version']} | "
+                f"Decision source: {decision} | "
+                f"Policy: {insight['prompt_version']} | "
                 f"Generated: {format_timestamp(insight['generated_at'])}"
             )
 
+        follow_up = history.follow_up(group)
+        if follow_up is not None:
+            st.subheader("Follow-up observation")
+            st.write(follow_up["status"])
+            st.caption(
+                f"{format_timestamp(follow_up['start'])} - {format_timestamp(follow_up['end'])}"
+            )
+            if "observed" in follow_up:
+                metric = follow_up["metric"]
+                st.caption(f"Signal: {metric.replace('_', ' ').title()}")
+                metric_cards(
+                    [
+                        ("Original", format_anomaly_value(metric, follow_up["initial"])),
+                        ("Baseline", format_anomaly_value(metric, follow_up["baseline"])),
+                        ("Subsequent", format_anomaly_value(metric, follow_up["observed"])),
+                    ]
+                )
+                st.caption(
+                    "Observed change after generation, not evidence that the creator "
+                    "followed the recommendation."
+                )
+
         st.subheader("Supporting anomaly evidence")
-
-        st.dataframe(
-            anomaly_table([group]),
-            width="stretch",
-            hide_index=True,
-        )
-
+        st.dataframe(anomaly_table(episode)[:500], width="stretch", hide_index=True)
         st.caption(
-            "Detection score measures deviation relative to the anomaly "
-            "threshold, not statistical significance. Recommendations "
-            "do not establish causation."
+            "Detection score is deviation relative to the anomaly threshold, "
+            "not statistical significance."
         )
 
     st.subheader("Recent anomaly events")
-
     records = anomaly_table(groups)
-
     st.caption(f"Showing {min(len(records), 500):,} of {len(records):,} anomaly records.")
-
-    st.dataframe(
-        records[:500],
-        width="stretch",
-        hide_index=True,
-    )
+    st.dataframe(records[:500], width="stretch", hide_index=True)
 
 
 def render_data_quality(
@@ -749,6 +785,40 @@ def render_data_quality(
             ),
         ]
     )
+
+    planned = calculate_quality_kpis(
+        [gap for gap in data.gaps if gap["reason"] == "PLANNED_SHUTDOWN"],
+        scope,
+    )
+    unexpected = calculate_quality_kpis(
+        [gap for gap in data.gaps if gap["reason"] != "PLANNED_SHUTDOWN"],
+        scope,
+    )
+    failures = [group for group in data.intelligence if group["status"] == "FAILED"]
+
+    metric_cards(
+        [
+            ("Planned downtime (min)", format_number(planned.affected_seconds / 60, decimals=1)),
+            (
+                "Unexpected disruption (min)",
+                format_number(unexpected.affected_seconds / 60, decimals=1),
+            ),
+            ("Insight generation failures", format_number(len(failures))),
+        ]
+    )
+    st.caption("Planned downtime is intentional and is not a pipeline failure.")
+
+    if failures:
+        reasons = {}
+        for group in failures:
+            reason = group.get("last_error") or "UNKNOWN"
+            reasons[reason] = reasons.get(reason, 0) + 1
+        st.subheader("Insight generation failure reasons")
+        st.dataframe(
+            [{"Reason": reason, "Jobs": count} for reason, count in sorted(reasons.items())],
+            width="stretch",
+            hide_index=True,
+        )
 
     st.subheader("Data freshness")
 

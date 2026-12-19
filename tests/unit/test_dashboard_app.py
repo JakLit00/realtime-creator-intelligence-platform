@@ -7,9 +7,10 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from src.dashboard.config import Creator
+from src.dashboard.recommendations import RecommendationHistory
 from src.dashboard.repository import DashboardData, DashboardScope
 from src.dashboard.views import insight_status
-from src.insights.llm import NO_ACTION, PROMPT_VERSION
+from src.insights.llm import ACTIONS, NO_ACTION, PROMPT_VERSION
 from src.serving.schema import (
     INTENT_COUNT_FIELDS,
     TECHNICAL_COUNT_FIELDS,
@@ -499,3 +500,60 @@ def test_ai_insight_status():
     group["insight"] = None
 
     assert insight_status(group) == "Episode continuation"
+
+
+def test_recommendation_history():
+    from datetime import UTC, datetime
+
+    start = datetime(2026, 12, 18, 12, tzinfo=UTC)
+    scope = DashboardScope("111", start, start + timedelta(hours=1))
+    sample = make_test_dataset(scope)
+    group = sample.intelligence[0]
+    group["window_start"] = start
+    group["window_end"] = start + timedelta(minutes=1)
+    group["insight"]["generated_at"] = start + timedelta(minutes=2, seconds=15)
+    group["insight"]["suggested_action"] = ACTIONS["clarify_topic"]
+    group["anomalies"][0]["baseline_value"] = 0.2
+    group["anomalies"][0]["observed_value"] = 0.4
+
+    rows = []
+    audience = []
+    for index in range(8):
+        minute = start + timedelta(minutes=index)
+        rows.append(
+            {
+                **sample.chat[0],
+                "window_start": minute,
+                "window_end": minute + timedelta(minutes=1),
+                "question_count": 20,
+            }
+        )
+        audience.append(
+            {
+                **sample.audience[0],
+                "window_start": minute,
+                "window_end": minute + timedelta(minutes=1),
+                "stream_started_at": start,
+            }
+        )
+
+    data = DashboardData(rows, audience, [], [group])
+    history = RecommendationHistory(data)
+    outcome = history.follow_up(group)
+    assert outcome["status"] == "Near baseline"
+    assert outcome["start"] == start + timedelta(minutes=3)
+
+    later = {
+        **group,
+        "window_start": start + timedelta(minutes=1),
+        "window_end": start + timedelta(minutes=2),
+    }
+    assert len(history.group_actions([group, later])) == 1
+
+    gap = {
+        "transport": "EVENTSUB",
+        "gap_start": start + timedelta(minutes=4),
+        "gap_end": start + timedelta(minutes=5),
+    }
+    interrupted = RecommendationHistory(DashboardData(rows, audience, [gap], [group]))
+    assert "observed" not in interrupted.follow_up(group)

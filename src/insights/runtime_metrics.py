@@ -7,7 +7,7 @@ from prometheus_client import Counter, Gauge, Histogram
 from pymongo.database import Database
 from pymongo.errors import PyMongoError
 
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.detector import DETECTOR_VERSIONS
 from src.insights.metrics import AI_REGISTRY
 from src.insights.schema import (
     ANOMALIES_COLLECTION,
@@ -181,7 +181,7 @@ def refresh_queue_metrics(
 
     scope = {
         "source": source,
-        "detector_version": DETECTOR_VERSION,
+        "detector_version": {"$in": list(DETECTOR_VERSIONS)},
     }
 
     pipeline = [

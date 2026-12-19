@@ -49,6 +49,23 @@ LLM_ACTIVE = Gauge(
     registry=AI_REGISTRY,
 )
 
+DECISION_OUTCOMES = Counter(
+    "creator_ai_decisions",
+    "Recommendation decisions by execution source.",
+    ["source"],
+    registry=AI_REGISTRY,
+)
+
+LLM_FAILURE_REASONS = Counter(
+    "creator_ai_llm_failures",
+    "Failed LLM requests by sanitized reason.",
+    ["reason"],
+    registry=AI_REGISTRY,
+)
+
+for source in ("rules", "llm", "fallback"):
+    DECISION_OUTCOMES.labels(source=source)
+
 INSIGHT_CACHE_HITS = Counter(
     "creator_ai_insight_cache_hits",
     "Previously persisted insights reused without generation.",

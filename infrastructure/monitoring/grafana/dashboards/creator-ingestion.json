@@ -736,8 +736,8 @@
     },
     {
       "type": "timeseries",
-      "title": "NLP batch outcomes",
-      "description": "",
+      "title": "Source health transitions",
+      "description": "Planned shutdown is distinct from unexpected source disruption.",
       "datasource": {
         "type": "prometheus",
         "uid": "creator-prometheus"
@@ -747,6 +747,67 @@
         "h": 8,
         "x": 12,
         "y": 28
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "creator-prometheus"
+          },
+          "expr": "sum by (transport, status, reason) (increase(creator_ingestion_source_health_transitions_total[5m]))",
+          "legendFormat": "{{transport}} - {{status}} - {{reason}}",
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "spanNulls": false,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": [],
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 12
+    },
+    {
+      "type": "timeseries",
+      "title": "NLP batch outcomes",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "creator-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 36
       },
       "targets": [
         {
@@ -793,7 +854,7 @@
           "sort": "desc"
         }
       },
-      "id": 12
+      "id": 13
     }
   ]
 }

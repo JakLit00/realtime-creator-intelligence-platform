@@ -4,13 +4,22 @@ from typing import Any
 
 from pymongo.database import Database
 
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.context import load_recent_context
+from src.insights.detector import DETECTOR_VERSIONS
 from src.insights.features import WindowKind
 from src.insights.repository import (
     WINDOW_COLLECTIONS,
     InsightsRepository,
 )
 from src.insights.schema import WORK_ITEMS_COLLECTION
+from src.insights.signals import (
+    AUDIENCE_ESCALATION_CHANGE,
+    MIN_AUDIENCE_DROP,
+    audience_decline,
+    highlight_ratio,
+    sustained_audience_decline,
+    technical_report_counts,
+)
 from src.insights.storage import (
     InsightsStore,
     build_anomaly_documents,
@@ -50,7 +59,7 @@ def build_unprocessed_pipeline(
 
     job_filter: dict[str, Any] = {
         "source": source,
-        "detector_version": DETECTOR_VERSION,
+        "detector_version": {"$in": list(DETECTOR_VERSIONS)},
         "window_kind": kind,
     }
 
@@ -186,9 +195,34 @@ class WorkItemStore:
 
         current_signals = {(anomaly["metric"], anomaly["direction"]) for anomaly in anomalies}
 
-        return bool(current_signals) and current_signals.issubset(
-            previous_signals,
-        )
+        if not current_signals or not current_signals.issubset(previous_signals):
+            return False
+
+        if highlight_ratio(anomalies) is not None and highlight_ratio(previous_anomalies) is None:
+            return False
+
+        current_reports = technical_report_counts(anomalies)
+        previous_reports = technical_report_counts(previous_anomalies)
+        for metric, count in current_reports.items():
+            previous_count = previous_reports.get(metric, 0)
+            if count >= max(previous_count * 2, previous_count + 5):
+                return False
+
+        decline = audience_decline(anomalies)
+        previous_decline = audience_decline(previous_anomalies)
+        if decline is not None and previous_decline is not None:
+            if (
+                decline >= MIN_AUDIENCE_DROP
+                and decline - previous_decline >= AUDIENCE_ESCALATION_CHANGE
+            ):
+                return False
+
+            if decline >= MIN_AUDIENCE_DROP and previous.get("status") == "SUPPRESSED":
+                context = load_recent_context(self._database, identity)
+                if sustained_audience_decline(anomalies, context, newly_sustained=True):
+                    return False
+
+        return True
 
     def process_window(
         self,
@@ -204,8 +238,21 @@ class WorkItemStore:
             "group_id": identity["group_id"],
         }
 
-        existing = self._collection.find_one(query)
-
+        existing = self._collection.find_one(
+            {
+                **{
+                    field: identity[field]
+                    for field in (
+                        "source",
+                        "channel_id",
+                        "stream_id",
+                        "window_kind",
+                        "window_start",
+                    )
+                },
+                "detector_version": {"$in": list(DETECTOR_VERSIONS)},
+            },
+        )
         if existing is not None:
             return existing
 

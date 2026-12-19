@@ -303,3 +303,33 @@ def test_recent_context_weighted_aggregation():
 
     assert result["audience"]["viewer_avg"] == 1100.0
     assert result["audience"]["viewer_change"] == -200.0
+    assert result["audience"]["viewer_tail"] == [1200.0, 1000.0]
+    assert result["chat"]["technical_counts"]["technical_audio_share"] == 0
+
+
+def test_repeated_video_reports():
+    current = chat_document()
+    current["technical_issue_count"] = 4
+    current["technical_video_count"] = 4
+
+    observations = chat_history()
+    observations[0]["technical_issue_count"] = 1
+    observations[0]["technical_video_count"] = 1
+
+    legacy = evaluate_window(
+        "chat",
+        current,
+        observations,
+        [],
+        detector_version="robust-mad-v2",
+    )
+
+    enhanced = evaluate_window(
+        "chat",
+        current,
+        observations,
+        [],
+    )
+
+    assert legacy.results["technical_video_share"].status == "NORMAL"
+    assert enhanced.results["technical_video_share"].status == "ANOMALY"

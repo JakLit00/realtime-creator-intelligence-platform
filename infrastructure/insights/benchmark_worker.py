@@ -221,7 +221,7 @@ def main() -> None:
 
     gpu_samples: list[int] = []
 
-    llm_calls = 0
+    generation_calls = 0
 
     def controlled_generation(
         model: str,
@@ -229,11 +229,11 @@ def main() -> None:
         *,
         context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        nonlocal llm_calls
+        nonlocal generation_calls
 
-        llm_calls += 1
+        generation_calls += 1
 
-        if llm_calls == 1:
+        if generation_calls == 1:
             first_inference_started.set()
 
             if not release_inference.wait(120):
@@ -297,7 +297,7 @@ def main() -> None:
                         timeout=90,
                     )
 
-                    print("\nPASS: First inference reached")
+                    print("\nPASS: First generation reached")
 
                     seed_started = perf_counter()
 
@@ -347,7 +347,7 @@ def main() -> None:
                         == EXPECTED_ANOMALIES
                     )
 
-                    print("PASS: Detection continued while inference was blocked")
+                    print("PASS: Detection continued while generation was blocked")
 
                     print("PASS: All work items persisted")
 
@@ -381,7 +381,7 @@ def main() -> None:
                         == EXPECTED_INSIGHTS
                     )
 
-                    assert llm_calls == EXPECTED_INSIGHTS
+                    assert generation_calls == EXPECTED_INSIGHTS
 
                     print("PASS: All pending insights generated")
 
@@ -422,7 +422,7 @@ def main() -> None:
                 "normal_windows": EXPECTED_NORMAL,
                 "detected_anomalies": EXPECTED_ANOMALIES,
                 "generated_insights": EXPECTED_INSIGHTS,
-                "llm_calls": llm_calls,
+                "generation_calls": generation_calls,
                 "pending_jobs": 0,
                 "failed_jobs": 0,
                 "seed_seconds": round(

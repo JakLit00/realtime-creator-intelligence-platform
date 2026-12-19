@@ -4,7 +4,7 @@ from typing import Any
 
 from pymongo.database import Database
 
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.detector import DETECTOR_VERSIONS
 from src.insights.insight_service import InsightService
 from src.insights.llm import InsightGenerationError
 from src.insights.repository import (
@@ -26,11 +26,13 @@ def build_failure_update(
     attempt_count: int,
     error_type: str,
     now: datetime,
+    *,
+    retryable: bool = True,
 ) -> dict[str, Any]:
     if attempt_count < 1:
         raise ValueError("Invalid attempt count.")
 
-    exhausted = attempt_count >= MAX_ATTEMPTS
+    exhausted = not retryable or attempt_count >= MAX_ATTEMPTS
 
     next_attempt_at = (
         None
@@ -85,6 +87,7 @@ class InsightQueueWorker:
         evaluation = self._repository.evaluate(
             kind,
             current,
+            detector_version=job["detector_version"],
         )
 
         if evaluation.status != "EVALUATED":
@@ -94,6 +97,7 @@ class InsightQueueWorker:
             kind,
             current,
             evaluation,
+            detector_version=job["detector_version"],
         )
 
         persisted = self._anomalies.load_group(
@@ -162,7 +166,7 @@ class InsightQueueWorker:
 
         query: dict[str, Any] = {
             "source": source,
-            "detector_version": DETECTOR_VERSION,
+            "detector_version": {"$in": list(DETECTOR_VERSIONS)},
             "status": "PENDING",
             "next_attempt_at": {
                 "$lte": datetime.now(UTC),
@@ -204,8 +208,13 @@ class InsightQueueWorker:
         ) as error:
             fields = build_failure_update(
                 attempt_count,
-                type(error).__name__,
+                error.code if isinstance(error, InsightGenerationError) else type(error).__name__,
                 datetime.now(UTC),
+                retryable=(
+                    error.retryable
+                    if isinstance(error, InsightGenerationError)
+                    else not isinstance(error, ValueError)
+                ),
             )
 
             self._update_job(

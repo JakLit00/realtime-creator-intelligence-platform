@@ -1,9 +1,17 @@
+import json
+from unittest.mock import MagicMock, patch
+
 import pytest
 
 from src.insights.llm import (
+    ACTIONS,
+    DEFAULT_MODEL,
+    FALLBACK_MODEL,
     NO_ACTION,
+    RULES_MODEL,
     InsightGenerationError,
     allowed_actions,
+    generate_insight,
     prepare_evidence,
     validate_response,
 )
@@ -19,190 +27,77 @@ def valid_evidence():
                 "baseline_value": 0.10,
                 "score": 2.0,
                 "sample_size": 100,
-            },
+            }
         ],
     )
-
-
-def valid_response():
-    return {
-        "evidence": [
-            {
-                "id": "E1",
-                "direction": "INCREASE",
-            },
-        ],
-        "summary": "The share of questions increased.",
-        "suggested_action": ("Clarify the current topic and monitor subsequent question share."),
-    }
 
 
 def test_valid_insight_response():
-    validate_response(
-        valid_response(),
-        valid_evidence(),
-    )
+    validate_response({"action_id": "clarify_topic"}, valid_evidence())
 
 
 @pytest.mark.parametrize(
-    ("field", "value"),
+    "response",
     [
-        ("summary", ""),
-        ("summary", "Questions increased by 500 percent."),
-        ("summary", "Questions increased significantly"),
-        ("summary", "Questions increased. \u9884\u671f"),
-        ("suggested_action", "A" * 241),
+        {},
+        {"action_id": 1},
+        {"action_id": "clarify_topic", "summary": "Invalid extra field."},
+        {"action_id": "invented_action"},
+        {"action_id": "check_audio"},
     ],
 )
-def test_invalid_insight_text(field, value):
-    response = valid_response()
-    response[field] = value
-
+def test_invalid_insight_response(response):
     with pytest.raises(InsightGenerationError):
-        validate_response(
-            response,
-            valid_evidence(),
-        )
-
-
-def test_incorrect_evidence_direction():
-    response = valid_response()
-
-    response["evidence"][0]["direction"] = "DECREASE"
-
-    with pytest.raises(
-        InsightGenerationError,
-        match="Evidence mismatch",
-    ):
-        validate_response(
-            response,
-            valid_evidence(),
-        )
-
-
-def test_invented_evidence_identifier():
-    response = valid_response()
-
-    response["evidence"][0]["id"] = "E99"
-
-    with pytest.raises(
-        InsightGenerationError,
-        match="Evidence mismatch",
-    ):
-        validate_response(
-            response,
-            valid_evidence(),
-        )
-
-
-def test_duplicate_evidence():
-    response = valid_response()
-
-    response["evidence"].append(
-        response["evidence"][0],
-    )
-
-    with pytest.raises(
-        InsightGenerationError,
-        match="Evidence mismatch",
-    ):
-        validate_response(
-            response,
-            valid_evidence(),
-        )
-
-
-def test_unexpected_response_field():
-    response = valid_response()
-
-    response["extra"] = "Unexpected content."
-
-    with pytest.raises(InsightGenerationError):
-        validate_response(
-            response,
-            valid_evidence(),
-        )
+        validate_response(response, valid_evidence())
 
 
 def test_invalid_input_share():
     with pytest.raises(InsightGenerationError):
-        prepare_evidence(
-            [
-                {
-                    "metric": "question_share",
-                    "direction": "INCREASE",
-                    "observed_value": 1.50,
-                    "baseline_value": 0.10,
-                    "score": 2.0,
-                    "sample_size": 100,
-                },
-            ],
-        )
+        prepare_evidence([{**valid_evidence()[0], "observed_value": 1.5}])
 
 
 def test_inconsistent_input_direction():
     with pytest.raises(InsightGenerationError):
-        prepare_evidence(
-            [
-                {
-                    "metric": "viewer_avg",
-                    "direction": "INCREASE",
-                    "observed_value": 500,
-                    "baseline_value": 1000,
-                },
-            ],
-        )
-
-
-def test_question_action_requires_question_increase():
-    evidence = prepare_evidence(
-        [
-            {
-                "metric": "reaction_share",
-                "direction": "INCREASE",
-                "observed_value": 0.30,
-                "baseline_value": 0.10,
-            },
-        ],
-    )
-
-    response = valid_response()
-    response["summary"] = "Reaction share increased."
-    response["suggested_action"] = (
-        "Pause for a short Q&A and monitor whether question share decreases."
-    )
-
-    with pytest.raises(
-        InsightGenerationError,
-        match="Action not supported by evidence",
-    ):
-        validate_response(response, evidence)
+        prepare_evidence([{**valid_evidence()[0], "direction": "DECREASE"}])
 
 
 def test_business_action_eligibility():
     evidence = valid_evidence()
+    assert allowed_actions(evidence) == [ACTIONS["clarify_topic"]]
+    weak = [{**evidence[0], "score": 1.1}]
+    assert allowed_actions(weak) == [NO_ACTION]
+    context = {"chat": {"available_windows": 4, "shares": {"question_share": 0.25}}}
+    assert allowed_actions(weak, context=context) == [
+        ACTIONS["clarify_topic"],
+        ACTIONS["recap_topic"],
+    ]
 
-    clarification = "Clarify the current topic and monitor subsequent question share."
 
-    qa = "Pause for a short Q&A and monitor whether question share decreases."
+def test_single_action_skips_ollama():
+    with patch("src.insights.llm.build_opener") as opener:
+        result = generate_insight(DEFAULT_MODEL, valid_evidence())
+    opener.assert_not_called()
+    assert result["model"] == RULES_MODEL
+    assert result["suggested_action"] == ACTIONS["clarify_topic"]
 
-    assert clarification in allowed_actions(evidence)
-    assert qa not in allowed_actions(evidence)
 
-    weak_evidence = [{**evidence[0], "score": 1.1}]
-
-    assert allowed_actions(weak_evidence) == [NO_ACTION]
-
-    context = {
-        "chat": {
-            "available_windows": 4,
-            "shares": {
-                "question_share": 0.25,
-            },
-        },
-    }
-
-    assert qa in allowed_actions(
-        weak_evidence,
-        context=context,
-    )
+@pytest.mark.parametrize(
+    "action_id,expected_model,expected_action",
+    [
+        ("recap_topic", DEFAULT_MODEL, "recap_topic"),
+        ("unsupported", FALLBACK_MODEL, "clarify_topic"),
+    ],
+)
+def test_model_selection_and_fallback(action_id, expected_model, expected_action):
+    context = {"chat": {"available_windows": 4, "shares": {"question_share": 0.25}}}
+    opener = MagicMock()
+    opener.open.return_value.__enter__.return_value.read.return_value = json.dumps(
+        {
+            "done": True,
+            "message": {"content": json.dumps({"action_id": action_id})},
+        }
+    ).encode()
+    with patch("src.insights.llm.build_opener", return_value=opener):
+        result = generate_insight(DEFAULT_MODEL, valid_evidence(), context=context)
+    assert result["model"] == expected_model
+    assert result["suggested_action"] == ACTIONS[expected_action]

@@ -66,6 +66,9 @@ def test_retry_exhaustion():
     assert result["status"] == "FAILED"
     assert result["next_attempt_at"] is None
     assert result["attempt_count"] == MAX_ATTEMPTS
+    permanent = build_failure_update(1, "INVALID_EVIDENCE", NOW, retryable=False)
+    assert permanent["status"] == "FAILED"
+    assert permanent["next_attempt_at"] is None
 
 
 def test_invalid_attempt_count():
@@ -173,7 +176,7 @@ def test_suppression_after_inference(worker_context):
     "error",
     [
         URLError("Ollama unavailable"),
-        InsightGenerationError("Invalid response"),
+        InsightGenerationError("Unavailable", code="OLLAMA_UNAVAILABLE", retryable=True),
         TimeoutError("Inference timeout"),
     ],
 )
@@ -201,7 +204,9 @@ def test_generation_failure_schedules_retry(
     fields = collection.update_one.call_args.args[1]["$set"]
 
     assert fields["attempt_count"] == 1
-    assert fields["last_error"] == type(error).__name__
+    assert fields["last_error"] == (
+        error.code if isinstance(error, InsightGenerationError) else type(error).__name__
+    )
     assert fields["next_attempt_at"] is not None
 
 

@@ -3,8 +3,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.detector import DETECTOR_VERSION, DETECTOR_VERSIONS
 from src.insights.schema import WORK_ITEMS_COLLECTION
+from src.insights.signals import highlight_ratio
 from src.insights.work_items import (
     WorkItemStore,
     anomaly_documents_match,
@@ -23,7 +24,7 @@ def test_chat_lookup():
 
     assert lookup["from"] == WORK_ITEMS_COLLECTION
     assert job_filter["source"] == "twitch"
-    assert job_filter["detector_version"] == DETECTOR_VERSION
+    assert job_filter["detector_version"] == {"$in": list(DETECTOR_VERSIONS)}
     assert job_filter["window_kind"] == "chat"
     assert job_filter["stream_id"] is None
 
@@ -183,6 +184,32 @@ def test_episode_continuation():
         [{**anomaly, "direction": "INCREASE"}],
     )
 
+    initial = {**anomaly, "baseline_value": 1950.0, "observed_value": 1249.0}
+    severe = {**initial, "observed_value": 619.0}
+    store._anomalies.load_group.return_value = [initial]
+    assert not store._is_episode_continuation(identity, [severe])
+    store._anomalies.load_group.return_value = [severe]
+    assert store._is_episode_continuation(identity, [severe])
+
     store._collection.find_one.return_value = None
 
     assert not store._is_episode_continuation(identity, [anomaly])
+
+
+def test_highlight_signal():
+    evidence = [
+        {
+            "metric": "message_count",
+            "direction": "INCREASE",
+            "observed_value": 274.0,
+            "baseline_value": 43.5,
+        },
+        {
+            "metric": "reaction_share",
+            "direction": "INCREASE",
+            "observed_value": 0.77,
+            "baseline_value": 0.485,
+        },
+    ]
+    assert highlight_ratio(evidence) == pytest.approx(274 / 43.5)
+    assert highlight_ratio(evidence[:1]) is None

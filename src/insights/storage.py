@@ -7,7 +7,7 @@ from typing import Any
 from pymongo import UpdateOne
 from pymongo.database import Database
 
-from src.insights.detector import DETECTOR_VERSION
+from src.insights.detector import DETECTOR_VERSION, DETECTOR_VERSIONS
 from src.insights.features import (
     WindowEvaluation,
     WindowKind,
@@ -40,7 +40,12 @@ def require_utc(value: datetime) -> datetime:
 def build_group_identity(
     kind: WindowKind,
     current: Mapping[str, Any],
+    *,
+    detector_version: str = DETECTOR_VERSION,
 ) -> dict[str, Any]:
+    if detector_version not in DETECTOR_VERSIONS:
+        raise ValueError("Unsupported detector version.")
+
     window_start = require_utc(
         current["window_start"],
     )
@@ -59,7 +64,7 @@ def build_group_identity(
 
     group_id = stable_identifier(
         "anomaly-group",
-        DETECTOR_VERSION,
+        detector_version,
         current["source"],
         current["channel_id"],
         kind,
@@ -76,7 +81,7 @@ def build_group_identity(
         "window_kind": kind,
         "window_start": window_start,
         "window_end": window_end,
-        "detector_version": DETECTOR_VERSION,
+        "detector_version": detector_version,
     }
 
 
@@ -86,6 +91,7 @@ def build_anomaly_documents(
     evaluation: WindowEvaluation,
     *,
     detected_at: datetime | None = None,
+    detector_version: str = DETECTOR_VERSION,
 ) -> list[dict[str, Any]]:
     if evaluation.status != "EVALUATED":
         return []
@@ -93,6 +99,7 @@ def build_anomaly_documents(
     identity = build_group_identity(
         kind,
         current,
+        detector_version=detector_version,
     )
 
     detected_at = require_utc(

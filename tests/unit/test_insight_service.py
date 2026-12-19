@@ -174,6 +174,7 @@ def test_generate_and_persist_insight(service_context):
         return_value={
             "summary": "Untrusted generated summary.",
             "suggested_action": "Review recent stream content.",
+            "model": DEFAULT_MODEL,
         },
     ) as generator:
         result = service.generate_or_load(group[0]["group_id"])
@@ -234,6 +235,7 @@ def test_unacknowledged_write_rejected(service_context):
             "src.insights.insight_service.generate_insight",
             return_value={
                 "suggested_action": "Review stream metrics.",
+                "model": DEFAULT_MODEL,
             },
         ),
         pytest.raises(
