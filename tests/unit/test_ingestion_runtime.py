@@ -7,10 +7,17 @@ import pytest
 
 from src.ingestion import main as ingestion_main
 from src.ingestion.config import GatewayConfig
+from src.ingestion.source_health import shutdown_gap_reason
 
 
+@pytest.mark.parametrize(
+    ("failure_first", "expected_reason"),
+    [(False, "PLANNED_SHUTDOWN"), (True, "UNPLANNED_SHUTDOWN")],
+)
 def test_dynamic_runtime_shutdown(
     monkeypatch: pytest.MonkeyPatch,
+    failure_first: bool,
+    expected_reason: str,
 ) -> None:
     config = GatewayConfig(channel_ids=())
     runtime = Mock()
@@ -25,9 +32,13 @@ def test_dynamic_runtime_shutdown(
 
         assert callable(handler)
 
+        if failure_first:
+            stop.set()
+
         handler(signal.SIGTERM, None)
 
         assert stop.is_set()
+        assert shutdown_gap_reason(stop) == expected_reason
 
     gateway = Mock(side_effect=fake_gateway)
 

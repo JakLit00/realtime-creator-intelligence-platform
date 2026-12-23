@@ -112,7 +112,8 @@ def render_category_history(data: DashboardData) -> None:
     )
 
     st.caption(
-        "Category shares use unambiguous observed minutes only. "
-        "Missing observations are not filled. "
-        "Window boundaries are not exact category change timestamps."
+        "Each audience aggregate keeps its last observed category. "
+        "Shares use minutes with one known category aggregate. "
+        "Minutes with multiple aggregates are marked as mixed. "
+        "Missing observations are not filled, and window boundaries are approximate."
     )

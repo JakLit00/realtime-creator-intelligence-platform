@@ -1,7 +1,6 @@
 import argparse
 import signal
 from datetime import UTC, datetime
-from threading import Event
 from time import sleep
 from types import FrameType
 
@@ -15,7 +14,7 @@ from src.ingestion.events import build_chat_signal
 from src.ingestion.eventsub_client import ModerationNotice
 from src.ingestion.metrics import INGESTION_REGISTRY, MODERATION_NOTICES
 from src.ingestion.producer import EVENT_TOPICS
-from src.ingestion.source_health import utc_timestamp
+from src.ingestion.source_health import GatewayStop, utc_timestamp
 from src.nlp.runtime import initialize_nlp
 
 
@@ -104,13 +103,13 @@ def record_moderation_notice(notice: ModerationNotice) -> None:
 
 
 def run_runtime(config: GatewayConfig) -> None:
-    stop = Event()
+    stop = GatewayStop()
 
     def request_shutdown(
         signum: int,
         frame: FrameType | None,
     ) -> None:
-        stop.set()
+        stop.request_planned_shutdown()
 
     previous_sigint = signal.signal(
         signal.SIGINT,

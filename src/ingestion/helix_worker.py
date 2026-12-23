@@ -20,7 +20,7 @@ from src.ingestion.retry import (
     is_retryable_http_status,
     retry_delay,
 )
-from src.ingestion.source_health import GapTracker
+from src.ingestion.source_health import GapTracker, shutdown_gap_reason
 
 MAX_CONSECUTIVE_FAILURES = 8
 
@@ -228,7 +228,7 @@ def run_helix(
 
     if last_contact is not None and not tracker.has_open_gap:
         opened = tracker.open_gap(
-            "PLANNED_SHUTDOWN",
+            shutdown_gap_reason(stop),
             datetime.now(UTC),
             gap_start=last_contact,
         )

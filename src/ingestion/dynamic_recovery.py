@@ -24,7 +24,7 @@ from src.ingestion.recovery import (
     failure_policy,
 )
 from src.ingestion.retry import retry_delay
-from src.ingestion.source_health import GapTracker
+from src.ingestion.source_health import GapTracker, shutdown_gap_reason
 from src.ingestion.subscriptions import SubscriptionError
 from src.ingestion.token_manager import TokenManager
 
@@ -225,7 +225,7 @@ def run_dynamic_eventsub(
 
     if last_contact is not None and not tracker.has_open_gap:
         opened = tracker.open_gap(
-            "PLANNED_SHUTDOWN",
+            shutdown_gap_reason(stop),
             datetime.now(UTC),
             gap_start=last_contact,
         )

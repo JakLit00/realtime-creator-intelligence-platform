@@ -17,7 +17,7 @@ from src.ingestion.config import GatewayConfig
 from src.ingestion.events import Classification
 from src.ingestion.eventsub_client import EventSubClient, ModerationNotice
 from src.ingestion.helix import HelixClient, LiveStream
-from src.ingestion.source_health import utc_timestamp
+from src.ingestion.source_health import GatewayStop, utc_timestamp
 
 pytestmark = pytest.mark.skipif(
     os.getenv("RUN_KAFKA_INTEGRATION") != "1",
@@ -51,7 +51,7 @@ def test_ingestion_gateway_roundtrip(monkeypatch: pytest.MonkeyPatch) -> None:
             "EVENT_TOPICS",
             {event_type: topic for event_type in producer.EVENT_TOPICS},
         )
-        stop = Event()
+        stop = GatewayStop()
         helix_called = Event()
         now = datetime.now(UTC)
         event_id = uuid4().hex
@@ -85,7 +85,7 @@ def test_ingestion_gateway_roundtrip(monkeypatch: pytest.MonkeyPatch) -> None:
                 return item
             if not helix_called.wait(timeout=10):
                 raise RuntimeError("Helix worker synchronization failed.")
-            stop.set()
+            stop.request_planned_shutdown()
             return None
 
         def get_streams(channel_ids):

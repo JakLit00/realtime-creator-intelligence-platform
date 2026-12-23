@@ -15,7 +15,7 @@ from src.ingestion.config import GatewayConfig
 from src.ingestion.events import Classification
 from src.ingestion.eventsub_client import EventSubClient, ModerationNotice
 from src.ingestion.producer import KafkaProducer
-from src.ingestion.source_health import GapTracker
+from src.ingestion.source_health import GapTracker, GatewayStop, shutdown_gap_reason
 
 NOW = datetime(2026, 12, 15, 17, 0, tzinfo=UTC)
 TIMESTAMP = "2026-12-15T17:00:00Z"
@@ -32,8 +32,8 @@ def config() -> GatewayConfig:
 
 
 @pytest.fixture
-def stop() -> Event:
-    return Event()
+def stop() -> GatewayStop:
+    return GatewayStop()
 
 
 @pytest.fixture
@@ -153,9 +153,9 @@ def test_workers_and_graceful_shutdown(
     config: GatewayConfig,
     producer: Mock,
     health_event: dict[str, Any],
-    stop: Event,
+    stop: GatewayStop,
 ) -> None:
-    barrier = Barrier(2, action=stop.set, timeout=5)
+    barrier = Barrier(2, action=stop.request_planned_shutdown, timeout=5)
 
     def source(event_id: str) -> Iterator[dict[str, Any]]:
         event = {**health_event, "event_id": event_id}
@@ -175,6 +175,7 @@ def test_workers_and_graceful_shutdown(
     published_ids = {call.args[0]["event_id"] for call in producer.publish.call_args_list}
     assert published_ids == {"eventsub-test", "helix-test"}
     assert stop.is_set()
+    assert shutdown_gap_reason(stop) == "PLANNED_SHUTDOWN"
     producer.flush.assert_called_once()
 
 
@@ -184,6 +185,7 @@ def test_worker_failure(config: GatewayConfig, producer: Mock, stop: Event) -> N
         gateway.coordinate_workers({"eventsub": source}, producer, config, stop)
     assert "Synthetic sensitive error" not in str(error.value)
     assert stop.is_set()
+    assert shutdown_gap_reason(stop) == "UNPLANNED_SHUTDOWN"
     producer.flush.assert_called_once()
 
 
@@ -237,12 +239,13 @@ def test_publication_failure(
     producer.publish.side_effect = RuntimeError("Synthetic Kafka failure.")
 
     def source() -> Iterator[dict[str, Any]]:
-        stop.set()
         yield health_event
+        assert stop.wait(timeout=2)
 
     with pytest.raises(gateway.GatewayError, match="Kafka publication or shutdown failed"):
         gateway.coordinate_workers({"eventsub": source}, producer, config, stop)
     assert stop.is_set()
+    assert shutdown_gap_reason(stop) == "UNPLANNED_SHUTDOWN"
     producer.publish.assert_called_once()
     producer.flush.assert_called_once()
 

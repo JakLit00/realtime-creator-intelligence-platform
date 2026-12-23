@@ -22,6 +22,7 @@ from src.ingestion.dynamic_recovery import (
     run_dynamic_eventsub,
 )
 from src.ingestion.eventsub import EventSubDisconnected
+from src.ingestion.source_health import GatewayStop
 from src.ingestion.token_manager import TokenManager
 
 NOW = datetime(
@@ -93,12 +94,18 @@ def client(
     return client
 
 
+@pytest.mark.parametrize(
+    ("planned", "expected_reason"),
+    [(True, "PLANNED_SHUTDOWN"), (False, "UNPLANNED_SHUTDOWN")],
+)
 def test_dynamic_rotation(
     controller: Mock,
     registry: Mock,
     client: Mock,
+    planned: bool,
+    expected_reason: str,
 ) -> None:
-    stop = Event()
+    stop = GatewayStop()
 
     controller.snapshot.side_effect = [
         make_snapshot(1, [1, 2]),
@@ -113,7 +120,10 @@ def test_dynamic_rotation(
     )
 
     def receive(active):
-        stop.set()
+        if planned:
+            stop.request_planned_shutdown()
+        else:
+            stop.set()
         return message
 
     client.receive.side_effect = receive
@@ -129,6 +139,9 @@ def test_dynamic_rotation(
     )
 
     assert items[0] == message
+    shutdown = items[1]
+    assert isinstance(shutdown, dict)
+    assert shutdown["payload"]["reason"] == expected_reason
 
     client.open_session.assert_called_once()
 

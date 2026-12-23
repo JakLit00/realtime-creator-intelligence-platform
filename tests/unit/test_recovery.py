@@ -15,6 +15,7 @@ from src.ingestion.eventsub_client import (
     SubscriptionRevoked,
 )
 from src.ingestion.oauth import OAuthError
+from src.ingestion.source_health import GatewayStop
 from src.ingestion.subscriptions import SubscriptionHTTPError
 
 TIMESTAMP = "2026-12-15T17:00:00Z"
@@ -29,8 +30,8 @@ def client() -> Mock:
 
 
 @pytest.fixture
-def stop(monkeypatch: pytest.MonkeyPatch) -> Event:
-    event = Event()
+def stop(monkeypatch: pytest.MonkeyPatch) -> GatewayStop:
+    event = GatewayStop()
 
     monkeypatch.setattr(
         event,
@@ -53,7 +54,7 @@ def chat_message() -> ChatMessage:
 
 def test_recovery_after_connection_failure(
     client: Mock,
-    stop: Event,
+    stop: GatewayStop,
     chat_message: ChatMessage,
 ) -> None:
     client.open_session.side_effect = [
@@ -77,7 +78,7 @@ def test_recovery_after_connection_failure(
 
     assert next(events) is chat_message
 
-    stop.set()
+    stop.request_planned_shutdown()
 
     shutdown = next(events)
 
@@ -115,7 +116,7 @@ def test_controlled_reconnect(
 
     shutdown = next(events)
 
-    assert shutdown["payload"]["reason"] == "PLANNED_SHUTDOWN"
+    assert shutdown["payload"]["reason"] == "UNPLANNED_SHUTDOWN"
 
     with pytest.raises(StopIteration):
         next(events)

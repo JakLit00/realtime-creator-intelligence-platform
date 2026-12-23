@@ -1,9 +1,38 @@
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from threading import Event, RLock
 from typing import Any
 from uuid import uuid4
 
 from src.common.validation import validate_event
+
+
+class GatewayStop(Event):
+    """One-shot stop signal that preserves the reason for the first request."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.reason: str | None = None
+        self._request_lock = RLock()
+
+    def _request(self, reason: str) -> None:
+        with self._request_lock:
+            if self.reason is None:
+                self.reason = reason
+                super().set()
+
+    def set(self) -> None:
+        self._request("UNPLANNED_SHUTDOWN")
+
+    def request_planned_shutdown(self) -> None:
+        self._request("PLANNED_SHUTDOWN")
+
+
+def shutdown_gap_reason(stop: Event) -> str:
+    if isinstance(stop, GatewayStop) and stop.reason is not None:
+        return stop.reason
+
+    return "UNPLANNED_SHUTDOWN"
 
 
 @dataclass(frozen=True)

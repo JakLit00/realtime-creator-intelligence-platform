@@ -11,6 +11,7 @@ from src.ingestion.helix import (
     LiveStream,
 )
 from src.ingestion.oauth import OAuthError
+from src.ingestion.source_health import GatewayStop
 
 CHANNELS = ["1001", "1002"]
 
@@ -21,8 +22,8 @@ def client() -> Mock:
 
 
 @pytest.fixture
-def stop(monkeypatch: pytest.MonkeyPatch) -> Event:
-    event = Event()
+def stop(monkeypatch: pytest.MonkeyPatch) -> GatewayStop:
+    event = GatewayStop()
 
     monkeypatch.setattr(
         event,
@@ -44,10 +45,16 @@ def stream() -> LiveStream:
     )
 
 
+@pytest.mark.parametrize(
+    ("planned", "expected_reason"),
+    [(True, "PLANNED_SHUTDOWN"), (False, "UNPLANNED_SHUTDOWN")],
+)
 def test_successful_poll(
     client: Mock,
-    stop: Event,
+    stop: GatewayStop,
     stream: LiveStream,
+    planned: bool,
+    expected_reason: str,
 ) -> None:
     client.get_streams.return_value = {"1001": stream}
 
@@ -66,11 +73,14 @@ def test_successful_poll(
 
     client.get_streams.assert_called_once_with(CHANNELS)
 
-    stop.set()
+    if planned:
+        stop.request_planned_shutdown()
+    else:
+        stop.set()
 
     shutdown = next(events)
 
-    assert shutdown["payload"]["reason"] == "PLANNED_SHUTDOWN"
+    assert shutdown["payload"]["reason"] == expected_reason
 
     with pytest.raises(StopIteration):
         next(events)
@@ -89,7 +99,7 @@ def test_empty_response_is_not_offline(
 
     assert len(events) == 1
     assert events[0]["event_type"] == "source.health"
-    assert events[0]["payload"]["reason"] == "PLANNED_SHUTDOWN"
+    assert events[0]["payload"]["reason"] == "UNPLANNED_SHUTDOWN"
 
     stop.wait.assert_called_once_with(30)
 

@@ -252,7 +252,7 @@ def render_overview(
             st.subheader("Technical reports")
 
             if chat.intent_counts["technical_issue_count"] == 0:
-                st.info("No classified technical reports in this period.")
+                st.info("No technical reports in this period.")
 
             else:
                 show_chart(
@@ -390,7 +390,7 @@ def render_chat(
         st.subheader("Technical report distribution")
 
         if chat.intent_counts["technical_issue_count"] == 0:
-            st.info("No classified technical reports in this period.")
+            st.info("No technical reports in this period.")
 
         else:
             show_chart(
@@ -477,8 +477,7 @@ def render_chat(
 
     st.caption(
         "Intent shares use all observed messages. "
-        "Technical topic shares use classified "
-        "technical reports as the denominator."
+        "Technical topic shares use all technical reports, including unclassified topics."
     )
 
 
@@ -600,9 +599,9 @@ def render_ai_insights(
                 {
                     "Segment start": format_timestamp(row["start"]),
                     "Segment end": format_timestamp(row["end"]),
-                    "Peak minute": format_timestamp(row["peak_start"]),
+                    "Highest-ratio minute": format_timestamp(row["peak_start"]),
                     "Activity vs baseline": f"{row['ratio']:.1f}x",
-                    "Peak messages": format_number(row["peak_messages"]),
+                    "Messages in that minute": format_number(row["peak_messages"]),
                     "Reaction share": format_percentage(row["reaction_share"]),
                     "Reaction baseline": format_percentage(row["reaction_baseline"]),
                     "Matching windows": row["windows"],
