@@ -26,7 +26,7 @@ Intent shares use all observed messages. Technical-topic shares use every messag
 
 Audience means are weighted by the number of online viewer samples. Offline observations carry no viewer count. The audience view presents an average-viewer series and a separate peak KPI.
 
-Each minute-level audience aggregate retains the latest category observed in that aggregate. The category distribution uses minutes with one known category aggregate. Several aggregates in a minute are shown as mixed observations. Missing minutes remain absent, and a switch within one aggregate is represented by its last observation. Window boundaries give the resolution of the history.
+Each minute-level audience aggregate stores the category from its latest observation. A minute contributes to the category distribution only when it has a single online aggregate with a known category. The history marks minutes with multiple aggregates as mixed and omits minutes without observations. If the category changes within an aggregate, the history shows the last observed category at one-minute resolution.
 
 [Audience trend](assets/streamlit/02_audience_analytics.png) · [Historical category view](assets/streamlit/03_category_history.png)
 
@@ -55,8 +55,6 @@ Follow-up uses later, complete finalized minutes with sufficient stream continui
 ## Data Quality and Scope
 
 The dashboard combines overlapping recorded gap intervals when calculating affected time. It shows planned stops, unexpected disruptions, freshness, classification coverage and generation failures. A forced termination or unavailable Kafka broker can leave a gap unrecorded. The [operating notes](development-notes.md#failure-recovery-and-data-retention) describe the shutdown and retention boundaries.
-
-This time-limited, educational demonstration uses a Privacy by Design approach. It avoids viewer profiling and marketing analysis. Raw messages and viewer usernames are not retained. The plan is to delete the collected runtime data after project completion. Aliases hide creator names in the presentation, although precise dates and category histories can still permit identification.
 
 [Historical quality and gap view](assets/streamlit/10_data_quality.png) · [Coverage and anomaly view](assets/streamlit/11_data_quality.png)
 

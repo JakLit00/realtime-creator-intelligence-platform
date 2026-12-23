@@ -33,7 +33,7 @@ The gateway records `PLANNED_SHUTDOWN` when an operator stop signal initiates sh
 
 Managed shutdown stops ingestion, drains the available Kafka backlog with Spark, then stops the host worker and supporting services. The next session reuses Kafka data, MongoDB history, the creator registry and Spark checkpoints. Event-time progress is needed to finalize the newest windows. Kafka expiry can make a checkpointed offset unavailable, at which point the query fails on data loss.
 
-The educational demonstration is time-limited. Kafka topic retention applies to topic records, while MongoDB and local runtime copies persist independently. After project completion, the data-handling plan calls for permanently deleting retained aggregates, source mappings and data-bearing runtime copies, including saved exports and backups. The ordinary stop command preserves those files for session recovery. Presentation materials use stable creator aliases and remain subject to the documented source-data and privacy limitations.
+Kafka expires topic records on the schedules listed above. MongoDB aggregates, local source mappings and runtime copies have independent lifecycles. The normal stop command preserves state for the next session. Once the project is complete, the data-handling plan calls for a separate cleanup of retained aggregates, source mappings and other data-bearing runtime copies, including exports and backups.
 
 ## Installation and Setup
 
@@ -42,7 +42,7 @@ The educational demonstration is time-limited. Kafka topic retention applies to 
 
 ### 1. Prepare the host
 
-Install Git, Python 3.13, Docker Desktop in Linux container mode and Ollama. Ensure the host can run the selected local model. Use PowerShell from the repository root. Access to the repository is required while it is private.
+Install Git, Python 3.13, Docker Desktop in Linux container mode and Ollama. Use PowerShell and run the setup commands from the cloned repository. The host must have enough resources to run the selected model.
 
 ```powershell
 git clone https://github.com/JakLit00/realtime-creator-intelligence-platform.git
@@ -67,7 +67,7 @@ services:
 
 ### 2. Prepare the local models
 
-The evaluation creates `artifacts/ml/final_metrics.json` from the checked-in synthetic dataset. The next command uses that file to create the mounted `artifacts/ml/classifier.v1.json`. Set the cache path before loading the encoder. Compose mounts the Hub cache under `/app/hf/hub`. [Pinned model snapshot](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/0b6dc4ef7c29dba0d2e99a5db0c855c3102310d8)
+Set the Hub cache path, download the pinned encoder and run evaluation against the checked-in synthetic dataset. Evaluation writes `artifacts/ml/final_metrics.json`, which the model persistence command uses to create `artifacts/ml/classifier.v1.json`. Compose mounts the classifier and the Hub cache, with the latter at `/app/hf/hub`. Start Ollama locally before pulling Qwen3. [Pinned model snapshot](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/0b6dc4ef7c29dba0d2e99a5db0c855c3102310d8)
 
 ```powershell
 $env:HF_HUB_CACHE = Join-Path (Get-Location).Path ".cache/huggingface/hub"
@@ -93,7 +93,7 @@ docker compose up -d --wait kafka mongodb
 & $python -m infrastructure.mongodb.init_monitoring
 ```
 
-MongoDB creates application users on first initialization of a fresh volume. Finish these steps before the managed start. The documented sequence was checked against the runtime and configuration. Full clean-clone bootstrap and a new end-to-end Twitch run were outside the final verification scope.
+MongoDB creates application users on first initialization of a fresh volume. Complete topic, collection and role initialization before the managed start. Final verification covered the model setup and Compose configuration. Full clean-clone bootstrap and a new end-to-end Twitch run were outside that scope.
 
 </details>
 
@@ -133,9 +133,9 @@ Prometheus scrapes application metrics and exporters every 15 seconds with seven
 
 ## Validation and Benchmarks
 
-Final local validation passed **1,080 unit tests**, Ruff lint and formatting, and `pip check`. The [recorded CI run](https://github.com/JakLit00/realtime-creator-intelligence-platform/actions/runs/50554256169) passed on Ubuntu with Python 3.12 and 3.13 at `fbb9c48`, before the final local corrections. Integration checks use separate infrastructure and were outside this validation cycle.
+Final local validation passed **1,080 unit tests**, Ruff lint and formatting, and `pip check`. The [CI run for `d16c531`](https://github.com/JakLit00/realtime-creator-intelligence-platform/actions/runs/51209233290) passed on Ubuntu with Python 3.12 and 3.13. Integration checks use separate infrastructure and were outside this validation cycle.
 
-An isolated setup check loaded the pinned encoder from a copy of the model cache and generated the classifier JSON with output parity for both heads. Seven of ten legacy hybrid scenarios matched their expected categories. The other three expected abstention, while the current emote-only rule classifies any recognized emote with no remaining text as a reaction.
+An isolated setup check loaded the pinned encoder from a copy of the model cache and generated the classifier JSON with output parity for both heads. A separate comparison with historical hybrid examples matched seven of ten original labels. The other three originally expected abstention. Under the current rule, a recognized emote with no remaining text is classified as a reaction. The unit results above include the regression tests for the current classifier.
 
 | Evidence | Observed result and measurement boundary |
 |---|---|
